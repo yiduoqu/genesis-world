@@ -140,6 +140,11 @@ def run(folder, preview):
                 np.testing.assert_allclose(
                     host(arm.get_links_pos())[0, names[i]], samples["links"][k, i, :, :3], atol=1e-8
                 )
+                measured_quat = samples["links"][k, i, :, 3:]
+                rendered_quat = host(arm.get_links_quat())[0, names[i]]
+                np.testing.assert_allclose(
+                    np.abs(np.sum(measured_quat * rendered_quat, axis=-1)), 1.0, rtol=0.0, atol=1e-8
+                )
             overlay.set_vverts(
                 gs.tensor(np.asarray(vertices[k, binding])[None]), envs_idx=gs.tensor([0], dtype=gs.tc_int)
             )

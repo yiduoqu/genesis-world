@@ -18,6 +18,100 @@ def sha256(path):
     return digest.hexdigest()
 
 
+def one_page(run, report):
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    m = report["capture"]
+    g = report["geometry"]
+    r = report["replay"]
+    f = report["smaller_step_loaded"]
+    overlap = report["overlap_at_native_load_centroid"]
+    info = json.loads((run / "evaluator/run.json").read_text())
+    nominal = info["physics_substeps"]
+    finer = json.loads((Path(report["run_paths"][2]) / "evaluator/run.json").read_text())["physics_substeps"]
+    d = run / "validation"
+    fig = plt.figure(figsize=(8.5, 11), facecolor="white")
+    fig.text(0.07, 0.958, "USB hub bimanual calibration", fontsize=21, weight="bold", color="#172b3b")
+    fig.text(
+        0.07,
+        0.928,
+        "Genesis full FEM    /    AIRBOT Play + G2    /    10 seconds at 60 Hz    /    Two cameras at 30 fps",
+        fontsize=9,
+    )
+    release = m["events_s"][2]
+    impact = m["first_jacket_table_contact_after_release_s"]
+    contact_text = (
+        "The jacket stayed clear of the table after release."
+        if impact is None
+        else f"The jacket first loaded the table at {impact:.3f} s after opening began."
+    )
+
+    def pair(values):
+        return " / ".join(f"{x:.2f}" for x in values)
+
+    rows = [
+        (
+            "Geometry",
+            f"{g['vertices']:,} rest vertices and {g['active_tets']:,} active tets. All four material labels and ordered tets match.",
+        ),
+        (
+            "",
+            f"Mass {g['mass_kg'] * 1000:.3f} g. Maximum coordinate error {g['rest_max_abs_error_m']:.2g} m. One face-connected object.",
+        ),
+        (
+            "Housing",
+            f"Both pads engaged at {m['events_s'][0]:.3f} s. Held median left / right loads {pair(m['housing_hold_median_n'])} N.",
+        ),
+        (
+            "",
+            f"Unloaded width {m['unloaded_width_m'] * 1000:.3f} mm. Squeeze change {m['squeeze_width_change_m'] * 1e6:.2f} µm at 100 µm resolution.",
+        ),
+        (
+            "Jacket",
+            f"Both pads engaged at {m['events_s'][1]:.3f} s. Held median left / right loads {pair(m['cable_hold_median_n'])} N.",
+        ),
+        (
+            "",
+            f"Sideways bend {m['local_jacket_bend_xyz_m'][1] * 1000:.1f} mm. Marker excursion in gripper frame {m['material_point_slip_in_gripper_m'] * 1000:.2f} mm.",
+        ),
+        (
+            "Contact",
+            f"Minimum pad/table clearance {np.min(m['min_pad_table_clearance_m']) * 1000:.2f} mm. Maximum sampled jacket/pad overlap {max(v['maximum_m'] for k, v in overlap.items() if k.startswith('jacket')) * 1000:.2f} mm.",
+        ),
+        (
+            "Release",
+            f"Final pad load cleared at {release:.3f} s. Free plug excursion {m['local_plug_motion_after_release_m'] * 1000:.1f} mm.",
+        ),
+        ("", contact_text),
+        (
+            "Replay",
+            f"All three events reproduced. Peak cable / plug error {r['max_local_cable_m'] * 1000:.3g} / {r['max_local_plug_m'] * 1000:.3g} mm.",
+        ),
+        (
+            "Refinement",
+            f"{60 * nominal} → {60 * finer} Hz. Loaded cable / plug errors {f['max_local_cable_m'] * 1000:.3f} / {f['max_local_plug_m'] * 1000:.3f} mm.",
+        ),
+        (
+            "",
+            f"Peak pad error {f['max_pad_n']:.3f} N. Limits 1 mm, 0.05 N and one control tick. All FEM and SAP substeps converged.",
+        ),
+    ]
+    y = 0.895
+    for label, value in rows:
+        fig.text(0.07, y, label, fontsize=8.3, weight="bold", color="#23475b")
+        fig.text(0.19, y, value, fontsize=8.2)
+        y -= 0.0185
+    ax = fig.add_axes([0.085, 0.055, 0.83, 0.61])
+    ax.imshow(plt.imread(d / "signals.png"))
+    ax.set_axis_off()
+    fig.text(0.07, 0.025, f"Acquisition commit {info['git_commit']}", fontsize=7, color="#47535b")
+    fig.savefig(d / "result.pdf", metadata={"Title": "USB hub bimanual calibration"})
+    plt.close(fig)
+
+
 def package(run):
     obs = run / "observations"
     validation = run / "validation"
@@ -82,6 +176,7 @@ def package(run):
             archived = stream.extractfile("observations/" + p.relative_to(obs).as_posix())
             assert hashlib.sha256(archived.read()).hexdigest() == sha256(p)
     (validation / "archive.sha256").write_text(f"{sha256(archive)}  {archive.name}\n")
+    one_page(run, report)
     print(f"{archive} contains {len(files)} files plus its checksum manifest")
 
 

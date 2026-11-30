@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 import trimesh
 from observations import RESOLUTION, export, landmarks, signals
+from pad_overlap import measure as pad_overlap
 from scipy.spatial.transform import Rotation
 
 ASSET = Path(__file__).resolve().parents[4] / "inputs/examples/10_heterogeneous/assets/usb_hub_gen_coarse"
@@ -280,6 +281,7 @@ def main(capture, replay, refined):
         measurement_resolution=RESOLUTION,
         geometry=s["geometry"],
         capture=m,
+        overlap_at_native_load_centroid=pad_overlap(capture, ASSET),
         replay=rep,
         smaller_step_loaded=fine,
         run_diagnostics=metrics,
