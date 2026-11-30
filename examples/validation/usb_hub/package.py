@@ -164,6 +164,19 @@ def package(run):
             last_s=float(tracks["time_s"][-1]),
             visible_frames={str(n): int(v) for n, v in zip(tracks["names"], visible.sum(axis=0))},
         )
+    vertices = np.load(run / "evaluator/vertices_m.npy", mmap_mode="r")
+    camera = cameras["overview"]
+    ext = np.asarray(camera["world_to_camera_cv"])
+    intrinsics = np.asarray(camera["K"])
+    border = np.array([np.inf, np.inf])
+    for tick in tracks["tick"]:
+        point = vertices[tick] @ ext[:3, :3].T + ext[:3, 3]
+        assert np.all(point[:, 2] > 0)
+        image = point @ intrinsics.T
+        uv = image[:, :2] / image[:, 2:]
+        border = np.minimum(border, np.minimum(uv.min(axis=0), np.array(camera["image_size"]) - 1 - uv.max(axis=0)))
+    assert np.all(border >= 0)
+    videos["overview"]["minimum_whole_object_frame_margin_xy_px"] = border.tolist()
     (validation / "media.json").write_text(json.dumps(videos, indent=2) + "\n")
     files = sorted(p for p in obs.rglob("*") if p.is_file() and p.name != "SHA256SUMS")
     manifest = "".join(f"{sha256(p)}  {p.relative_to(obs)}\n" for p in files)
