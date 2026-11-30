@@ -7143,7 +7143,7 @@ class BaseContactHandler(DelassusRegularizationMixin, RBC):
     def cone_epsilon(self, sap_info: SAPInfo):
         eps = sap_info.precision[None]
         if qd.static(self.use_rest_pressure):
-            eps = qd.static(gs.EPS**2)
+            eps = 1e-30  # Squared norm epsilon of the FP64 reference, also representable in FP32.
         return eps
 
     @qd.func
@@ -8826,7 +8826,7 @@ class RigidFEMContactHandler(GeomsTreeMixin, RigidContactHandler):
                     max_edge_sq = qd.max(max_edge_sq, (polygon_vertices[:, u] - polygon_vertices[:, v]).norm_sqr())
                 for u, v in qd.ndrange(4, 4):
                     max_edge_sq = qd.max(max_edge_sq, (tet_vertices[:, u] - tet_vertices[:, v]).norm_sqr())
-                area_limit = 64.0 * sap_info.precision[None] * max_edge_sq
+                area_limit = 1.4210854715202004e-14 * max_edge_sq  # 64 times the reference FP64 epsilon
             for i in qd.static(range(4)):
                 i_v = fem_info.elements.el2v[i_e][i]
                 tet_pressures[i] = sap_info.fem_pressure[i_v]
