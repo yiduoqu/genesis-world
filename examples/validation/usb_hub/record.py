@@ -148,7 +148,9 @@ def run(args):
                 "dt": 1 / (hz * sub),
                 "fem": scene.options.fem.model_dump(mode="json"),
                 "sap": scene.options.coupler.model_dump(mode="json"),
-                "timing": "Synchronized scene.step wall time, includes integrated solver health, excludes rendering, explicit telemetry, first 60 control ticks and the first substep of each new contact regime.",
+                "timing": "Synchronized physics-only calls over fixed observed contact windows."
+                if args.timing_only
+                else "Synchronized scene.step wall time, includes integrated solver health, excludes rendering, explicit telemetry, first 60 control ticks and the first substep of each new contact regime.",
             },
             indent=2,
         )
