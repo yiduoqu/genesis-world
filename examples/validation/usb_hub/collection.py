@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 import numpy as np
+from observations import signals
 
 
 def read(path):
@@ -14,6 +15,40 @@ def read(path):
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def refinement_phases(clip, report, times):
+    """Locate peak errors before grasp, across loading and after jacket release."""
+    markers = read(clip / "observations/landmarks.json")
+    coarse, fine = (
+        signals(np.load(folder / "evaluator/vertices_m.npy", mmap_mode="r"), markers)
+        for folder in (clip, clip / "validation/half-step")
+    )
+    world_mm = 1000 * np.linalg.norm(coarse[0] - fine[0], axis=-1)
+    local_mm = 1000 * np.linalg.norm(coarse[2] - fine[2], axis=-1)
+    masks = {
+        "all": times >= 0,
+        "preload": times < 3,
+        "loaded": (times >= 3) & (times <= report["program"]["opening_start_s"] + 0.25),
+        "free": times >= report["capture"]["events_s"][2],
+    }
+    result = {}
+    for phase, mask in masks.items():
+        peaks = {}
+        for channel, values, selection in (
+            ("world", world_mm, slice(None)),
+            ("cable", local_mm, slice(5, -2)),
+            ("plug", local_mm, slice(-1, None)),
+        ):
+            difference = values[mask, selection]
+            t, marker = np.unravel_index(np.argmax(difference), difference.shape)
+            peaks[channel] = {
+                "max_mm": float(difference[t, marker]),
+                "time_s": float(times[mask][t]),
+                "marker": markers[selection][marker]["name"],
+            }
+        result[phase] = peaks
+    return result
 
 
 def check(root):
@@ -65,6 +100,8 @@ def check(root):
             with np.load(obs / "sensors.npz") as data:
                 preload = np.median(data["pad_normal_load_n"][309:322], axis=0)
                 pose = np.median(data["pad_link_position_m"][309:322], axis=0)
+                phases = refinement_phases(clip, report, data["time_s"])
+            (val / "refinement-phases.json").write_text(json.dumps(phases, indent=2) + "\n")
             if split == "calibration":
                 assert np.max(np.abs(preload - base_preload)) <= base_app["resolution"]["normal_load_n"] + 1e-12
                 assert np.max(np.linalg.norm(pose - base_pose, axis=-1)) <= base_app["resolution"]["position_m"]
