@@ -1,0 +1,101 @@
+{
+  "object_translation_m": [
+    0.18,
+    0,
+    0.0077
+  ],
+  "table_size_m": [
+    0.65,
+    0.64,
+    0.055
+  ],
+  "table_center_m": [
+    0.224,
+    0,
+    -0.0275
+  ],
+  "base_positions_m": [
+    [
+      0.0,
+      -0.24,
+      0.0
+    ],
+    [
+      0.69,
+      0.24,
+      0.0
+    ]
+  ],
+  "base_yaw_deg": [
+    0,
+    180
+  ],
+  "arm_kp": 1600,
+  "arm_kv": 65,
+  "arm_effort_limit_nm": 35,
+  "finger_kp": [
+    3200,
+    1600
+  ],
+  "finger_kv": [
+    22,
+    12
+  ],
+  "finger_force_limits_n": [
+    3.2,
+    0.75
+  ],
+  "housing_grasp_x_m": 0.187,
+  "jacket_grasp_x_m": 0.475,
+  "housing_gap_m": 0.032,
+  "jacket_gap_m": 0.003,
+  "housing_tcp_z_m": 0.01,
+  "jacket_tcp_z_m": 0.0058,
+  "housing_lift_m": 0.012,
+  "jacket_lift_m": 0.02,
+  "jacket_sweep_m": 0.023,
+  "control_hz": 60,
+  "substeps": 12,
+  "finger_sdf_cell_m": 0.00075,
+  "sap_sigma": 0.5,
+  "pressure_gradient_pa_per_m": 1500000000,
+  "fem_friction": 0.7,
+  "pad_friction": 0.85,
+  "table_friction": 0.36,
+  "cameras": {
+    "overview": {
+      "eye": [
+        0.46,
+        -0.69,
+        0.6
+      ],
+      "look_at": [
+        0.37,
+        0.0,
+        0.075
+      ],
+      "vertical_fov_deg": 38
+    },
+    "closeup": {
+      "eye": [
+        0.644,
+        -0.126,
+        0.146
+      ],
+      "look_at": [
+        0.475,
+        0.012,
+        0.016
+      ],
+      "vertical_fov_deg": 26
+    }
+  },
+  "image_size": [
+    1280,
+    720
+  ],
+  "tangent_relaxation_s": 0.5,
+  "rayleigh_alpha_per_s": 4.0,
+  "rayleigh_beta_s": 0.0015,
+  "housing_approach_gap_m": 0.04
+}

@@ -18,6 +18,7 @@ from quadrants.algorithms import sort_scratch_slots
 import genesis as gs
 import genesis.utils.element as eu
 import genesis.utils.geom as gu
+from genesis.utils.raycast_qd import closest_point_on_triangle
 import genesis.utils.simt as su
 from genesis.constants import IntEnum
 from genesis.engine.bvh import (
@@ -2570,7 +2571,7 @@ def kernel_snapshot_sap_contacts(
                     yt = vc[:2] * handler.contact_pairs.contact_info.Rt_inv[i_p]
                     vn_hat = handler.contact_pairs.contact_info.vn_hat[i_p]
                     yn = (vn_hat - vc[2]) * handler.contact_pairs.contact_info.Rn_inv[i_p]
-                    is_sticking = yt.norm(sap_info.precision[None]) <= handler.contact_pairs.contact_info.mu[i_p] * yn
+                    is_sticking = yt.norm(handler.cone_epsilon(sap_info)) <= handler.contact_pairs.contact_info.mu[i_p] * yn
                 mode = qd.int32(RigidFEMReadbackMode.STICK if is_sticking else RigidFEMReadbackMode.SLIDE)
             readback.mode[i_p] = mode
 
@@ -7131,8 +7132,18 @@ class BaseContactHandler(DelassusRegularizationMixin, RBC):
     n_fem_corners = 0
     n_rigid_sides = 0
     n_coarse_sides = 1
+    use_rest_pressure = False
+    tangent_relaxation_s = 0.0
+
     # The rows of the Delassus operator of a contact pair (see compute_delassus)
     n_delassus_rows = 3
+
+    @qd.func
+    def cone_epsilon(self, sap_info: SAPInfo):
+        eps = sap_info.precision[None]
+        if qd.static(self.use_rest_pressure):
+            eps = qd.static(gs.EPS**2)
+        return eps
 
     @qd.func
     def n_constraints(self):
@@ -7337,6 +7348,8 @@ class BaseContactHandler(DelassusRegularizationMixin, RBC):
         w_rms = W.norm() / 3.0 * self.contact_pairs.contact_info.k_patch[i_p] / k
         Rn = qd.max(sap_info.beta_factor[None] * w_rms, 1.0 / (dt * k * (dt + taud)))
         Rt = sap_info.sigma[None] * w_rms
+        if qd.static(self.tangent_relaxation_s > 0):
+            Rt = 1.0 / (dt * k * qd.static(self.tangent_relaxation_s))
         self.contact_pairs.contact_info.Rn[i_p] = Rn
         self.contact_pairs.contact_info.Rt[i_p] = Rt
         self.contact_pairs.contact_info.Rn_inv[i_p] = 1.0 / Rn
@@ -7416,7 +7429,7 @@ class BaseContactHandler(DelassusRegularizationMixin, RBC):
                 ]
             )
             y = (qd.Vector([0.0, 0.0, self.contact_pairs.contact_info.vn_hat[i_p]]) - vc) * R_inv
-            yr = y[:2].norm(sap_info.precision[None])
+            yr = y[:2].norm(self.cone_epsilon(sap_info))
             yn = y[2]
             t_hat = y[:2] / yr
             mu = self.contact_pairs.contact_info.mu[i_p]
@@ -8566,6 +8579,11 @@ class RigidFEMContactHandler(GeomsTreeMixin, RigidContactHandler):
     ) -> None:
         fem_solver = simulator.fem_solver
         rigid_solver = simulator.rigid_solver
+        self.rest_pressure_slope = options.rigid_fem_rest_pressure_gradient
+        self.use_rest_pressure = self.rest_pressure_slope is not None
+        self.tangent_relaxation_s = options.rigid_fem_tangent_relaxation_s or 0.0
+        if self.use_rest_pressure:
+            self._init_rest_boundary(fem_solver)
         # The key of a pair is its rigid face and its FEM tet
         self.key_bits = max(1, rigid_solver.n_faces - 1).bit_length() + max(1, fem_solver.n_elements - 1).bit_length()
         # Each pair of a triangle of a geom and a surface tet gives one candidate and one contact at most
@@ -8605,6 +8623,72 @@ class RigidFEMContactHandler(GeomsTreeMixin, RigidContactHandler):
             get_meshes_trees(rigid_solver, dyn_info.verts.init_pos, dyn_info.faces.verts_idx, faces_range),
             rigid_solver.dyn_state.geoms,
         )
+
+    def _init_rest_boundary(self, fem_solver):
+        """Exact candidate lists for closest-boundary queries anywhere inside each tet."""
+        from scipy.spatial import cKDTree
+        from genesis.utils.misc import tensor_to_array
+
+        offsets = [0]
+        candidates = []
+        triangles = []
+        vertices = []
+        face_start = 0
+        for entity in fem_solver.entities:
+            rest = tensor_to_array(entity.init_positions)
+            vertices.append(rest)
+            faces = rest[entity._surface_tri_np]
+            triangles.append(faces)
+            centers = faces.mean(axis=1)
+            radii = np.linalg.norm(faces - centers[:, None], axis=2).max(axis=1)
+            tree = cKDTree(centers)
+            tets = rest[entity.elems]
+            centers_t = tets.mean(axis=1)
+            radii_t = np.linalg.norm(tets - centers_t[:, None], axis=2).max(axis=1)
+            # A face centroid is itself on the boundary. The nearest-centroid
+            # distance bounds the true distance at the tetrahedron center.
+            reach = tree.query(centers_t)[0] + 2 * radii_t
+            for center, limit in zip(centers_t, reach, strict=True):
+                ids = np.asarray(tree.query_ball_point(center, limit + radii.max() + 1e-12))
+                ids = ids[np.linalg.norm(centers[ids] - center, axis=1) <= limit + radii[ids] + 1e-12]
+                candidates.extend(face_start + np.sort(ids))
+                offsets.append(len(candidates))
+            face_start += len(faces)
+
+        rest = np.concatenate(vertices)
+        faces = np.concatenate(triangles)
+        self.rest_vertices = qd.field(gs.qd_vec3, shape=len(rest))
+        self.rest_triangles = qd.field(gs.qd_vec3, shape=faces.shape[:2])
+        self.boundary_offsets = qd.field(gs.qd_int, shape=len(offsets))
+        self.boundary_faces = qd.field(gs.qd_int, shape=len(candidates))
+        self.rest_vertices.from_numpy(rest)
+        self.rest_triangles.from_numpy(faces)
+        self.boundary_offsets.from_numpy(np.asarray(offsets, dtype=np.int32))
+        self.boundary_faces.from_numpy(np.asarray(candidates, dtype=np.int32))
+
+    @qd.func
+    def _rest_pressure(self, i_e, tet_vertices, barycentric, fem_info: FEMInfo):
+        rest = qd.Matrix.zero(gs.qd_float, 3, 4)
+        for j in qd.static(range(4)):
+            rest[:, j] = self.rest_vertices[fem_info.elements.el2v[i_e][j]]
+        point = rest @ barycentric
+        best = qd.cast(1e30, gs.qd_float)
+        delta = qd.Vector.zero(gs.qd_float, 3)
+        for k in range(self.boundary_offsets[i_e], self.boundary_offsets[i_e + 1]):
+            face = self.boundary_faces[k]
+            closest = closest_point_on_triangle(
+                point, self.rest_triangles[face, 0], self.rest_triangles[face, 1], self.rest_triangles[face, 2]
+            )
+            diff = point - closest
+            if diff.norm_sqr() < best:
+                best = diff.norm_sqr()
+                delta = diff
+        ds = qd.Matrix.cols([tet_vertices[:, j] - tet_vertices[:, 3] for j in qd.static(range(3))])
+        deformation = ds @ fem_info.elements.B[i_e]
+        depth = qd.sqrt(best)
+        slope = qd.static(self.rest_pressure_slope)
+        gradient = deformation.inverse().transpose() @ (delta * (slope / qd.max(depth, 1e-15)))
+        return depth * slope, gradient
 
     @qd.func
     def detection(
@@ -8667,8 +8751,9 @@ class RigidFEMContactHandler(GeomsTreeMixin, RigidContactHandler):
                 continue
             normal = normal / magnitude
             g0 = sap_state.fem_pressure_gradient[i_q, i_b]
-            if g0.dot(normal) <= sap_info.contact_gradient_rtol[None] * g0.norm():
-                continue
+            if qd.static(not self.use_rest_pressure):
+                if g0.dot(normal) <= sap_info.contact_gradient_rtol[None] * g0.norm():
+                    continue
 
             intersection_code = qd.int32(0)
             for i in qd.static(range(4)):
@@ -8755,6 +8840,9 @@ class RigidFEMContactHandler(GeomsTreeMixin, RigidContactHandler):
             grad = sap_state.fem_pressure_gradient[i_e, i_b]
             rigid_g = grad.dot(normal)
             pressure = barycentric0.dot(tet_pressures)
+            if qd.static(self.use_rest_pressure):
+                pressure, grad = self._rest_pressure(i_e, tet_vertices, barycentric0, fem_info)
+                rigid_g = grad.dot(normal)
             if rigid_g <= sap_info.contact_gradient_rtol[None] * grad.norm():
                 continue
             # TODO: The published hydroelastic model treats the rigid side as infinitely stiff (g = FEM gradient alone).

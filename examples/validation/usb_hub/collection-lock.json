@@ -1,0 +1,37 @@
+{
+  "frozen_control_commit": "8b56617e926c3c4c0c9bd32d8a67908e2bc8e124",
+  "mesh_sha256": "c9dd0e1264207d318aa14e718082289d8be7d8d1ca7a96b05b90290ac3a651fb",
+  "physical_config_sha256": "6168c01ca5b2fdd85b894c800b6a3d1ed67b1701e0158cbd29dd814ff2c9c164",
+  "control_hz": 60,
+  "physics_hz": 720,
+  "cameras_fps": 30,
+  "command_dtype": "little endian float64, C order, shape (control ticks,2,8)",
+  "calibration": [
+    {
+      "id": "calibration-1-reference",
+      "program": "reference",
+      "commands_f64_sha256": "933a735a8c73c0f8ede7768016992cd10e0d9be3e094293aa13a685ec5df241b",
+      "ticks": 600
+    },
+    {
+      "id": "calibration-2-faster-bend",
+      "program": "faster",
+      "commands_f64_sha256": "9f32d56513bbe44b3cd7bb9573ef0402f896ba8289746d648e14e8b505d1c847",
+      "ticks": 600
+    },
+    {
+      "id": "calibration-3-vertical-lift",
+      "program": "vertical",
+      "commands_f64_sha256": "1ef7dc92b69b7ba21e36bc4cadaeadfd5828931d54451013a91cc513a642d235",
+      "ticks": 750
+    }
+  ],
+  "held_out": [
+    {
+      "id": "held-out-diagonal",
+      "program": "diagonal",
+      "commands_f64_sha256": "aa0ddd34aa0f0c16ac1e8b9b4083e1ef17bcb03be249e972a68bca80ffee4146",
+      "ticks": 600
+    }
+  ]
+}

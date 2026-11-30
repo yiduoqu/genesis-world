@@ -283,6 +283,8 @@ class SAPCouplerOptions(BaseCouplerOptions):
     hydroelastic_stiffness: PositiveFloat = 1e8
     enable_fem_self_collision: StrictBool = True
     enable_rigid_fem_contact: StrictBool = True
+    rigid_fem_rest_pressure_gradient: PositiveFloat | None = None
+    rigid_fem_tangent_relaxation_s: PositiveFloat | None = None
     max_rigid_fem_snap_constraints: NonNegativeInt = 0
     enable_rigid_fem_snap_coarse_preconditioner: StrictBool = False
     enable_rigid_fem_snap_coarse_all_materials: StrictBool = False
