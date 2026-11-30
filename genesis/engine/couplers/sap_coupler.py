@@ -6820,6 +6820,10 @@ class BaseContactHandler(RBC):
         self.sim = simulator
         self.coupler = simulator.coupler
         self.n_contact_pairs = qd.field(gs.qd_int, shape=())
+        # The Coulomb cone is homogeneous in impulse. Adding a length-scale
+        # epsilon under sqrt changes its active set for sub-micronewton-second
+        # patches. Preserve the legacy regularization outside rest-surface contact.
+        self.tangent_norm_epsilon = gs.EPS if self.coupler.options.rigid_fem_rest_pressure_gradient is None else gs.EPS**2
         self.sap_contact_info_type = qd.types.struct(
             k=gs.qd_float,  # contact stiffness
             phi0=gs.qd_float,  # initial signed distance
@@ -6894,7 +6898,7 @@ class BaseContactHandler(RBC):
         y[0] *= sap_info[i_p].Rt_inv
         y[1] *= sap_info[i_p].Rt_inv
         y[2] *= sap_info[i_p].Rn_inv
-        yr = y[:2].norm(gs.EPS)
+        yr = y[:2].norm(qd.static(self.tangent_norm_epsilon))
         yn = y[2]
 
         t_hat = y[:2] / yr
@@ -6939,7 +6943,7 @@ class BaseContactHandler(RBC):
         y[0] *= sap_info[i_p].Rt_inv
         y[1] *= sap_info[i_p].Rt_inv
         y[2] *= sap_info[i_p].Rn_inv
-        yr = y[:2].norm(gs.EPS)
+        yr = y[:2].norm(qd.static(self.tangent_norm_epsilon))
         yn = y[2]
 
         t_hat = y[:2] / yr
@@ -8548,6 +8552,10 @@ class RigidFemTriTetContactHandler(RigidFEMContactHandler):
         super().__init__(simulator)
         self.name = "RigidFemTriTetContactHandler"
         self.eps = eps
+        self.rest_pressure_slope = self.coupler.options.rigid_fem_rest_pressure_gradient
+        self.use_rest_pressure = self.rest_pressure_slope is not None
+        if self.rest_pressure_slope is not None:
+            self._init_rest_boundary()
         self.area_eps = float(np.finfo(gs.np_float).eps)
         self.contact_candidate_type = qd.types.struct(
             batch_idx=gs.qd_int,  # batch index
@@ -8634,6 +8642,72 @@ class RigidFemTriTetContactHandler(RigidFEMContactHandler):
             gs.qd_vec3, shape=(self.max_contact_pairs, self.max_entity_dofs)
         )
         self.W = qd.field(gs.qd_mat3, shape=(self.max_contact_pairs,))
+
+    def _init_rest_boundary(self):
+        """Exact candidate lists for closest-boundary queries anywhere inside each tet."""
+        from scipy.spatial import cKDTree
+        from genesis.utils.misc import tensor_to_array
+
+        offsets = [0]
+        candidates = []
+        triangles = []
+        vertices = []
+        face_start = 0
+        for entity in self.fem_solver.entities:
+            rest = tensor_to_array(entity.init_positions)
+            vertices.append(rest)
+            faces = rest[entity._surface_tri_np]
+            triangles.append(faces)
+            centers = faces.mean(axis=1)
+            radii = np.linalg.norm(faces - centers[:, None], axis=2).max(axis=1)
+            tree = cKDTree(centers)
+            tets = rest[entity.elems]
+            centers_t = tets.mean(axis=1)
+            radii_t = np.linalg.norm(tets - centers_t[:, None], axis=2).max(axis=1)
+            # A face centroid is itself on the boundary. The nearest-centroid
+            # distance bounds the true distance at the tetrahedron center.
+            reach = tree.query(centers_t)[0] + 2 * radii_t
+            for center, limit in zip(centers_t, reach, strict=True):
+                ids = np.asarray(tree.query_ball_point(center, limit + radii.max() + 1e-12))
+                ids = ids[np.linalg.norm(centers[ids] - center, axis=1) <= limit + radii[ids] + 1e-12]
+                candidates.extend(face_start + np.sort(ids))
+                offsets.append(len(candidates))
+            face_start += len(faces)
+
+        rest = np.concatenate(vertices)
+        faces = np.concatenate(triangles)
+        self.rest_vertices = qd.field(gs.qd_vec3, shape=len(rest))
+        self.rest_triangles = qd.field(gs.qd_vec3, shape=faces.shape[:2])
+        self.boundary_offsets = qd.field(gs.qd_int, shape=len(offsets))
+        self.boundary_faces = qd.field(gs.qd_int, shape=len(candidates))
+        self.rest_vertices.from_numpy(rest)
+        self.rest_triangles.from_numpy(faces)
+        self.boundary_offsets.from_numpy(np.asarray(offsets, dtype=np.int32))
+        self.boundary_faces.from_numpy(np.asarray(candidates, dtype=np.int32))
+
+    @qd.func
+    def _rest_pressure(self, i_e, tet_vertices, barycentric):
+        rest = qd.Matrix.zero(gs.qd_float, 3, 4)
+        for j in qd.static(range(4)):
+            rest[:, j] = self.rest_vertices[self.fem_solver.elements_i[i_e].el2v[j]]
+        point = rest @ barycentric
+        best = qd.cast(1e30, gs.qd_float)
+        delta = qd.Vector.zero(gs.qd_float, 3)
+        for k in range(self.boundary_offsets[i_e], self.boundary_offsets[i_e + 1]):
+            face = self.boundary_faces[k]
+            closest = gu.closest_point_on_triangle(
+                point, self.rest_triangles[face, 0], self.rest_triangles[face, 1], self.rest_triangles[face, 2]
+            )
+            diff = point - closest
+            if diff.norm_sqr() < best:
+                best = diff.norm_sqr()
+                delta = diff
+        ds = qd.Matrix.cols([tet_vertices[:, j] - tet_vertices[:, 3] for j in qd.static(range(3))])
+        deformation = ds @ self.fem_solver.elements_i[i_e].B
+        depth = qd.sqrt(best)
+        slope = qd.static(self.rest_pressure_slope)
+        gradient = deformation.inverse().transpose() @ (delta * (slope / qd.max(depth, 1e-15)))
+        return depth * slope, gradient
 
     @qd.func
     def compute_jacobian(
@@ -8726,7 +8800,8 @@ class RigidFemTriTetContactHandler(RigidFEMContactHandler):
             valid_normal = magnitude_sqr >= gs.EPS
             if valid_normal == True:
                 normal *= qd.rsqrt(magnitude_sqr)
-                valid_normal = g0.dot(normal) >= gs.EPS
+                if qd.static(not self.use_rest_pressure):
+                    valid_normal = g0.dot(normal) >= gs.EPS
             if valid_normal == True:
                 intersection_code = qd.int32(0)
                 for i in qd.static(range(4)):
@@ -8897,6 +8972,9 @@ class RigidFemTriTetContactHandler(RigidFEMContactHandler):
             )
             contact_gradient = self.coupler.fem_pressure_gradient[i_b, i_e]
             pressure = barycentric0.dot(tet_pressures)
+            if qd.static(self.use_rest_pressure):
+                pressure, contact_gradient = self._rest_pressure(i_e, tet_vertices, barycentric0)
+                rigid_g = contact_gradient.dot(self.contact_candidates[i_c].normal)
             h_cell_sqr = 0.0
             for i, j in qd.ndrange(4, 4):
                 h_cell_sqr = qd.max(
@@ -8964,7 +9042,7 @@ class RigidFemTriTetContactHandler(RigidFEMContactHandler):
             y[0] *= sap_info[i_p].Rt_inv
             y[1] *= sap_info[i_p].Rt_inv
             y[2] *= sap_info[i_p].Rn_inv
-            yr = y[:2].norm(gs.EPS)
+            yr = y[:2].norm(qd.static(self.tangent_norm_epsilon))
             mode = self.compute_contact_mode(sap_info[i_p].mu, sap_info[i_p].mu_hat, yr, y[2])
             self.contact_pairs[i_p].public_relative_velocity = velocity
             self.contact_pairs[i_p].public_gamma = sap_info[i_p].gamma

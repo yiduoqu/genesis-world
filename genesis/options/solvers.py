@@ -244,6 +244,8 @@ class SAPCouplerOptions(BaseCouplerOptions):
     fem_floor_contact_type: Literal["tet", "vert", "none"] = "tet"
     enable_fem_self_tet_contact: StrictBool = True
     rigid_floor_contact_type: Literal["tet", "vert", "none"] = "tet"
+    # Optional Pa/m slope for contact pressure sampled directly against the rest boundary.
+    rigid_fem_rest_pressure_gradient: PositiveFloat | None = None
     enable_rigid_fem_contact: StrictBool = True
     # Zero leaves finite bilateral vertex/link snap coupling disabled and unallocated.
     max_rigid_fem_snap_constraints: NonNegativeInt = 0
