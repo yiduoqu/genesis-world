@@ -107,14 +107,14 @@ def run(args):
             max_vertex_constraints=0,
             damping_alpha=cfg.get("rayleigh_alpha_per_s", 0.5),
             damping_beta=cfg.get("rayleigh_beta_s", 0.0005),
-            enable_qualification_safety_extrema=True,
+            enable_qualification_safety_extrema=not args.timing_only,
         ),
         coupler_options=gs.options.SAPCouplerOptions(
             linear_solver="pcg" if gx else "contact_schur",
             n_sap_iterations=100 if gx else 220,
             n_pcg_iterations=100,
             n_linesearch_iterations=10 if gx else 18,
-            enable_completed_solver_health=True,
+            enable_completed_solver_health=not args.timing_only,
             enable_rigid_fem_snap_coarse_preconditioner=gx,
             enable_rigid_fem_snap_coarse_all_materials=gx,
             max_rigid_fem_snap_constraints=16 if gx else 0,
@@ -215,6 +215,44 @@ def run(args):
             indent=2,
         )
     )
+    if args.timing_only:
+        # Each window starts well after this contact regime's first kernel launches.
+        # GPU synchronization brackets physics only, once per full control interval.
+        windows = {"settled": (30, 60), "housing": (240, 265), "loaded": (325, 445), "released": (510, 590)}
+        timings = {name: [] for name in windows}
+        for k in range(steps):
+            for i, arm in enumerate(arms):
+                arm.control_dofs_position(commands[k, i : i + 1], dofs_idx_local=dofs[i])
+            qd.sync()
+            torch.cuda.synchronize()
+            clock = time.perf_counter()
+            for _ in range(sub):
+                scene.step(update_visualizer=False, refresh_visualizer=False)
+            qd.sync()
+            torch.cuda.synchronize()
+            elapsed = time.perf_counter() - clock
+            for phase, (low, high) in windows.items():
+                if low <= k < high:
+                    timings[phase].append(elapsed)
+            if k % 60 == 0:
+                print(f"Timing tick {k}/{steps}", flush=True)
+        assert not scene.get_rigid_fem_snap_constraints()["rows"]
+        np.savez(ev / "timing_endpoint.npz", vertices_m=array(hub.get_verts_pos())[0])
+        (ev / "physics-only.json").write_text(
+            json.dumps(
+                {
+                    "windows_control_ticks": windows,
+                    "window_tick_wall_s": timings,
+                    "steps": steps,
+                    "substeps_per_tick": sub,
+                    "settings": args.solver,
+                    "precision": args.precision,
+                    "gpu": torch.cuda.get_device_name(),
+                },
+                indent=2,
+            )
+        )
+        return
     np.savez(ev / "material.npz", **material)
     state_vertices = np.lib.format.open_memmap(ev / "vertices_m.npy", "w+", np.float64, (steps + 1, len(rest), 3))
     state_vertices[0] = rest
@@ -353,6 +391,7 @@ if __name__ == "__main__":
     p.add_argument("--precision", choices=("64", "32"), default="64")
     p.add_argument("--contact", choices=("stock", "pressure", "archived"), default="archived")
     p.add_argument("--newton", type=int)
+    p.add_argument("--timing-only", action="store_true")
     p.add_argument("--role", choices=("settle", "housing", "cable", "fine", "record"), default="record")
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--steps", type=int)
