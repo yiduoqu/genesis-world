@@ -58,6 +58,14 @@ def pad_clearance(run, data):
     center = np.array(cfg["table_center_m"][:2])
     half = np.array(cfg["table_size_m"][:2]) / 2
     lowest = np.full((2, 2), np.inf)
+    binding = np.load(ASSET / "appearance/visual_to_physics.npz")
+    all_faces = binding["physics_vertex_indices"][binding["visual_faces"]]
+    states = np.load(run / "evaluator/vertices_m.npy", mmap_mode="r")
+    plug_ids = np.unique(all_faces[binding["boundary_face_part_ids"] == 3])
+    plug_points = states[:, plug_ids]
+    plug_lo = plug_points.min(axis=1)
+    plug_hi = plug_points.max(axis=1)
+    gap_bound = np.inf
     for j, name in enumerate(PAD_LINKS):
         collision = tree.find(f"./link[@name='{name}']/collision")
         origin = collision.find("origin")
@@ -69,12 +77,16 @@ def pad_clearance(run, data):
         )
         for i, names in enumerate(data["info"]["link_names"]):
             poses = data["links"][:, i, names.index(name)]
-            for pose in poses:
+            for tick, pose in enumerate(poses):
                 world = Rotation.from_quat(pose[[4, 5, 6, 3]]).apply(v) + pose[:3]
+                separation = np.maximum(
+                    np.maximum(world.min(axis=0) - plug_hi[tick], plug_lo[tick] - world.max(axis=0)), 0.0
+                )
+                gap_bound = min(gap_bound, np.linalg.norm(separation))
                 over = np.all(np.abs(world[:, :2] - center) <= half, axis=1)
                 if np.any(over):
                     lowest[i, j] = min(lowest[i, j], world[over, 2].min() - top)
-    return lowest
+    return lowest, float(gap_bound)
 
 
 def excursion(track, mask):
@@ -114,6 +126,7 @@ def describe(run, s, defs):
             )
             bounds.append([local.min(axis=0).tolist(), local.max(axis=0).tolist()])
         local_pad_centroids.append(bounds)
+    clearance, plug_gap = pad_clearance(run, s)
     normal_alignment = {}
     if "contact_normal_resultant_n" in s:
         for i, (role, mask) in enumerate([("housing", housing), ("jacket", cable)]):
@@ -153,7 +166,8 @@ def describe(run, s, defs):
             float(np.nanmin(centroid_split[housing, 0])),
             float(np.nanmin(centroid_split[cable, 1])),
         ],
-        min_pad_table_clearance_m=pad_clearance(run, s).tolist(),
+        min_pad_table_clearance_m=clearance.tolist(),
+        minimum_finger_plug_distance_lower_bound_m=plug_gap,
         peak_effective_pad_penetration_m=s["penetration"].max(axis=0).tolist(),
         unloaded_width_m=float(np.median(s["width"][rest])),
         squeeze_width_change_m=float(np.median(abs_width[(t >= 2.97) & (t <= 3.1)])),
