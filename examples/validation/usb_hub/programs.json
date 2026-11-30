@@ -1,0 +1,198 @@
+{
+  "reference": {
+    "directory": "calibration-1-reference",
+    "designation": "calibration",
+    "description": "Reference lateral bend",
+    "grasp_offset_m": 0,
+    "main_motion_start_s": 6,
+    "main_motion_end_s": 7.1,
+    "peak_hold_end_s": 7.5,
+    "opening_start_s": 7.5,
+    "withdrawal_end_s": 8.25,
+    "waypoints": [
+      [
+        6,
+        0,
+        0.02,
+        null
+      ],
+      [
+        7.1,
+        0.023,
+        0.02,
+        null
+      ],
+      [
+        7.5,
+        0.023,
+        0.02,
+        null
+      ],
+      [
+        7.75,
+        0.023,
+        0.02,
+        0.03
+      ],
+      [
+        8.25,
+        0.023,
+        0.062,
+        0.034
+      ],
+      [
+        10,
+        0.023,
+        0.062,
+        0.034
+      ]
+    ]
+  },
+  "faster": {
+    "directory": "calibration-2-faster-bend",
+    "designation": "calibration",
+    "description": "Same lateral bend at 1.5 times the reference speed",
+    "grasp_offset_m": 0,
+    "main_motion_start_s": 6,
+    "main_motion_end_s": 6.733333333333333,
+    "peak_hold_end_s": 7.5,
+    "opening_start_s": 7.5,
+    "withdrawal_end_s": 8.25,
+    "waypoints": [
+      [
+        6,
+        0,
+        0.02,
+        null
+      ],
+      [
+        6.733333333333333,
+        0.023,
+        0.02,
+        null
+      ],
+      [
+        7.5,
+        0.023,
+        0.02,
+        null
+      ],
+      [
+        7.75,
+        0.023,
+        0.02,
+        0.03
+      ],
+      [
+        8.25,
+        0.023,
+        0.062,
+        0.034
+      ],
+      [
+        10,
+        0.023,
+        0.062,
+        0.034
+      ]
+    ]
+  },
+  "vertical": {
+    "directory": "calibration-3-vertical-lift",
+    "designation": "calibration",
+    "description": "Slow vertical lift, settled hold and partial vertical unload",
+    "grasp_offset_m": 0,
+    "main_motion_start_s": 5.35,
+    "main_motion_end_s": 7.35,
+    "peak_hold_end_s": 9.15,
+    "opening_start_s": 10,
+    "withdrawal_end_s": 10.75,
+    "waypoints": [
+      [
+        7.35,
+        0,
+        0.03,
+        null
+      ],
+      [
+        9.15,
+        0,
+        0.03,
+        null
+      ],
+      [
+        9.8,
+        0,
+        0.02,
+        null
+      ],
+      [
+        10,
+        0,
+        0.02,
+        null
+      ],
+      [
+        10.25,
+        0,
+        0.02,
+        0.03
+      ],
+      [
+        10.75,
+        0,
+        0.062,
+        0.034
+      ],
+      [
+        12.5,
+        0,
+        0.062,
+        0.034
+      ]
+    ]
+  },
+  "diagonal": {
+    "directory": "held-out-diagonal",
+    "designation": "held-out",
+    "description": "Diagonal lift at a proximal jacket station",
+    "grasp_offset_m": -0.045,
+    "main_motion_start_s": 5.35,
+    "main_motion_end_s": 6.95,
+    "peak_hold_end_s": 7.5,
+    "opening_start_s": 7.5,
+    "withdrawal_end_s": 8.25,
+    "waypoints": [
+      [
+        6.95,
+        0.017,
+        0.018,
+        null
+      ],
+      [
+        7.5,
+        0.017,
+        0.018,
+        null
+      ],
+      [
+        7.75,
+        0.017,
+        0.018,
+        0.03
+      ],
+      [
+        8.25,
+        0.017,
+        0.06,
+        0.034
+      ],
+      [
+        10,
+        0.017,
+        0.06,
+        0.034
+      ]
+    ]
+  }
+}

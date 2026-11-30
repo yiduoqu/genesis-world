@@ -15,7 +15,7 @@ def joint_transform(joint):
     return frame
 
 
-def references(cfg, urdf, role):
+def references(cfg, urdf, role, program=None):
     joints = {j.attrib["name"]: j for j in ET.parse(urdf).findall("joint")}
     arm = [joints[f"joint{k}"] for k in range(1, 7)]
     frames = [joint_transform(j) for j in arm]
@@ -39,6 +39,8 @@ def references(cfg, urdf, role):
             return world @ tip
 
         x = cfg["jacket_grasp_x_m" if side else "housing_grasp_x_m"]
+        if side and program is not None:
+            x += program["grasp_offset_m"]
         z = cfg["jacket_tcp_z_m" if side else "housing_tcp_z_m"]
         gap = cfg["jacket_gap_m" if side else "housing_gap_m"]
         lift = cfg["jacket_lift_m" if side else "housing_lift_m"]
@@ -66,6 +68,14 @@ def references(cfg, urdf, role):
                 (8.25, sweep, z + lift + 0.042, 0.034),
                 (10, sweep, z + lift + 0.042, 0.034),
             ]
+        if program is not None:
+            waypoints = program["waypoints"]
+            if side:
+                keys = keys[:5] + [
+                    (t, dy, z + dz, gap if aperture is None else aperture) for t, dy, dz, aperture in waypoints
+                ]
+            else:
+                keys[-1] = (waypoints[-1][0], *keys[-1][1:])
         if role in ("cable", "fine") and side:
             keys = [
                 (0, 0, z + 0.006, 0.016),

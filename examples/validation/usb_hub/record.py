@@ -68,6 +68,13 @@ def run(args):
         evaluator = args.replay.parent.parent / "evaluator"
         cfg = json.loads((evaluator / "workcell.json").read_text())
         nominal_substeps = json.loads((evaluator / "run.json").read_text())["physics_substeps"]
+    programs = json.loads((HERE / "programs.json").read_text())
+    program_name = args.trajectory
+    if args.replay:
+        program_name = json.loads((evaluator / "run.json").read_text()).get("trajectory", "reference")
+    program = dict(programs[program_name], name=program_name)
+    if args.replay and (evaluator / "program.json").exists():
+        program = json.loads((evaluator / "program.json").read_text())
     sub = args.substeps or nominal_substeps
     hz = cfg["control_hz"]
     out = args.out.resolve()
@@ -75,6 +82,7 @@ def run(args):
     for folder in [ev, obs]:
         folder.mkdir(parents=True, exist_ok=False)
     (ev / "workcell.json").write_text(json.dumps(cfg, indent=2))
+    (ev / "program.json").write_text(json.dumps(program, indent=2) + "\n")
     mesh, material = read_source(ASSET)
     gs.init(backend=gs.cuda, precision="64", seed=0, logging_level="info")
     scene = gs.Scene(
@@ -133,7 +141,7 @@ def run(args):
         commands, initial = archive["commands"], archive["initial"]
         shutil.copyfile(args.replay, obs / "commands.npz")
     else:
-        commands = references(cfg, DERIVED_URDF, args.role)
+        commands = references(cfg, DERIVED_URDF, args.role, program if args.role == "record" else None)
         initial = commands[0].copy()
         np.savez(
             obs / "commands.npz",
@@ -164,6 +172,8 @@ def run(args):
                 steps=steps,
                 physics_substeps=sub,
                 role=args.role,
+                trajectory=program_name,
+                designation=program["designation"],
                 git_commit=subprocess.check_output(["git", "-C", str(HERE), "rev-parse", "HEAD"], text=True).strip(),
                 link_names=[[l.name for l in arm.links] for arm in arms],
             ),
@@ -279,6 +289,7 @@ def run(args):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
+    p.add_argument("--trajectory", choices=("reference", "faster", "vertical", "diagonal"), default="reference")
     p.add_argument("--config", type=Path, default=HERE / "workcell.json")
     p.add_argument("--role", choices=("settle", "housing", "cable", "fine", "record"), default="record")
     p.add_argument("--out", type=Path, required=True)

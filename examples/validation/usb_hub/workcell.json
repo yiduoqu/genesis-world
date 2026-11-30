@@ -55,7 +55,7 @@
   "jacket_lift_m": 0.02,
   "jacket_sweep_m": 0.023,
   "control_hz": 60,
-  "substeps": 8,
+  "substeps": 12,
   "finger_sdf_cell_m": 0.00075,
   "sap_sigma": 0.5,
   "pressure_gradient_pa_per_m": 1500000000,
