@@ -110,6 +110,15 @@ def describe(run, s, defs):
     bad = s["health"]
     abs_width = s["width"] - np.median(s["width"][rest])
     centroid_split = np.abs(np.diff(s["contact_points"][:, :, :, 1], axis=2))[:, :, 0]
+    binding = np.load(ASSET / "appearance/visual_to_physics.npz")
+    jacket_ids = np.unique(binding["visual_faces"][binding["boundary_face_part_ids"] == 1])
+    station = s["cfg"]["jacket_grasp_x_m"] - s["cfg"]["object_translation_m"][0]
+    selected = jacket_ids[np.abs(binding["visual_rest_vertices_m"][jacket_ids, 0] - station) <= 0.012]
+    span_states = np.load(run / "evaluator/vertices_m.npy", mmap_mode="r")[
+        :, np.unique(binding["physics_vertex_indices"][selected])
+    ]
+    table_top = s["cfg"]["table_center_m"][2] + s["cfg"]["table_size_m"][2] / 2
+    span_z = span_states[:, :, 2].min(axis=1) - table_top
     jacket_impact = np.flatnonzero(post & (s["table_loads"][:, 1] > 0.001))
     plug_impact = np.flatnonzero(post & (s["table_loads"][:, 3] > 0.001))
     local_pad_centroids = []
@@ -145,6 +154,9 @@ def describe(run, s, defs):
     return dict(
         pad_normal_alignment=normal_alignment,
         native_contact_centroid_bounds_in_pad_frame_m=local_pad_centroids,
+        jacket_supported_at_release=bool(s["table_loads"][np.flatnonzero(post)[0], 1] > 0.001),
+        minimum_grasp_span_skin_height_after_release_m=float(span_z[post].min()),
+        minimum_grasp_span_skin_height_during_pause_m=float(span_z[bent].min()),
         first_jacket_table_contact_after_release_s=float(t[jacket_impact[0]]) if len(jacket_impact) else None,
         first_plug_table_contact_after_release_s=float(t[plug_impact[0]]) if len(plug_impact) else None,
         full_run_plug_table_peak_n=float(s["table_loads"][:, 3].max()),

@@ -43,11 +43,12 @@ def one_page(run, report):
     )
     release = m["events_s"][2]
     impact = m["first_jacket_table_contact_after_release_s"]
-    contact_text = (
-        "The jacket stayed clear of the table after release."
-        if impact is None
-        else f"The jacket first loaded the table at {impact:.3f} s after opening began."
-    )
+    if m["jacket_supported_at_release"]:
+        contact_text = f"Other jacket sections stayed supported at release. Grasp span stayed {m['minimum_grasp_span_skin_height_after_release_m'] * 1000:.1f} mm above the table."
+    elif impact is None:
+        contact_text = "The jacket stayed clear of the table after release."
+    else:
+        contact_text = f"Jacket/table contact resumed at t = {impact:.3f} s."
 
     def pair(values):
         return " / ".join(f"{x:.2f}" for x in values)
