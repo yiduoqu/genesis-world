@@ -2,10 +2,13 @@
 
 import argparse
 import json
+import os
 import shutil
+import socket
 import subprocess
 import time
 import xml.etree.ElementTree as ET
+from importlib.metadata import version
 from pathlib import Path
 
 import numpy as np
@@ -101,6 +104,7 @@ def run(args):
             linear_solver="pcg" if gx else "sparse_direct",
             n_newton_iterations=args.newton or (1 if gx else 3),
             n_pcg_iterations=500,
+            pcg_threshold=1e-9 if gx else None,
             enable_rigid_mode_deflation=gx,
             enable_material_coarse_preconditioner=gx,
             enable_sap_free_motion_predictor=gx,
@@ -144,7 +148,14 @@ def run(args):
                 "contact": args.contact,
                 "precision": args.precision,
                 "gpu": torch.cuda.get_device_name(),
+                "host": socket.gethostname(),
+                "slurm_job_id": os.getenv("SLURM_JOB_ID"),
+                "cuda": torch.version.cuda,
+                "quadrants": version("quadrants"),
                 "torch": torch.__version__,
+                "resolved_fem_pcg_threshold": float(scene.fem_solver._pcg_threshold),
+                "sparse_direct_backend": os.getenv("GENESIS_FEM_SPARSE_DIRECT_BACKEND"),
+                "cudss_contact_hessian": (not gx and os.getenv("GENESIS_CONTACT_FULL_H_CUDSS") == "1"),
                 "dt": 1 / (hz * sub),
                 "fem": scene.options.fem.model_dump(mode="json"),
                 "sap": scene.options.coupler.model_dump(mode="json"),
