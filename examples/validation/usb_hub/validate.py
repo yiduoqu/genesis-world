@@ -109,6 +109,7 @@ def describe(run, s, defs):
     cable = (t >= 5.25) & (t <= opening)
     rest = (t >= 0.8) & (t <= 1)
     bent = (t >= end_hold - 0.25) & (t <= end_hold)
+    pause = (t >= program["main_motion_end_s"]) & (t <= end_hold)
     starting = (t >= 5.15) & (t <= 5.35)
     index = [d["name"] for d in defs].index("jacket_295")
     site = xyz[:, index]
@@ -190,7 +191,7 @@ def describe(run, s, defs):
         native_contact_centroid_bounds_in_pad_frame_m=local_pad_centroids,
         jacket_supported_at_release=bool(s["table_loads"][np.flatnonzero(post)[0], 1] > 0.001),
         minimum_grasp_span_skin_height_after_release_m=float(span_z[post].min()),
-        minimum_grasp_span_skin_height_during_pause_m=float(span_z[bent].min()),
+        minimum_grasp_span_skin_height_during_pause_m=float(span_z[pause].min()),
         first_jacket_table_contact_after_release_s=float(t[jacket_impact[0]]) if len(jacket_impact) else None,
         first_plug_table_contact_after_release_s=float(t[plug_impact[0]]) if len(plug_impact) else None,
         full_run_plug_table_peak_n=float(s["table_loads"][:, 3].max()),
@@ -323,14 +324,17 @@ def main(capture, replay, refined):
         ),
         regions=all(d["max_wrong_part_n"] == 0 for d in metrics),
         pad_faces=all(
-            all(
+            set(d["pad_normal_alignment"]) == {"housing", "jacket"}
+            and all(
                 v["opposing_at_all_ticks"] and min(v["min_abs_axis_fraction"]) > 0.65
                 for v in d["pad_normal_alignment"].values()
             )
             for d in metrics
-            if d["pad_normal_alignment"]
         ),
-        plug_free=all(d["full_run_plug_table_peak_n"] == 0 for d in metrics),
+        plug_free=all(
+            d["full_run_plug_table_peak_n"] == 0 and d["minimum_finger_plug_distance_lower_bound_m"] > 0
+            for d in metrics
+        ),
         housing_hold=min(m["housing_hold_range_n"][0]) >= RESOLUTION["normal_load_n"],
         cable_hold=min(m["cable_hold_range_n"][0]) >= RESOLUTION["normal_load_n"],
         wrist_still=m["held_wrist_excursion_m"] <= 0.001,
