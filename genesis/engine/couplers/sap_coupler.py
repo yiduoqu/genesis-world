@@ -7134,6 +7134,7 @@ class BaseContactHandler(DelassusRegularizationMixin, RBC):
     n_coarse_sides = 1
     use_rest_pressure = False
     tangent_relaxation_s = 0.0
+    archived_patch_law = False
 
     # The rows of the Delassus operator of a contact pair (see compute_delassus)
     n_delassus_rows = 3
@@ -7345,7 +7346,9 @@ class BaseContactHandler(DelassusRegularizationMixin, RBC):
         # A near-rigid patch is as stiff as one contact, whatever the number of its pairs: each pair takes the
         # regularization of the patch over its share of the stiffness of the patch.
         k = self.contact_pairs.contact_info.k[i_p]
-        w_rms = W.norm() / 3.0 * self.contact_pairs.contact_info.k_patch[i_p] / k
+        w_rms = W.norm() / 3.0
+        if qd.static(not self.archived_patch_law):
+            w_rms *= self.contact_pairs.contact_info.k_patch[i_p] / k
         Rn = qd.max(sap_info.beta_factor[None] * w_rms, 1.0 / (dt * k * (dt + taud)))
         Rt = sap_info.sigma[None] * w_rms
         if qd.static(self.tangent_relaxation_s > 0):
@@ -8579,6 +8582,7 @@ class RigidFEMContactHandler(GeomsTreeMixin, RigidContactHandler):
     ) -> None:
         fem_solver = simulator.fem_solver
         rigid_solver = simulator.rigid_solver
+        self.archived_patch_law = options.rigid_fem_archived_patch_law
         self.rest_pressure_slope = options.rigid_fem_rest_pressure_gradient
         self.use_rest_pressure = self.rest_pressure_slope is not None
         self.tangent_relaxation_s = options.rigid_fem_tangent_relaxation_s or 0.0
@@ -8815,6 +8819,14 @@ class RigidFEMContactHandler(GeomsTreeMixin, RigidContactHandler):
                     polygon_vertices[:, i] = fixed_verts_state.pos[i_fv]
                 else:
                     polygon_vertices[:, i] = free_verts_state.pos[i_fv, i_b]
+            area_limit = sap_info.contact_area_min[None]
+            if qd.static(self.archived_patch_law):
+                max_edge_sq = gs.qd_float(0.0)
+                for u, v in qd.ndrange(3, 3):
+                    max_edge_sq = qd.max(max_edge_sq, (polygon_vertices[:, u] - polygon_vertices[:, v]).norm_sqr())
+                for u, v in qd.ndrange(4, 4):
+                    max_edge_sq = qd.max(max_edge_sq, (tet_vertices[:, u] - tet_vertices[:, v]).norm_sqr())
+                area_limit = 64.0 * sap_info.precision[None] * max_edge_sq
             for i in qd.static(range(4)):
                 i_v = fem_info.elements.el2v[i_e][i]
                 tet_pressures[i] = sap_info.fem_pressure[i_v]
@@ -8829,7 +8841,7 @@ class RigidFEMContactHandler(GeomsTreeMixin, RigidContactHandler):
             total_area_weighted_centroid = qd.Vector.zero(gs.qd_float, 3)
             for i in range(2, polygon_n_vertices):
                 accumulate_area_centroid(polygon_vertices, i, total_area, total_area_weighted_centroid)
-            if total_area < sap_info.contact_area_min[None]:
+            if total_area <= area_limit:
                 continue
             centroid = total_area_weighted_centroid / total_area
             barycentric0 = tet_barycentric(centroid, tet_vertices)

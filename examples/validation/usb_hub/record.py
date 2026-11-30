@@ -118,6 +118,7 @@ def run(args):
             enable_rigid_fem_snap_coarse_preconditioner=gx,
             enable_rigid_fem_snap_coarse_all_materials=gx,
             max_rigid_fem_snap_constraints=16 if gx else 0,
+            rigid_fem_archived_patch_law=args.contact == "archived",
             enable_lagged_friction=args.contact == "stock",
             sap_beta=1.0,
             sap_convergence_rtol=1e-3 if gx else 1e-5,
