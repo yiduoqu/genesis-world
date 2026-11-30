@@ -3,6 +3,7 @@
 import hashlib
 import json
 import shutil
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import numpy as np
@@ -137,6 +138,33 @@ def export(run, asset):
             "object_translation_m",
         )
     }
+    gripper = geom / "gripper"
+    gripper.mkdir(exist_ok=True)
+    urdf = ET.parse(ev / "play_g2.pads.urdf")
+    pad_cad = []
+    for link in ("g2_left_link", "g2_right_link"):
+        coll = urdf.find(f"./link[@name='{link}']/collision")
+        mesh = coll.find("geometry/mesh")
+        origin = coll.find("origin")
+        source = Path(mesh.get("filename"))
+        target = gripper / source.name
+        shutil.copy2(source, target)
+        pad_cad.append(
+            dict(
+                link=link,
+                file=target.relative_to(obs).as_posix(),
+                scale=np.fromstring(mesh.get("scale", "1 1 1"), sep=" ").tolist(),
+                mesh_origin_xyz_m=np.fromstring(origin.get("xyz"), sep=" ").tolist(),
+                mesh_origin_rpy_rad=np.fromstring(origin.get("rpy"), sep=" ").tolist(),
+                sha256=hashlib.sha256(target.read_bytes()).hexdigest(),
+            )
+        )
+    scene["pad_collision_cad"] = pad_cad
+    scene["pad_pose_convention"] = (
+        "Measured G2 link origin in world; apply mesh scale, then URDF mesh origin, then the measured link transform."
+    )
+    scene["robot_source_repository"] = "https://github.com/ericchen321/HAG4R-MPC"
+    scene["robot_source_urdf"] = "assets/robots/play_g2/urdf/play_g2.genesis.urdf"
     np.savez(
         geom / "rest.npz",
         observed_world_vertices_m=rounded(frames[0], RESOLUTION["position_m"]),
