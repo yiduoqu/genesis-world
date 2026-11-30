@@ -1,0 +1,501 @@
+{
+  "calibration-1-reference": {
+    "designation": "calibration",
+    "duration_s": 10.0,
+    "control_ticks": 600,
+    "frames_per_camera": 300,
+    "events_s": [
+      2.35,
+      4.95,
+      7.616666666666666
+    ],
+    "preload_per_pad_n": [
+      [
+        3.1500000000000004,
+        3.1500000000000004
+      ],
+      [
+        0.75,
+        0.7000000000000001
+      ]
+    ],
+    "housing_hold_median_n": [
+      3.122944223604323,
+      3.1437527708165787
+    ],
+    "jacket_hold_median_n": [
+      0.7175852491574892,
+      0.742625263157951
+    ],
+    "site_travel_xyz_m": [
+      0.0001029071591265307,
+      0.023071274172047376,
+      0.01995259244635522
+    ],
+    "site_station_x_m": 0.295,
+    "plug_hold_height_m": -0.030713083162450545,
+    "plug_release_excursion_m": 0.00915388905043341,
+    "housing_width_squeeze_change_m": -1.426924988619238e-07,
+    "jacket_marker_excursion_in_gripper_m": 0.0001794714480203811,
+    "grasp_span_clearance_at_peak_hold_m": 0.029574910294548992,
+    "pre_release_unload_m": 5.578009266288264e-07,
+    "hold_last_quarter_second_excursion_m": 0.00041073411248484403,
+    "pad_lateral_speed_mps": [
+      0.03125320884382954,
+      0.03117806022369307
+    ],
+    "pad_vertical_speed_mps": [
+      0.012363936492352234,
+      0.012365807044153687
+    ],
+    "speed_ratio_to_reference": null,
+    "replay": {
+      "max_width_m": 2.4851513000245795e-09,
+      "per_pad_max_error_n": [
+        [
+          0.0017771577080365475,
+          0.0014876074927614447
+        ],
+        [
+          9.698032755189878e-07,
+          1.3748742723751484e-06
+        ]
+      ],
+      "max_pad_n": 0.0017771577080365475,
+      "max_world_landmark_m": 2.382672671347367e-06,
+      "max_local_cable_m": 7.369092989287627e-06,
+      "max_local_plug_m": 8.334526073559459e-06,
+      "event_differences_ticks": [
+        0,
+        0,
+        0
+      ],
+      "within_resolution": true
+    },
+    "half_step": {
+      "max_width_m": 3.9356586947758565e-09,
+      "per_pad_max_error_n": [
+        [
+          0.007999765983594198,
+          0.00834049955974292
+        ],
+        [
+          0.0051223721003124945,
+          0.014477639503223061
+        ]
+      ],
+      "max_pad_n": 0.014477639503223061,
+      "max_world_landmark_m": 0.0008116316470390026,
+      "max_local_cable_m": 0.0007984407486100643,
+      "max_local_plug_m": 0.0003623667816477082,
+      "event_differences_ticks": [
+        0,
+        0,
+        0
+      ],
+      "within_resolution": true
+    },
+    "half_step_full_recording": {
+      "max_width_m": 3.9356586947758565e-09,
+      "per_pad_max_error_n": [
+        [
+          0.008076427027492894,
+          0.00945678279768225
+        ],
+        [
+          0.0051223721003124945,
+          0.014477639503223061
+        ]
+      ],
+      "max_pad_n": 0.014477639503223061,
+      "max_world_landmark_m": 0.001198445407361465,
+      "max_local_cable_m": 0.001177994103078812,
+      "max_local_plug_m": 0.0011988238596282366,
+      "event_differences_ticks": [
+        0,
+        0,
+        0
+      ],
+      "within_resolution": false
+    },
+    "min_pad_clearance_m": 0.000899974956718716,
+    "acquisition_commit": "ed634ce2bc8edf9d607e27ecb70bedee8795d68a",
+    "command_array_sha256": "933a735a8c73c0f8ede7768016992cd10e0d9be3e094293aa13a685ec5df241b",
+    "observation_archive_sha256": "3189e23599b906e9cdce754c203960a41711c7b44b0af2999e2082fc94bfdf90"
+  },
+  "calibration-2-faster-bend": {
+    "designation": "calibration",
+    "duration_s": 10.0,
+    "control_ticks": 600,
+    "frames_per_camera": 300,
+    "events_s": [
+      2.35,
+      4.95,
+      7.616666666666666
+    ],
+    "preload_per_pad_n": [
+      [
+        3.1500000000000004,
+        3.1500000000000004
+      ],
+      [
+        0.75,
+        0.7000000000000001
+      ]
+    ],
+    "housing_hold_median_n": [
+      3.122792075647729,
+      3.1437967874154684
+    ],
+    "jacket_hold_median_n": [
+      0.719941462421662,
+      0.7479423804813397
+    ],
+    "site_travel_xyz_m": [
+      8.14729284484006e-05,
+      0.023074362239274733,
+      0.01994959297476529
+    ],
+    "site_station_x_m": 0.295,
+    "plug_hold_height_m": -0.030695750894610033,
+    "plug_release_excursion_m": 0.009086641111332503,
+    "housing_width_squeeze_change_m": -1.4269218252468963e-07,
+    "jacket_marker_excursion_in_gripper_m": 0.00017181443142438312,
+    "grasp_span_clearance_at_peak_hold_m": 0.029574162143565428,
+    "pre_release_unload_m": 1.0676174268253735e-06,
+    "hold_last_quarter_second_excursion_m": 0.0004125054575985872,
+    "pad_lateral_speed_mps": [
+      0.04659301188337228,
+      0.04650787616649732
+    ],
+    "pad_vertical_speed_mps": [
+      0.012363936345706428,
+      0.0123658068960677
+    ],
+    "speed_ratio_to_reference": [
+      1.4908232980554044,
+      1.4916860071735538
+    ],
+    "replay": {
+      "max_width_m": 1.4737055673008648e-09,
+      "per_pad_max_error_n": [
+        [
+          0.0005879287787236009,
+          0.0006823373469213578
+        ],
+        [
+          5.589076906842294e-08,
+          1.2139008545575258e-07
+        ]
+      ],
+      "max_pad_n": 0.0006823373469213578,
+      "max_world_landmark_m": 3.1605272425751174e-07,
+      "max_local_cable_m": 1.773395414724158e-06,
+      "max_local_plug_m": 2.009757633895427e-06,
+      "event_differences_ticks": [
+        0,
+        0,
+        0
+      ],
+      "within_resolution": true
+    },
+    "half_step": {
+      "max_width_m": 1.5407042308623886e-09,
+      "per_pad_max_error_n": [
+        [
+          0.006753254671877595,
+          0.007023872603080239
+        ],
+        [
+          0.005123203981579144,
+          0.005277754700018317
+        ]
+      ],
+      "max_pad_n": 0.007023872603080239,
+      "max_world_landmark_m": 0.0003847705384820188,
+      "max_local_cable_m": 0.0003636531716846638,
+      "max_local_plug_m": 0.0003757842426058171,
+      "event_differences_ticks": [
+        0,
+        0,
+        0
+      ],
+      "within_resolution": true
+    },
+    "half_step_full_recording": {
+      "max_width_m": 2.236978609293505e-09,
+      "per_pad_max_error_n": [
+        [
+          0.007969197520914573,
+          0.009457462039702602
+        ],
+        [
+          0.005123203981579144,
+          0.005277754700018317
+        ]
+      ],
+      "max_pad_n": 0.009457462039702602,
+      "max_world_landmark_m": 0.0011984453342916948,
+      "max_local_cable_m": 0.0011779940557800814,
+      "max_local_plug_m": 0.001198823786553496,
+      "event_differences_ticks": [
+        0,
+        0,
+        0
+      ],
+      "within_resolution": false
+    },
+    "min_pad_clearance_m": 0.0008999749564584658,
+    "acquisition_commit": "8b56617e926c3c4c0c9bd32d8a67908e2bc8e124",
+    "command_array_sha256": "9f32d56513bbe44b3cd7bb9573ef0402f896ba8289746d648e14e8b505d1c847",
+    "observation_archive_sha256": "000557f2a047acb3eb992cd7ea956e928bd6bec1750e99ef00ae4dadd3d7310e"
+  },
+  "calibration-3-vertical-lift": {
+    "designation": "calibration",
+    "duration_s": 12.5,
+    "control_ticks": 750,
+    "frames_per_camera": 375,
+    "events_s": [
+      2.35,
+      4.95,
+      10.066666666666666
+    ],
+    "preload_per_pad_n": [
+      [
+        3.1500000000000004,
+        3.1500000000000004
+      ],
+      [
+        0.75,
+        0.7000000000000001
+      ]
+    ],
+    "housing_hold_median_n": [
+      3.1292375139724986,
+      3.1342245723788458
+    ],
+    "jacket_hold_median_n": [
+      0.7269380541876747,
+      0.7209227066947446
+    ],
+    "site_travel_xyz_m": [
+      2.408085318472697e-05,
+      2.7852961562315533e-05,
+      0.029898692897222273
+    ],
+    "site_station_x_m": 0.295,
+    "plug_hold_height_m": -0.023840557903212045,
+    "plug_release_excursion_m": 0.016845921417383822,
+    "housing_width_squeeze_change_m": -1.426922593798785e-07,
+    "jacket_marker_excursion_in_gripper_m": 0.00016791235114053816,
+    "grasp_span_clearance_at_peak_hold_m": 0.03948338598624697,
+    "pre_release_unload_m": 0.010019582166183545,
+    "hold_last_quarter_second_excursion_m": 0.0002309424879768125,
+    "pad_lateral_speed_mps": [
+      0.00042976834798722635,
+      0.00044239253708230897
+    ],
+    "pad_vertical_speed_mps": [
+      0.022482879761151597,
+      0.02248298966597906
+    ],
+    "speed_ratio_to_reference": null,
+    "replay": {
+      "max_width_m": 2.3412138963618823e-09,
+      "per_pad_max_error_n": [
+        [
+          0.0006836546945323541,
+          0.0011370178774434692
+        ],
+        [
+          4.699441029654139e-07,
+          6.716733596534574e-07
+        ]
+      ],
+      "max_pad_n": 0.0011370178774434692,
+      "max_world_landmark_m": 1.6870302240137626e-06,
+      "max_local_cable_m": 7.335266929436546e-06,
+      "max_local_plug_m": 8.281113888620164e-06,
+      "event_differences_ticks": [
+        0,
+        0,
+        0
+      ],
+      "within_resolution": true
+    },
+    "half_step": {
+      "max_width_m": 1.8458497993978362e-09,
+      "per_pad_max_error_n": [
+        [
+          0.00789111462174219,
+          0.00804019263144573
+        ],
+        [
+          0.0057594689331514695,
+          0.007505902609137137
+        ]
+      ],
+      "max_pad_n": 0.00804019263144573,
+      "max_world_landmark_m": 0.0005467873589607748,
+      "max_local_cable_m": 0.0005474510961571546,
+      "max_local_plug_m": 0.00022649012792293836,
+      "event_differences_ticks": [
+        0,
+        0,
+        0
+      ],
+      "within_resolution": true
+    },
+    "half_step_full_recording": {
+      "max_width_m": 2.8244225014351088e-09,
+      "per_pad_max_error_n": [
+        [
+          0.007968381588001228,
+          0.009456751463615298
+        ],
+        [
+          0.0057594689331514695,
+          0.007505902609137137
+        ]
+      ],
+      "max_pad_n": 0.009456751463615298,
+      "max_world_landmark_m": 0.0011984455707737519,
+      "max_local_cable_m": 0.0011779941361944326,
+      "max_local_plug_m": 0.0011988240230496245,
+      "event_differences_ticks": [
+        0,
+        0,
+        0
+      ],
+      "within_resolution": false
+    },
+    "min_pad_clearance_m": 0.0008999749565348908,
+    "acquisition_commit": "8b56617e926c3c4c0c9bd32d8a67908e2bc8e124",
+    "command_array_sha256": "1ef7dc92b69b7ba21e36bc4cadaeadfd5828931d54451013a91cc513a642d235",
+    "observation_archive_sha256": "4dfc19405d9fc6d104917acc1f9ca184ceee3faec2ced3484ed93fb2c71c7dca"
+  },
+  "held-out-diagonal": {
+    "designation": "held-out",
+    "duration_s": 10.0,
+    "control_ticks": 600,
+    "frames_per_camera": 300,
+    "events_s": [
+      2.35,
+      4.95,
+      7.7
+    ],
+    "preload_per_pad_n": [
+      [
+        3.1500000000000004,
+        3.1500000000000004
+      ],
+      [
+        0.7000000000000001,
+        0.7000000000000001
+      ]
+    ],
+    "housing_hold_median_n": [
+      3.1248911219985165,
+      3.145012129382081
+    ],
+    "jacket_hold_median_n": [
+      0.6235026453335943,
+      0.7417740625935022
+    ],
+    "site_travel_xyz_m": [
+      -1.960610763618309e-05,
+      0.0170468307212001,
+      0.018062199454433586
+    ],
+    "site_station_x_m": 0.25,
+    "plug_hold_height_m": -0.02670661304449911,
+    "plug_release_excursion_m": 0.004272093078760368,
+    "housing_width_squeeze_change_m": -1.4269212997991554e-07,
+    "jacket_marker_excursion_in_gripper_m": 7.724669570097804e-05,
+    "grasp_span_clearance_at_peak_hold_m": 0.03251885171438641,
+    "pre_release_unload_m": 2.8927372856812905e-07,
+    "hold_last_quarter_second_excursion_m": 0.0005591709741910767,
+    "pad_lateral_speed_mps": [
+      0.01589616530864385,
+      0.015897907646180376
+    ],
+    "pad_vertical_speed_mps": [
+      0.016870318797025607,
+      0.01687067474898285
+    ],
+    "speed_ratio_to_reference": null,
+    "replay": {
+      "max_width_m": 1.914008972148107e-09,
+      "per_pad_max_error_n": [
+        [
+          0.00036471113288394363,
+          0.0003919131720229174
+        ],
+        [
+          1.917290140318606e-06,
+          1.8780460983303104e-06
+        ]
+      ],
+      "max_pad_n": 0.0003919131720229174,
+      "max_world_landmark_m": 5.555518435124418e-07,
+      "max_local_cable_m": 1.3055272429678401e-06,
+      "max_local_plug_m": 1.4745850222752191e-06,
+      "event_differences_ticks": [
+        0,
+        0,
+        0
+      ],
+      "within_resolution": true
+    },
+    "half_step": {
+      "max_width_m": 1.5878785508682824e-09,
+      "per_pad_max_error_n": [
+        [
+          0.00682453153966156,
+          0.0070952216171065174
+        ],
+        [
+          0.009627010199134783,
+          0.009740071759801197
+        ]
+      ],
+      "max_pad_n": 0.009740071759801197,
+      "max_world_landmark_m": 0.00010872627735677013,
+      "max_local_cable_m": 7.408913790877381e-05,
+      "max_local_plug_m": 0.00014810519615955734,
+      "event_differences_ticks": [
+        0,
+        0,
+        0
+      ],
+      "within_resolution": true
+    },
+    "half_step_full_recording": {
+      "max_width_m": 2.7350241307844136e-09,
+      "per_pad_max_error_n": [
+        [
+          0.008026663230396247,
+          0.009456840921773402
+        ],
+        [
+          0.009627010199134783,
+          0.009740071759801197
+        ]
+      ],
+      "max_pad_n": 0.009740071759801197,
+      "max_world_landmark_m": 0.001198445358383659,
+      "max_local_cable_m": 0.0011779940631104424,
+      "max_local_plug_m": 0.0011988238106471652,
+      "event_differences_ticks": [
+        0,
+        0,
+        0
+      ],
+      "within_resolution": false
+    },
+    "min_pad_clearance_m": 0.000899970579092732,
+    "acquisition_commit": "8b56617e926c3c4c0c9bd32d8a67908e2bc8e124",
+    "command_array_sha256": "aa0ddd34aa0f0c16ac1e8b9b4083e1ef17bcb03be249e972a68bca80ffee4146",
+    "observation_archive_sha256": "4a7666e378657f5752ac9370e62766537761b5d0b1180acbcf79c77be63cc6c6"
+  }
+}
