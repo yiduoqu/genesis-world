@@ -177,6 +177,7 @@ def describe(run, s, defs):
     return dict(
         station_rest_x_m=station,
         closeup_marker_name=defs[index]["name"] if program["grasp_offset_m"] == 0 else "jacket_270",
+        pad_peak_translation_speed_mps=np.linalg.norm(velocity[movement], axis=-1).max(axis=0).tolist(),
         pad_peak_lateral_speed_mps=np.max(np.abs(velocity[movement, :, 1]), axis=0).tolist(),
         pad_peak_vertical_speed_mps=np.max(np.abs(velocity[movement, :, 2]), axis=0).tolist(),
         measured_finger_centers_at_release_m=np.median(fingers[before_open], axis=0).tolist(),
