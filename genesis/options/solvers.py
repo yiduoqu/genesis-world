@@ -177,6 +177,12 @@ class SAPCouplerOptions(BaseCouplerOptions):
         Type of contact against the floor. Defaults to "tet". Can be "tet", "vert", or "none".
         Tet would be the default choice for most cases.
         Vert would be preferable when the mesh is very coarse, such as a single cube or a tetrahedron.
+    rigid_fem_rest_pressure_gradient : float, optional
+        Rigid triangle / FEM tet contact pressure slope in Pa/m. When specified, evaluate rest-boundary distance at
+        each clipped contact patch centroid. This supports meshes with no interior vertices.
+    rigid_fem_tangent_relaxation_s : float, optional
+        Tri/tet pre-sliding traction time scale in seconds. The tangent dashpot is the patch stiffness times this
+        time scale. Coulomb projection continues to limit the tangential impulse.
     enable_rigid_fem_contact : bool, optional
         Whether to enable coupling between rigid and FEM solvers. Defaults to True.
     enable_rigid_fem_snap_coarse_all_materials : bool, optional

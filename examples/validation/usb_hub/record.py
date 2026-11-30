@@ -191,6 +191,7 @@ def run(args):
             loads=np.zeros((2, 2, 4)),
             table_loads=np.zeros(4),
             penetration=np.zeros((2, 2)),
+            contact_normal_resultant_n=np.zeros((2, 2, 3)),
             contact_points=np.full((2, 2, 3), np.nan),
         )
     )
@@ -202,6 +203,7 @@ def run(args):
             loads = np.zeros((2, 2, 4))
             table_loads = np.zeros(4)
             penetration = np.zeros((2, 2))
+            normal_resultant = np.zeros((2, 2, 3))
             weighted_points = np.zeros((2, 2, 3))
             for j in range(sub):
                 scene.step(update_visualizer=False, refresh_visualizer=False)
@@ -215,6 +217,9 @@ def run(args):
                 for i, role in enumerate(ROLES):
                     for f, name in enumerate(FINGER_LINKS):
                         keep = (names == role) & (links == name)
+                        normal_resultant[i, f] += (b.normal_impulse_ns[keep, None] * b.normal_world[keep]).sum(
+                            axis=0
+                        ) * hz
                         weighted_points[i, f] += (b.normal_impulse_ns[keep, None] * b.point_m[keep]).sum(axis=0) * hz
                         np.add.at(loads[i, f], rgn[keep], b.normal_impulse_ns[keep] * hz)
                         penetration[i, f] = max(penetration[i, f], np.max(b.penetration_m[keep], initial=0.0))
@@ -248,7 +253,14 @@ def run(args):
                 weighted_points, total_load, out=np.full_like(weighted_points, np.nan), where=total_load > 0
             )
             data.append(
-                dict(**sample(), loads=loads, table_loads=table_loads, penetration=penetration, contact_points=centers)
+                dict(
+                    **sample(),
+                    loads=loads,
+                    table_loads=table_loads,
+                    penetration=penetration,
+                    contact_normal_resultant_n=normal_resultant,
+                    contact_points=centers,
+                )
             )
             if k % 10 == 0 or k + 1 == steps:
                 state_vertices.flush()
