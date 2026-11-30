@@ -310,6 +310,7 @@ def main(capture, replay, refined):
         overlap_at_native_load_centroid=pad_overlap(capture, ASSET),
         replay=rep,
         smaller_step_loaded=fine,
+        smaller_step_full=difference(s, f, s["t"] >= 0),
         run_diagnostics=metrics,
         run_paths=[str(run.resolve()) for run in runs],
     )
