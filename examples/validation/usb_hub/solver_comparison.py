@@ -96,12 +96,18 @@ def report(reference, candidate, output):
     duration = np.asarray([x["physics_s"] for x in health if x["warm_sample"]])
     checks = {
         "substeps": len(health),
-        "fem_failed": sum(not r["fem_converged"] for r in health),
+        "fem_predictor_substeps": sum(r["fem_converged"] is not None for r in health),
+        "fem_failed": sum(r["fem_converged"] is False for r in health),
+        "fem_pcg_failed": sum(r["fem_pcg_active"] is True for r in health),
+        "contact_solve_substeps": sum(r["contact_solve_executed"] for r in health),
         "sap_failed": sum(not r["sap_converged"] for r in health),
         "pcg_budget_exhausted": sum(any(r["pcg_budget_exhausted"]) for r in health),
         "linesearch_budget_exhausted": sum(any(r["linesearch_budget_exhausted"]) for r in health),
         "max_snap_rows": max(r["snap_rows"] for r in health),
-        "max_fem_newton_update_m": max(max(r["fem_max_dx"]) for r in health),
+        "max_fem_last_newton_rms_m": max(
+            (r["fem_last_newton_rms_m"] for r in health if r["fem_last_newton_rms_m"] is not None),
+            default=None,
+        ),
     }
     pixels = None
     if (candidate / "observations/image_tracks.npz").exists() and (

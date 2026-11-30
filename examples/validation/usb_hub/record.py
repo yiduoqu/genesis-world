@@ -19,6 +19,7 @@ from hag4r_mpc.assets.play_g2 import ARM_JOINTS, DERIVED_URDF, FINGER_JOINTS, FI
 from motion import references
 
 import genesis as gs
+from genesis.utils.misc import qd_to_numpy
 
 HERE = Path(__file__).resolve().parent
 TASK = HERE.parents[3]
@@ -28,6 +29,23 @@ ROLES = ("housing", "cable")
 
 def array(x):
     return x.detach().cpu().numpy()
+
+
+def predictor_health(fem, enabled):
+    """Read the terminal free-solve state. The merged SAP report omits this optional predictor."""
+    if not enabled:
+        return {"fem_converged": None, "fem_pcg_active": None, "fem_last_newton_rms_m": None}
+    state = fem.fem_state
+    env = state.envs_solve
+    step = float(qd_to_numpy(env.step_size).item())
+    direction = qd_to_numpy(state.vertices_solve.x, row_mask=0, transpose=True, keepdim=False)
+    rms = float(abs(step) * np.sqrt(np.square(direction.astype(np.float64)).sum() / fem.n_vertices))
+    pcg_active = bool(qd_to_numpy(env.is_pcg_active).item())
+    return {
+        "fem_converged": not bool(qd_to_numpy(env.is_active).item()) and not pcg_active and step > 0,
+        "fem_pcg_active": pcg_active,
+        "fem_last_newton_rms_m": rms,
+    }
 
 
 def add_arm(scene, cfg, side, folder):
@@ -182,6 +200,7 @@ def run(args):
         name="table",
     )
     scene.build(n_envs=1)
+    assert not scene.get_rigid_fem_snap_constraints()["rows"]
     rest = audit(hub, mesh, material, np.array(cfg["object_translation_m"]), ev)
     print("Pre-gravity geometry verified", flush=True)
     if args.replay:
@@ -333,26 +352,29 @@ def run(args):
                 regime = (bool(len(idx)), bool(np.any(names == "housing")), bool(np.any(names == "cable")))
                 first_regime = regime not in seen_regimes
                 seen_regimes.add(regime)
+                predictor = predictor_health(scene.fem_solver, gx)
+                update = predictor["fem_last_newton_rms_m"]
                 report = {
+                    **predictor,
                     "physics_s": physics_s,
                     "warm_sample": k >= 60 and not first_regime,
-                    "fem_pcg_iterations": h.implicit_fem.pcg_iterations_by_batch,
                     "solver": h.linear_solver,
-                    "fem_solver": h.implicit_fem.linear_solver,
+                    "fem_solver": scene.options.fem.linear_solver,
                     "sap_active": h.sap_active_by_batch,
                     "pcg_budget_exhausted": h.pcg_budget_exhausted_by_batch,
                     "linesearch_budget_exhausted": h.linesearch_budget_exhausted_by_batch,
                     "gradient_norm": h.gradient_norm_by_batch,
+                    "contact_solve_executed": h.contact_solve_executed,
+                    "sap_pcg_residual_squared": h.pcg_residual_squared_by_batch,
+                    "schur_linear_residual": h.contact_schur_true_residual_norm_by_batch,
                     "snap_rows": snap_count,
                     "k": k,
                     "j": j,
                     "contacts": len(idx),
                     "min_j": h.fem_safety_extrema.min_j,
-                    "finite": h.finite and h.implicit_fem.finite,
-                    "converged": h.solver_converged and h.implicit_fem.converged,
-                    "fem_converged": h.implicit_fem.converged,
+                    "finite": bool(h.finite and (update is None or np.isfinite(update))),
+                    "converged": h.solver_converged and predictor["fem_converged"] is not False,
                     "sap_converged": h.solver_converged,
-                    "fem_max_dx": h.implicit_fem.max_newton_update_m_by_batch,
                     "unexpected_link": bool(h.unwhitelisted_rigid_fem_link_names),
                     "unknown_mode": h.unknown_rigid_fem_contact_mode,
                     "sap_iterations": h.contact_schur_sap_iterations_by_batch,
@@ -360,7 +382,6 @@ def run(args):
                     "sap_linear": h.contact_schur_linear_converged_by_batch,
                     "overflow": h.contact_overflow,
                     "sap_residual": h.contact_schur_final_original_momentum_norm_by_batch,
-                    "fem_residual": h.implicit_fem.sparse_direct_true_residual_norm_by_batch,
                 }
                 health_log.write(json.dumps(report) + "\n")
                 if not report["finite"] or report["min_j"] <= 0 or report["overflow"]:
