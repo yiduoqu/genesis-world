@@ -43,10 +43,11 @@ def references(cfg, urdf, role):
         gap = cfg["jacket_gap_m" if side else "housing_gap_m"]
         lift = cfg["jacket_lift_m" if side else "housing_lift_m"]
         sweep = cfg["jacket_sweep_m"]
+        housing_open = cfg.get("housing_approach_gap_m", 0.062)
         if side == 0:
             keys = [
-                (0, 0, z + 0.038, 0.062),
-                (1, 0, z, 0.062),
+                (0, 0, z + 0.038, housing_open),
+                (1, 0, z, housing_open),
                 (3, 0, z, gap),
                 (3.7, 0, z + lift, gap),
                 (10, 0, z + lift, gap),

@@ -135,6 +135,7 @@ def export(run, asset):
             starting_rotation_wxyz=[1, 0, 0, 0],
             resolution=RESOLUTION,
             command_timing="commands[k] is held on [k/60,(k+1)/60); sensor sample k+1 ends that interval",
+            video_timing="Frame f displays control sample 2*f, time f/30 seconds; both videos share their first frame at initialization",
             jaw_units="two prismatic displacements in m; measured aperture is their sum",
             pad_loads="single-pad sum of native normal impulses over all physical substeps divided by the control interval; newtons",
             mocap="quantized synthetic surface-marker instruments; the video tracks have per-camera depth-tested visibility",
@@ -147,6 +148,13 @@ def export(run, asset):
     )
     (obs / "apparatus.json").write_text(json.dumps(scene, indent=2))
     wrist = np.stack([s["links"][:, i, info["link_names"][i].index("end_link")] for i in range(2)], axis=1)
+    pads = np.stack(
+        [
+            s["links"][:, i, [names.index("g2_left_link"), names.index("g2_right_link")]]
+            for i, names in enumerate(info["link_names"])
+        ],
+        axis=1,
+    )
     # MOCAP tracks are a separate synthetic instrument from the cameras.
     resolution = RESOLUTION["position_m"]
     np.savez_compressed(
@@ -155,6 +163,8 @@ def export(run, asset):
         joint_position=rounded(s["q"], 0.0001),
         joint_velocity=s["qd"],
         wrist_position_m=rounded(wrist[:, :, :3], 0.0001),
+        pad_link_position_m=rounded(pads[..., :3], 0.0001),
+        pad_link_quat_wxyz=pads[..., 3:],
         wrist_quat_wxyz=wrist[:, :, 3:],
         aperture_m=rounded(s["q"][:, :, 6:].sum(-1), 0.0001),
         pad_normal_load_n=rounded(s["loads"].sum(-1), RESOLUTION["normal_load_n"]),

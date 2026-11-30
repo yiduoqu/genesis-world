@@ -69,7 +69,7 @@ def pad_clearance(run, data):
         for i, names in enumerate(data["info"]["link_names"]):
             poses = data["links"][:, i, names.index(name)]
             for pose in poses:
-                world = Rotation.from_quat(pose[3:], scalar_first=True).apply(v) + pose[:3]
+                world = Rotation.from_quat(pose[[4, 5, 6, 3]]).apply(v) + pose[:3]
                 over = np.all(np.abs(world[:, :2] - center) <= half, axis=1)
                 if np.any(over):
                     lowest[i, j] = min(lowest[i, j], world[over, 2].min() - top)
@@ -91,13 +91,24 @@ def describe(run, s, defs):
     index = [d["name"] for d in defs].index("jacket_295")
     rel = relative[:, index]
     wr = s["wrist"][:, 1]
-    grip = Rotation.from_quat(wr[:, 3:], scalar_first=True).inv().apply(xyz[:, index] - wr[:, :3])
+    grip = Rotation.from_quat(wr[:, [4, 5, 6, 3]]).inv().apply(xyz[:, index] - wr[:, :3])
     post = t >= (t[s["events"][2]] if s["events"][2] is not None else 7.75)
     after = np.flatnonzero(post & (s["table_loads"][:, 2:].sum(axis=1) > 0.001))
     bad = s["health"]
     abs_width = s["width"] - np.median(s["width"][rest])
     centroid_split = np.abs(np.diff(s["contact_points"][:, :, :, 1], axis=2))[:, :, 0]
+    jacket_impact = np.flatnonzero(post & (s["table_loads"][:, 1] > 0.001))
+    plug_impact = np.flatnonzero(post & (s["table_loads"][:, 3] > 0.001))
     return dict(
+        first_jacket_table_contact_after_release_s=float(t[jacket_impact[0]]) if len(jacket_impact) else None,
+        first_plug_table_contact_after_release_s=float(t[plug_impact[0]]) if len(plug_impact) else None,
+        full_run_plug_table_peak_n=float(s["table_loads"][:, 3].max()),
+        pad_peak_post_withdrawal_n=float(pad[t >= 8.25, 1].max()),
+        jacket_centroid_separation_median_m=float(np.nanmedian(centroid_split[cable, 1])),
+        cable_marker_wrist_distance_at_pinch_m=float(np.linalg.norm(grip[np.flatnonzero(cable)[0]])),
+        free_sag_local_jacket_and_plug_z_m=np.median(
+            (relative - relative[0])[(t >= 4) & (t <= 4.4)][:, [index, -1], 2], axis=0
+        ).tolist(),
         events_tick=s["events"],
         events_s=[None if k is None else float(t[k]) for k in s["events"]],
         housing_hold_range_n=[pad[housing, 0].min(axis=0).tolist(), pad[housing, 0].max(axis=0).tolist()],
@@ -138,6 +149,7 @@ def difference(a, b, mask):
 
     result = dict(
         max_width_m=float(np.max(np.abs(a["width"][mask] - b["width"][mask]))),
+        per_pad_max_error_n=np.max(np.abs(a["pad"][mask] - b["pad"][mask]), axis=0).tolist(),
         max_pad_n=float(np.max(np.abs(a["pad"][mask] - b["pad"][mask]))),
         max_world_landmark_m=norm("xyz", slice(None)),
         max_local_cable_m=norm("relative", slice(5, -2)),

@@ -6823,7 +6823,8 @@ class BaseContactHandler(RBC):
         # The Coulomb cone is homogeneous in impulse. Adding a length-scale
         # epsilon under sqrt changes its active set for sub-micronewton-second
         # patches. Preserve the legacy regularization outside rest-surface contact.
-        self.tangent_norm_epsilon = gs.EPS if self.coupler.options.rigid_fem_rest_pressure_gradient is None else gs.EPS**2
+        self.tangent_norm_epsilon = gs.EPS
+        self.tangent_relaxation_s = None
         self.sap_contact_info_type = qd.types.struct(
             k=gs.qd_float,  # contact stiffness
             phi0=gs.qd_float,  # initial signed distance
@@ -6982,6 +6983,10 @@ class BaseContactHandler(RBC):
         k = sap_info[i_p].k
         Rn = max(beta_factor * w_rms, 1.0 / (time_step * k * (time_step + self.coupler._sap_taud)))
         Rt = self.coupler._sap_sigma * w_rms
+        if qd.static(self.tangent_relaxation_s is not None):
+            # In sticking contact gamma_t / dt = -k * tau * v_t. A patch's
+            # traction-speed relation then survives refinement in time and area.
+            Rt = 1.0 / (time_step * k * qd.static(self.tangent_relaxation_s))
         vn_hat = -sap_info[i_p].phi0 / (time_step + self.coupler._sap_taud)
         sap_info[i_p].Rn = Rn
         sap_info[i_p].Rt = Rt
@@ -8554,6 +8559,9 @@ class RigidFemTriTetContactHandler(RigidFEMContactHandler):
         self.eps = eps
         self.rest_pressure_slope = self.coupler.options.rigid_fem_rest_pressure_gradient
         self.use_rest_pressure = self.rest_pressure_slope is not None
+        if self.use_rest_pressure:
+            self.tangent_norm_epsilon = gs.EPS**2
+        self.tangent_relaxation_s = self.coupler.options.rigid_fem_tangent_relaxation_s
         if self.rest_pressure_slope is not None:
             self._init_rest_boundary()
         self.area_eps = float(np.finfo(gs.np_float).eps)

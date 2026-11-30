@@ -71,7 +71,7 @@ def run(folder, preview):
         surface=gs.surfaces.Rough(color=(0.49, 0.51, 0.52, 1.0)),
     )
     # The second base is beyond the work surface. Show its immobile mounting column.
-    for i, center in enumerate(cfg["base_positions_m"]):
+    for center in cfg["base_positions_m"][1:]:
         scene.add_entity(
             morph=gs.morphs.Cylinder(
                 radius=0.083, height=0.24, pos=(center[0], center[1], -0.12), fixed=True, collision=False
@@ -118,7 +118,7 @@ def run(folder, preview):
     writers = {}
     tracks = {name: [] for name in cams}
     visible = {name: [] for name in cams}
-    ticks = preview if preview else np.arange(2, len(samples["t"]), 2)
+    ticks = preview if preview else np.arange(0, len(samples["t"]) - 1, 2)
     if not preview:
         assert len(ticks) == 300 and (ev / "completed.json").exists()
     try:

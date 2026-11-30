@@ -63,9 +63,12 @@ def add_arm(scene, cfg, side, folder):
 
 def run(args):
     cfg = json.loads(args.config.read_text())
+    nominal_substeps = cfg["substeps"] * (2 if args.role == "fine" else 1)
     if args.replay:
-        cfg = json.loads((args.replay.parent.parent / "evaluator" / "workcell.json").read_text())
-    sub = args.substeps or (2 * cfg["substeps"] if args.role == "fine" else cfg["substeps"])
+        evaluator = args.replay.parent.parent / "evaluator"
+        cfg = json.loads((evaluator / "workcell.json").read_text())
+        nominal_substeps = json.loads((evaluator / "run.json").read_text())["physics_substeps"]
+    sub = args.substeps or nominal_substeps
     hz = cfg["control_hz"]
     out = args.out.resolve()
     ev, obs = out / "evaluator", out / "observations"
@@ -83,6 +86,8 @@ def run(args):
             use_implicit_solver=True,
             linear_solver="sparse_direct",
             n_newton_iterations=3,
+            damping_alpha=cfg.get("rayleigh_alpha_per_s", 0.5),
+            damping_beta=cfg.get("rayleigh_beta_s", 0.0005),
             enable_qualification_safety_extrema=True,
         ),
         coupler_options=gs.options.SAPCouplerOptions(
@@ -101,6 +106,7 @@ def run(args):
             rigid_rigid_contact_type="none",
             rigid_floor_contact_type="none",
             fem_floor_contact_type="none",
+            rigid_fem_tangent_relaxation_s=cfg.get("tangent_relaxation_s"),
             rigid_fem_rest_pressure_gradient=cfg["pressure_gradient_pa_per_m"],
         ),
     )
