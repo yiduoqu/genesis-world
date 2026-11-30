@@ -29,7 +29,7 @@ The worker expects its launcher to supply `WORKER_INDEX` and a visible GPU. Each
 worker="$PWD/genesis/examples/validation/usb_hub/worker.sh"
 "$worker" record --role record --out "$PWD/runs/capture"
 "$worker" record --role record --replay "$PWD/runs/capture/observations/commands.npz" --out "$PWD/runs/replay"
-"$worker" record --role record --replay "$PWD/runs/capture/observations/commands.npz" --substeps 16 --out "$PWD/runs/refined"
+"$worker" record --role record --replay "$PWD/runs/capture/observations/commands.npz" --substeps 24 --out "$PWD/runs/refined"
 "$worker" video "$PWD/runs/capture"
 "$worker" validate "$PWD/runs/capture" "$PWD/runs/replay" "$PWD/runs/refined"
 "$worker" package "$PWD/runs/capture"
@@ -51,3 +51,16 @@ Supply the contents of `observations/` to each of the three future fits. The ini
 | `SHA256SUMS` | Individual digests for archive verification |
 
 `evaluator/` holds the material values, exact FEM vertex histories, native contact and solver diagnostics, and numerical settings. `validation/` holds the comparison metrics, signal plot and decoded-media checks. A marker's motion in the gripper frame includes both slip and local deformation. The housing width is the distance between two persistent opposing face markers. Accuracy below an instrument's declared resolution is reported only in the evaluator results.
+
+## Frozen collection
+
+The accepted reference uses 12 physical substeps per 60 Hz command, giving 720 Hz. Each clip has an independent same-command replay from initialization and a 1,440 Hz refinement. The predeclared split and the hashes of all four dispatched command arrays are in `collection-lock.json`. The detailed waypoints are in `programs.json`. Each cable waypoint gives time, lateral offset, vertical height above the approach target and jaw displacement summed over both fingers. A null gap keeps the preload target.
+
+| Clip | Treatment |
+|---|---|
+| Calibration 1 | Lateral bend and release of the jacket |
+| Calibration 2 | The same reference path and release pose, with the lateral traverse shortened from 66 to 44 ticks |
+| Calibration 3 | A two-second, 30 mm vertical lift followed by a 1.8 s hold, partial unload and release |
+| Held-out diagonal | Grasp 45 mm closer to the housing and move 18 mm up and 17 mm sideways over 1.6 s |
+
+Use calibration 1–3 together for each fit. The diagonal clip is reserved for evaluating the resulting fixed parameters. Each clip's `common-observations.tar.gz` can be distributed independently. Run its `replay.sh` from the Arrhenius login node with a fresh absolute output directory. The wrapper uses the handoff's existing allocations. Its underlying `worker.sh record --replay` entry also works inside a suitably provisioned GPU worker.
