@@ -1,7 +1,9 @@
 """Surface instruments shared by the three fits. Solver state stays in the evaluator directory."""
 
+import hashlib
 import json
 import shutil
+from pathlib import Path
 
 import numpy as np
 import trimesh
@@ -93,6 +95,23 @@ def export(run, asset):
     assert len(frames) == len(s["t"]) == json.loads((ev / "completed.json").read_text())["completed"] + 1
     definitions = landmarks(asset)
     xyz, width, relative = signals(frames, definitions)
+    program_path = ev / "program.json"
+    if program_path.exists():
+        program = json.loads(program_path.read_text())
+    else:
+        program = dict(json.loads(Path(__file__).with_name("programs.json").read_text())["reference"], name="reference")
+    command_sha = hashlib.sha256((obs / "commands.npz").read_bytes()).hexdigest()
+    designation = dict(
+        program=program,
+        acquisition_commit=info["git_commit"],
+        command_archive_sha256=command_sha,
+        control_samples=len(s["t"]),
+        duration_s=float(s["t"][-1]),
+        command_columns="six revolute rad, two prismatic m",
+        waypoint_columns=["time_s", "lateral_y_m", "height_above_approach_tcp_m", "total_jaw_reference_m"],
+        waypoint_null="continue the jacket pinch reference",
+    )
+    (obs / "recording.json").write_text(json.dumps(designation, indent=2) + "\n")
     (obs / "landmarks.json").write_text(json.dumps(definitions, indent=2))
     geom = obs / "geometry"
     geom.mkdir(exist_ok=True)

@@ -120,7 +120,7 @@ def run(folder, preview):
     visible = {name: [] for name in cams}
     ticks = preview if preview else np.arange(0, len(samples["t"]) - 1, 2)
     if not preview:
-        assert len(ticks) == 300 and (ev / "completed.json").exists()
+        assert len(ticks) * 2 == info["steps"] == json.loads((ev / "completed.json").read_text())["completed"]
     try:
         for name in cams:
             if not preview:

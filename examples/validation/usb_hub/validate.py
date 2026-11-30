@@ -7,7 +7,7 @@ from pathlib import Path
 
 import numpy as np
 import trimesh
-from observations import RESOLUTION, export, landmarks, signals
+from observations import RESOLUTION, export, housing_frame, landmarks, signals
 from pad_overlap import measure as pad_overlap
 from scipy.spatial.transform import Rotation
 
@@ -29,6 +29,12 @@ def load(run, definitions):
     v = np.load(ev / "vertices_m.npy", mmap_mode="r")
     s["xyz"], s["width"], s["relative"] = signals(v, definitions)
     s["info"] = info
+    programs = read_json(Path(__file__).with_name("programs.json"))
+    s["program"] = (
+        read_json(ev / "program.json")
+        if (ev / "program.json").exists()
+        else dict(programs["reference"], name="reference")
+    )
     s["cfg"] = read_json(ev / "workcell.json")
     s["geometry"] = read_json(ev / "geometry.json")
     s["health"] = [json.loads(line) for line in (ev / "solver.jsonl").read_text().splitlines()]
@@ -97,15 +103,17 @@ def excursion(track, mask):
 def describe(run, s, defs):
     t, pad, xyz, relative = s["t"], s["pad"], s["xyz"], s["relative"]
     housing = t >= 3.9
-    cable = (t >= 5.25) & (t <= 7.5)
+    program = s["program"]
+    end_hold = program["peak_hold_end_s"]
+    opening = program["opening_start_s"]
+    cable = (t >= 5.25) & (t <= opening)
     rest = (t >= 0.8) & (t <= 1)
-    bent = (t >= 7.25) & (t <= 7.5)
+    bent = (t >= end_hold - 0.25) & (t <= end_hold)
     starting = (t >= 5.15) & (t <= 5.35)
     index = [d["name"] for d in defs].index("jacket_295")
+    site = xyz[:, index]
     rel = relative[:, index]
-    wr = s["wrist"][:, 1]
-    grip = Rotation.from_quat(wr[:, [4, 5, 6, 3]]).inv().apply(xyz[:, index] - wr[:, :3])
-    post = t >= (t[s["events"][2]] if s["events"][2] is not None else 7.75)
+    post = t >= (t[s["events"][2]] if s["events"][2] is not None else opening + 0.25)
     after = np.flatnonzero(post & (s["table_loads"][:, 2:].sum(axis=1) > 0.001))
     bad = s["health"]
     abs_width = s["width"] - np.median(s["width"][rest])
@@ -113,6 +121,16 @@ def describe(run, s, defs):
     binding = np.load(ASSET / "appearance/visual_to_physics.npz")
     jacket_ids = np.unique(binding["visual_faces"][binding["boundary_face_part_ids"] == 1])
     station = s["cfg"]["jacket_grasp_x_m"] - s["cfg"]["object_translation_m"][0]
+    station += program["grasp_offset_m"]
+    if program["grasp_offset_m"] != 0:
+        target = np.array([station, -0.0016, 0.0016])
+        nearest = jacket_ids[np.argmin(np.linalg.norm(binding["visual_rest_vertices_m"][jacket_ids] - target, axis=1))]
+        source_id = int(binding["physics_vertex_indices"][nearest])
+        site = np.load(run / "evaluator/vertices_m.npy", mmap_mode="r")[:, source_id]
+        origin, axes = housing_frame(xyz)
+        rel = np.einsum("tj,tjk->tk", site - origin, axes)
+    wr = s["wrist"][:, 1]
+    grip = Rotation.from_quat(wr[:, [4, 5, 6, 3]]).inv().apply(site - wr[:, :3])
     selected = jacket_ids[np.abs(binding["visual_rest_vertices_m"][jacket_ids, 0] - station) <= 0.012]
     span_states = np.load(run / "evaluator/vertices_m.npy", mmap_mode="r")[
         :, np.unique(binding["physics_vertex_indices"][selected])
@@ -151,7 +169,22 @@ def describe(run, s, defs):
                     signed_median=np.median(fraction, axis=0).tolist(),
                     opposing_at_all_ticks=bool(np.all(np.prod(fraction, axis=1) < 0)),
                 )
+    movement = (t >= program["main_motion_start_s"]) & (t <= program["main_motion_end_s"] + 0.1)
+    before_open = (t >= opening - 0.1) & (t <= opening)
+    finger_ids = [s["info"]["link_names"][1].index(link) for link in PAD_LINKS]
+    fingers = s["links"][:, 1, finger_ids, :3]
+    velocity = np.gradient(fingers, t, axis=0)
     return dict(
+        station_rest_x_m=station,
+        closeup_marker_name=defs[index]["name"] if program["grasp_offset_m"] == 0 else "jacket_270",
+        pad_peak_lateral_speed_mps=np.max(np.abs(velocity[movement, :, 1]), axis=0).tolist(),
+        pad_peak_vertical_speed_mps=np.max(np.abs(velocity[movement, :, 2]), axis=0).tolist(),
+        measured_finger_centers_at_release_m=np.median(fingers[before_open], axis=0).tolist(),
+        site_world_change_xyz_m=(np.median(site[bent], axis=0) - np.median(site[starting], axis=0)).tolist(),
+        plug_world_z_at_peak_hold_m=float(np.median(xyz[bent, -1, 2])),
+        plug_world_z_change_to_peak_hold_m=float(np.median(xyz[bent, -1, 2]) - np.median(xyz[starting, -1, 2])),
+        unload_world_z_m=float(np.median(site[bent, 2]) - np.median(site[before_open, 2])),
+        final_quarter_second_hold_excursion_m=excursion(xyz[:, 5:], bent),
         pad_normal_alignment=normal_alignment,
         native_contact_centroid_bounds_in_pad_frame_m=local_pad_centroids,
         jacket_supported_at_release=bool(s["table_loads"][np.flatnonzero(post)[0], 1] > 0.001),
@@ -160,7 +193,7 @@ def describe(run, s, defs):
         first_jacket_table_contact_after_release_s=float(t[jacket_impact[0]]) if len(jacket_impact) else None,
         first_plug_table_contact_after_release_s=float(t[plug_impact[0]]) if len(plug_impact) else None,
         full_run_plug_table_peak_n=float(s["table_loads"][:, 3].max()),
-        pad_peak_post_withdrawal_n=float(pad[t >= 8.25, 1].max()),
+        pad_peak_post_withdrawal_n=float(pad[t >= program["withdrawal_end_s"], 1].max()),
         jacket_centroid_separation_median_m=float(np.nanmedian(centroid_split[cable, 1])),
         cable_marker_wrist_distance_at_pinch_m=float(np.linalg.norm(grip[np.flatnonzero(cable)[0]])),
         free_sag_local_jacket_and_plug_z_m=np.median(
@@ -231,6 +264,7 @@ def plot(s, defs, out):
     import matplotlib.pyplot as plt
 
     t = s["t"]
+    program = s["program"]
     fig, (ax1, ax2, ax3) = plt.subplots(3, 1, figsize=(8.2, 8.2), layout="constrained")
     mask = (t >= 1) & (t <= 3.0)
     for j, label in enumerate(("left housing pad", "right housing pad")):
@@ -259,9 +293,12 @@ def plot(s, defs, out):
     ax3.legend(ncols=2)
     for ax in (ax2, ax3):
         ax.axvspan(1, 3, color="#b7b7b7", alpha=0.14)
-        ax.axvspan(6, 7.1, color="#1a84a2", alpha=0.10)
-        ax.axvline(7.5, color="#a94b3b", lw=1)
-    ax2.set_title("Housing squeeze 1–3 s     •     Sideways bend 6–7.1 s     •     Opening starts 7.5 s", fontsize=10)
+        ax.axvspan(program["main_motion_start_s"], program["main_motion_end_s"], color="#1a84a2", alpha=0.10)
+        ax.axvline(program["opening_start_s"], color="#a94b3b", lw=1)
+    ax2.set_title(
+        f"Housing squeeze 1–3 s     •     Cable motion {program['main_motion_start_s']:g}–{program['main_motion_end_s']:.2f} s     •     Opening {program['opening_start_s']:g} s",
+        fontsize=10,
+    )
     fig.savefig(out, dpi=160)
     plt.close(fig)
 
@@ -275,7 +312,8 @@ def main(capture, replay, refined):
     assert all((run / "observations/commands.npz").read_bytes() == reference for run in runs)
     metrics = [describe(run, data, defs) for run, data in zip(runs, [s, r, f])]
     rep = difference(s, r, s["t"] >= 0)
-    fine = difference(s, f, (s["t"] >= 3) & (s["t"] <= 7.75))
+    program = s["program"]
+    fine = difference(s, f, (s["t"] >= 3) & (s["t"] <= program["opening_start_s"] + 0.25))
     m = metrics[0]
     requirements = dict(
         healthy=all(
@@ -294,17 +332,66 @@ def main(capture, replay, refined):
         plug_free=all(d["full_run_plug_table_peak_n"] == 0 for d in metrics),
         housing_hold=min(m["housing_hold_range_n"][0]) >= RESOLUTION["normal_load_n"],
         cable_hold=min(m["cable_hold_range_n"][0]) >= RESOLUTION["normal_load_n"],
-        cable_sweep=m["local_jacket_bend_xyz_m"][1] > 0.015,
         wrist_still=m["held_wrist_excursion_m"] <= 0.001,
         release=m["events_tick"][2] is not None and m["local_plug_motion_after_release_m"] > 0.001,
         pad_table_clearance=np.min(m["min_pad_table_clearance_m"]) > 0,
         replay=rep["within_resolution"],
         refinement=fine["within_resolution"],
     )
+    dy, dz = m["site_world_change_xyz_m"][1:]
+    name = program["name"]
+    if name in ("reference", "faster"):
+        requirements["cable_sweep"] = m["local_jacket_bend_xyz_m"][1] > 0.015
+    elif name == "vertical":
+        requirements["vertical_lift"] = dz > 0.025 and abs(dy) < 0.002
+        requirements["settled_clear_hold"] = (
+            m["final_quarter_second_hold_excursion_m"] <= 0.001
+            and m["minimum_grasp_span_skin_height_during_pause_m"] > 0.001
+        )
+        requirements["unload"] = m["unload_world_z_m"] > 0.006
+    else:
+        requirements["diagonal_lift"] = dz > 0.012 and dy > 0.012
+        requirements["proximal_station"] = abs(m["station_rest_x_m"] - 0.25) < 1e-8
+    if name == "faster":
+        reference_dir = capture.parent / "calibration-1-reference"
+        baseline = read_json(reference_dir / "validation/validation.json")["capture"]
+        with (
+            np.load(reference_dir / "observations/commands.npz") as orig,
+            np.load(capture / "observations/commands.npz") as fast,
+        ):
+            c0, c1 = orig["commands"], fast["commands"]
+            np.testing.assert_allclose(c0[:361], c1[:361], rtol=0, atol=1e-12)
+            np.testing.assert_allclose(c0[:, 0], c1[:, 0], rtol=0, atol=1e-12)
+            np.testing.assert_allclose(c0[426:], c1[426:], rtol=0, atol=1e-12)
+            np.testing.assert_allclose(c0[360:427:3], c1[360:405:2], rtol=0, atol=1e-12)
+        ratios = np.array(m["pad_peak_lateral_speed_mps"]) / baseline["pad_peak_lateral_speed_mps"]
+        m["measured_speed_ratio_to_reference"] = ratios.tolist()
+        m["peak_displacement_difference_to_reference_m"] = abs(dy - baseline["site_world_change_xyz_m"][1])
+        m["release_pose_error_to_reference_m"] = float(
+            np.max(
+                np.linalg.norm(
+                    np.array(m["measured_finger_centers_at_release_m"])
+                    - baseline["measured_finger_centers_at_release_m"],
+                    axis=1,
+                )
+            )
+        )
+        requirements["faster_measured_path"] = (
+            np.all((ratios > 1.45) & (ratios < 1.55))
+            and max(m["peak_displacement_difference_to_reference_m"], m["release_pose_error_to_reference_m"]) <= 0.001
+        )
+    if not min(m["cable_hold_range_n"][0]) >= RESOLUTION["normal_load_n"]:
+        # Retain an inspectable diagnostic receipt if an attempted pinch fails.
+        for values in metrics:
+            for key in ["jacket_centroid_separation_median_m", "min_opposing_pad_centroid_y_separation_m"]:
+                arr = np.atleast_1d(values[key])
+                if not np.all(np.isfinite(arr)):
+                    values[key] = None
     report = dict(
         accepted=all(requirements.values()),
         requirements={k: bool(v) for k, v in requirements.items()},
         measurement_resolution=RESOLUTION,
+        program=program,
         geometry=s["geometry"],
         capture=m,
         overlap_at_native_load_centroid=pad_overlap(capture, ASSET),

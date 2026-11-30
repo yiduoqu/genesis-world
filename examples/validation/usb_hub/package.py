@@ -34,11 +34,18 @@ def one_page(run, report):
     finer = json.loads((Path(report["run_paths"][2]) / "evaluator/run.json").read_text())["physics_substeps"]
     d = run / "validation"
     fig = plt.figure(figsize=(8.5, 11), facecolor="white")
-    fig.text(0.07, 0.958, "USB hub bimanual calibration", fontsize=21, weight="bold", color="#172b3b")
+    fig.text(
+        0.07,
+        0.958,
+        report["program"]["directory"].replace("-", " ").capitalize(),
+        fontsize=21,
+        weight="bold",
+        color="#172b3b",
+    )
     fig.text(
         0.07,
         0.928,
-        "Genesis full FEM    /    AIRBOT Play + G2    /    10 seconds at 60 Hz    /    Two cameras at 30 fps",
+        f"Genesis full FEM    /    AIRBOT Play + G2    /    {info['steps'] / 60:g} seconds at 60 Hz    /    Two cameras at 30 fps",
         fontsize=9,
     )
     release = m["events_s"][2]
@@ -76,7 +83,7 @@ def one_page(run, report):
         ),
         (
             "",
-            f"Sideways bend {m['local_jacket_bend_xyz_m'][1] * 1000:.1f} mm. Marker excursion in gripper frame {m['material_point_slip_in_gripper_m'] * 1000:.2f} mm.",
+            f"Grasp travel Y / Z {m['site_world_change_xyz_m'][1] * 1000:.1f} / {m['site_world_change_xyz_m'][2] * 1000:.1f} mm. Marker excursion in gripper frame {m['material_point_slip_in_gripper_m'] * 1000:.2f} mm.",
         ),
         (
             "Contact",
@@ -113,6 +120,10 @@ def one_page(run, report):
     plt.close(fig)
 
 
+def read_steps(run):
+    return json.loads((run / "evaluator/run.json").read_text())["steps"]
+
+
 def package(run):
     obs = run / "observations"
     validation = run / "validation"
@@ -126,13 +137,14 @@ def package(run):
         tracks = dict(a)
     with np.load(obs / "commands.npz") as a:
         commands = a["commands"]
-    assert commands.shape == (600, 2, 8)
-    assert sensors["joint_position"].shape == (601, 2, 8)
-    assert sensors["pad_link_position_m"].shape == (601, 2, 2, 3)
-    assert sensors["pad_normal_load_n"].shape == (601, 2, 2)
+    steps = len(commands)
+    assert steps == read_steps(run) and commands.shape == (steps, 2, 8)
+    assert sensors["joint_position"].shape == (steps + 1, 2, 8)
+    assert sensors["pad_link_position_m"].shape == (steps + 1, 2, 2, 3)
+    assert sensors["pad_normal_load_n"].shape == (steps + 1, 2, 2)
     assert all(np.all(np.isfinite(v)) for v in sensors.values())
-    assert sensors["marker_world_m"].shape == (601, len(tracks["names"]), 3)
-    np.testing.assert_array_equal(tracks["frame_index"], np.arange(300))
+    assert sensors["marker_world_m"].shape == (steps + 1, len(tracks["names"]), 3)
+    np.testing.assert_array_equal(tracks["frame_index"], np.arange(steps // 2))
     np.testing.assert_array_equal(tracks["tick"], 2 * tracks["frame_index"])
     np.testing.assert_array_equal(tracks["time_s"], sensors["time_s"][tracks["tick"]])
     cameras = json.loads((obs / "cameras.json").read_text())
@@ -190,6 +202,14 @@ def package(run):
             archived = stream.extractfile("observations/" + p.relative_to(obs).as_posix())
             assert hashlib.sha256(archived.read()).hexdigest() == sha256(p)
     (validation / "archive.sha256").write_text(f"{sha256(archive)}  {archive.name}\n")
+    replay = run / "replay.sh"
+    replay.write_text("""#!/usr/bin/env bash
+set -eu
+clip=$(cd "$(dirname "$0")" && pwd)
+task=$(cd "$clip/../.." && pwd)
+exec "$task/genesis/examples/validation/usb_hub/replay-allocated.sh" "$clip" "${1:-$task/runs/replay-$(basename "$clip")}"
+""")
+    replay.chmod(0o755)
     one_page(run, report)
     print(f"{archive} contains {len(files)} files plus its checksum manifest")
 
