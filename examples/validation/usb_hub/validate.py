@@ -99,7 +99,38 @@ def describe(run, s, defs):
     centroid_split = np.abs(np.diff(s["contact_points"][:, :, :, 1], axis=2))[:, :, 0]
     jacket_impact = np.flatnonzero(post & (s["table_loads"][:, 1] > 0.001))
     plug_impact = np.flatnonzero(post & (s["table_loads"][:, 3] > 0.001))
+    local_pad_centroids = []
+    for i, (names, mask) in enumerate(zip(s["info"]["link_names"], [housing, cable])):
+        bounds = []
+        for j, link in enumerate(PAD_LINKS):
+            valid = mask & (pad[:, i, j] >= RESOLUTION["normal_load_n"])
+            if not np.any(valid):
+                bounds.append(None)
+                continue
+            pose = s["links"][valid, i, names.index(link)]
+            local = (
+                Rotation.from_quat(pose[:, [4, 5, 6, 3]]).inv().apply(s["contact_points"][valid, i, j] - pose[:, :3])
+            )
+            bounds.append([local.min(axis=0).tolist(), local.max(axis=0).tolist()])
+        local_pad_centroids.append(bounds)
+    normal_alignment = {}
+    if "contact_normal_resultant_n" in s:
+        for i, (role, mask) in enumerate([("housing", housing), ("jacket", cable)]):
+            # Both wrists hold their closing axes along world Y. Check the actual
+            # rigid triangle normals carrying load, independently of link identity.
+            loads = pad[mask, i]
+            y = s["contact_normal_resultant_n"][mask, i, :, 1]
+            valid = np.all(loads > 0, axis=1)
+            if np.any(valid):
+                fraction = y[valid] / loads[valid]
+                normal_alignment[role] = dict(
+                    min_abs_axis_fraction=np.abs(fraction).min(axis=0).tolist(),
+                    signed_median=np.median(fraction, axis=0).tolist(),
+                    opposing_at_all_ticks=bool(np.all(np.prod(fraction, axis=1) < 0)),
+                )
     return dict(
+        pad_normal_alignment=normal_alignment,
+        native_contact_centroid_bounds_in_pad_frame_m=local_pad_centroids,
         first_jacket_table_contact_after_release_s=float(t[jacket_impact[0]]) if len(jacket_impact) else None,
         first_plug_table_contact_after_release_s=float(t[plug_impact[0]]) if len(plug_impact) else None,
         full_run_plug_table_peak_n=float(s["table_loads"][:, 3].max()),
@@ -177,6 +208,14 @@ def plot(s, defs, out):
     mask = (t >= 1) & (t <= 3.0)
     for j, label in enumerate(("left housing pad", "right housing pad")):
         ax1.plot(s["pad"][mask, 0, j], 1e3 * s["width"][mask], label=label)
+    quantum = RESOLUTION["housing_width_m"]
+    ax1.plot(
+        s["pad"][mask, 0, 0],
+        1e3 * quantum * np.rint(s["width"][mask] / quantum),
+        linestyle="--",
+        color="black",
+        label="width sensor (0.1 mm resolution)",
+    )
     ax1.set(xlabel="Pad normal load (N)", ylabel="Housing width (mm)")
     ax1.ticklabel_format(useOffset=False, style="plain")
     ax1.legend()
@@ -216,7 +255,16 @@ def main(capture, replay, refined):
             d["minimum_j"] > 0 and not any(d[k] for k in ["unconverged", "nonfinite", "overflow", "unknown_contact"])
             for d in metrics
         ),
-        regions=m["max_wrong_part_n"] == 0,
+        regions=all(d["max_wrong_part_n"] == 0 for d in metrics),
+        pad_faces=all(
+            all(
+                v["opposing_at_all_ticks"] and min(v["min_abs_axis_fraction"]) > 0.65
+                for v in d["pad_normal_alignment"].values()
+            )
+            for d in metrics
+            if d["pad_normal_alignment"]
+        ),
+        plug_free=all(d["full_run_plug_table_peak_n"] == 0 for d in metrics),
         housing_hold=min(m["housing_hold_range_n"][0]) >= RESOLUTION["normal_load_n"],
         cable_hold=min(m["cable_hold_range_n"][0]) >= RESOLUTION["normal_load_n"],
         cable_sweep=m["local_jacket_bend_xyz_m"][1] > 0.015,

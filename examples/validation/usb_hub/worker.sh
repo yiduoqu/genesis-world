@@ -23,6 +23,6 @@ cd "$task"
 entry="$1"
 shift
 case "$entry" in
-    record|video|validate) exec python "$here/$entry.py" "$@" ;;
-    *) echo "Use record, video, or validate" >&2; exit 2 ;;
+    record|video|validate|package) exec python "$here/$entry.py" "$@" ;;
+    *) echo "Use record, video, validate, or package" >&2; exit 2 ;;
 esac
