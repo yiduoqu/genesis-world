@@ -1,12 +1,12 @@
 """Measure geometric finger/object overlap through native load centroids along the CAD closing axis."""
 
-from pathlib import Path
 import json
 import xml.etree.ElementTree as ET
+from pathlib import Path
 
 import numpy as np
-from scipy.spatial.transform import Rotation
 import trimesh
+from scipy.spatial.transform import Rotation
 
 
 def axial_crossings(triangles, xy):
@@ -74,11 +74,11 @@ def measure(run, asset):
                 lo, hi = hub_z[::2], hub_z[1::2]
                 ix = np.argmin(np.maximum(np.maximum(lo - z, z - hi), 0))
                 depths.append(float(np.clip(hi[ix] - max(z, lo[ix]), 0, pad_z[-1] - z)))
-            results[role + "_" + name] = dict(
-                loaded_ticks=len(ticks),
-                measured_ticks=len(depths),
-                missing_intersections=missing,
-                median_m=float(np.median(depths)) if depths else None,
-                maximum_m=float(np.max(depths)) if depths else None,
-            )
+            results[role + "_" + name] = {
+                "loaded_ticks": len(ticks),
+                "measured_ticks": len(depths),
+                "missing_intersections": missing,
+                "median_m": float(np.median(depths)) if depths else None,
+                "maximum_m": float(np.max(depths)) if depths else None,
+            }
     return results

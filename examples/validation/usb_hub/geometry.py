@@ -58,24 +58,24 @@ def audit(entity, mesh, material, translation, destination):
     graph = coo_matrix((np.ones(edges.shape[1]), edges), shape=(len(labels), len(labels)))
     components = connected_components(graph, directed=False, return_labels=False)
     assert components == 1 and interfaces == {"0-1": 6, "1-2": 21, "2-3": 34}
-    report = dict(
-        face_connected_components=components,
-        shared_interface_faces=interfaces,
-        mesh_sha256="c9dd0e1264207d318aa14e718082289d8be7d8d1ca7a96b05b90290ac3a651fb",
-        manifest_files_verified=9,
-        active_tets=int(active.sum()),
-        vertices=len(x),
-        tets_per_part=counts.tolist(),
-        rest_max_abs_error_m=float(abs(x - translation - mesh.vertices).max()),
-        connectivity_exact=True,
-        material_labels_exact=True,
-        per_tet_lame_and_density_verified=True,
-        mass_kg=float(mass.sum()),
-        hub_fem_entities=1,
-        hub_rigid_entities=0,
-        pins=0,
-        snap_rows=0,
-        before_gravity=True,
-    )
+    report = {
+        "face_connected_components": components,
+        "shared_interface_faces": interfaces,
+        "mesh_sha256": "c9dd0e1264207d318aa14e718082289d8be7d8d1ca7a96b05b90290ac3a651fb",
+        "manifest_files_verified": 9,
+        "active_tets": int(active.sum()),
+        "vertices": len(x),
+        "tets_per_part": counts.tolist(),
+        "rest_max_abs_error_m": float(abs(x - translation - mesh.vertices).max()),
+        "connectivity_exact": True,
+        "material_labels_exact": True,
+        "per_tet_lame_and_density_verified": True,
+        "mass_kg": float(mass.sum()),
+        "hub_fem_entities": 1,
+        "hub_rigid_entities": 0,
+        "pins": 0,
+        "snap_rows": 0,
+        "before_gravity": True,
+    }
     (destination / "geometry.json").write_text(json.dumps(report, indent=2))
     return x

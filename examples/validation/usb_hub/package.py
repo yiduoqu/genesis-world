@@ -3,8 +3,8 @@
 import argparse
 import hashlib
 import json
-from pathlib import Path
 import tarfile
+from pathlib import Path
 
 import imageio_ffmpeg
 import numpy as np
@@ -171,16 +171,18 @@ def package(run):
         held = (tracks["time_s"] >= 5.25) & (tracks["time_s"] <= report["program"]["opening_start_s"])
         if name == "overview":
             assert np.any(visible[:, -1])
-        videos[name] = dict(
-            frames=frame_count,
-            grasp_neighborhood_marker=marker,
-            visible_frames_while_pinched={str(n): int(v) for n, v in zip(tracks["names"], visible[held].sum(axis=0))},
-            fps=metadata["fps"],
-            size=[w, h],
-            first_s=float(tracks["time_s"][0]),
-            last_s=float(tracks["time_s"][-1]),
-            visible_frames={str(n): int(v) for n, v in zip(tracks["names"], visible.sum(axis=0))},
-        )
+        videos[name] = {
+            "frames": frame_count,
+            "grasp_neighborhood_marker": marker,
+            "visible_frames_while_pinched": {
+                str(n): int(v) for n, v in zip(tracks["names"], visible[held].sum(axis=0))
+            },
+            "fps": metadata["fps"],
+            "size": [w, h],
+            "first_s": float(tracks["time_s"][0]),
+            "last_s": float(tracks["time_s"][-1]),
+            "visible_frames": {str(n): int(v) for n, v in zip(tracks["names"], visible.sum(axis=0))},
+        }
     vertices = np.load(run / "evaluator/vertices_m.npy", mmap_mode="r")
     camera = cameras["overview"]
     ext = np.asarray(camera["world_to_camera_cv"])

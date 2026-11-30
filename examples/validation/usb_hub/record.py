@@ -168,15 +168,15 @@ def run(args):
     steps = min(args.steps or limits[args.role], len(commands))
     (ev / "run.json").write_text(
         json.dumps(
-            dict(
-                steps=steps,
-                physics_substeps=sub,
-                role=args.role,
-                trajectory=program_name,
-                designation=program["designation"],
-                git_commit=subprocess.check_output(["git", "-C", str(HERE), "rev-parse", "HEAD"], text=True).strip(),
-                link_names=[[l.name for l in arm.links] for arm in arms],
-            ),
+            {
+                "steps": steps,
+                "physics_substeps": sub,
+                "role": args.role,
+                "trajectory": program_name,
+                "designation": program["designation"],
+                "git_commit": subprocess.check_output(["git", "-C", str(HERE), "rev-parse", "HEAD"], text=True).strip(),
+                "link_names": [[l.name for l in arm.links] for arm in arms],
+            },
             indent=2,
         )
     )
@@ -187,13 +187,13 @@ def run(args):
     data = []
 
     def sample():
-        return dict(
-            q=np.stack([array(a.get_dofs_position(dofs_idx_local=ids))[0] for a, ids in zip(arms, dofs)]),
-            qd=np.stack([array(a.get_dofs_velocity(dofs_idx_local=ids))[0] for a, ids in zip(arms, dofs)]),
-            links=np.stack(
+        return {
+            "q": np.stack([array(a.get_dofs_position(dofs_idx_local=ids))[0] for a, ids in zip(arms, dofs)]),
+            "qd": np.stack([array(a.get_dofs_velocity(dofs_idx_local=ids))[0] for a, ids in zip(arms, dofs)]),
+            "links": np.stack(
                 [np.concatenate([array(a.get_links_pos())[0], array(a.get_links_quat())[0]], axis=1) for a in arms]
             ),
-        )
+        }
 
     data.append(
         dict(
@@ -235,25 +235,25 @@ def run(args):
                         penetration[i, f] = max(penetration[i, f], np.max(b.penetration_m[keep], initial=0.0))
                 keep = names == "table"
                 np.add.at(table_loads, rgn[keep], b.normal_impulse_ns[keep] * hz)
-                report = dict(
-                    k=k,
-                    j=j,
-                    contacts=len(idx),
-                    min_j=h.fem_safety_extrema.min_j,
-                    finite=h.finite and h.implicit_fem.finite,
-                    converged=h.solver_converged and h.implicit_fem.converged,
-                    fem_converged=h.implicit_fem.converged,
-                    sap_converged=h.solver_converged,
-                    fem_max_dx=h.implicit_fem.max_newton_update_m_by_batch,
-                    unexpected_link=bool(h.unwhitelisted_rigid_fem_link_names),
-                    unknown_mode=h.unknown_rigid_fem_contact_mode,
-                    sap_iterations=h.contact_schur_sap_iterations_by_batch,
-                    sap_outer=h.contact_schur_sap_converged_by_batch,
-                    sap_linear=h.contact_schur_linear_converged_by_batch,
-                    overflow=h.contact_overflow,
-                    sap_residual=h.contact_schur_final_original_momentum_norm_by_batch,
-                    fem_residual=h.implicit_fem.sparse_direct_true_residual_norm_by_batch,
-                )
+                report = {
+                    "k": k,
+                    "j": j,
+                    "contacts": len(idx),
+                    "min_j": h.fem_safety_extrema.min_j,
+                    "finite": h.finite and h.implicit_fem.finite,
+                    "converged": h.solver_converged and h.implicit_fem.converged,
+                    "fem_converged": h.implicit_fem.converged,
+                    "sap_converged": h.solver_converged,
+                    "fem_max_dx": h.implicit_fem.max_newton_update_m_by_batch,
+                    "unexpected_link": bool(h.unwhitelisted_rigid_fem_link_names),
+                    "unknown_mode": h.unknown_rigid_fem_contact_mode,
+                    "sap_iterations": h.contact_schur_sap_iterations_by_batch,
+                    "sap_outer": h.contact_schur_sap_converged_by_batch,
+                    "sap_linear": h.contact_schur_linear_converged_by_batch,
+                    "overflow": h.contact_overflow,
+                    "sap_residual": h.contact_schur_final_original_momentum_norm_by_batch,
+                    "fem_residual": h.implicit_fem.sparse_direct_true_residual_norm_by_batch,
+                }
                 health_log.write(json.dumps(report) + "\n")
                 if not report["finite"] or report["min_j"] <= 0 or report["overflow"]:
                     raise RuntimeError(f"invalid physical substep: {report}")
@@ -284,7 +284,7 @@ def run(args):
                     f"tick {k + 1}/{steps}, pad loads {loads.sum(2).round(3).tolist()}, min J {report['min_j']:.4f}, elapsed {time.monotonic() - start:.1f}s",
                     flush=True,
                 )
-    (ev / "completed.json").write_text(json.dumps(dict(completed=steps)))
+    (ev / "completed.json").write_text(json.dumps({"completed": steps}))
 
 
 if __name__ == "__main__":

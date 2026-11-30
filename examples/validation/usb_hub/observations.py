@@ -9,15 +9,15 @@ from pathlib import Path
 import numpy as np
 import trimesh
 
-RESOLUTION = dict(
-    position_m=0.001,
-    housing_width_m=0.0001,
-    normal_load_n=0.05,
-    image_px=1,
-    time_s=1 / 60,
-    joint_rad=0.0001,
-    aperture_m=0.0001,
-)
+RESOLUTION = {
+    "position_m": 0.001,
+    "housing_width_m": 0.0001,
+    "normal_load_n": 0.05,
+    "image_px": 1,
+    "time_s": 1 / 60,
+    "joint_rad": 0.0001,
+    "aperture_m": 0.0001,
+}
 
 
 def rounded(x, quantum):
@@ -48,13 +48,13 @@ def landmarks(asset):
         k = np.argmin(np.linalg.norm(nearest - point, axis=1))
         weights = trimesh.triangles.points_to_barycentric(tri[k : k + 1], nearest[k : k + 1])[0]
         result.append(
-            dict(
-                name=name,
-                part_id=part,
-                surface_face=int(selected[k]),
-                physics_vertices=ids[selected[k]].tolist(),
-                weights=weights.tolist(),
-            )
+            {
+                "name": name,
+                "part_id": part,
+                "surface_face": int(selected[k]),
+                "physics_vertices": ids[selected[k]].tolist(),
+                "weights": weights.tolist(),
+            }
         )
     return result
 
@@ -102,16 +102,16 @@ def export(run, asset):
     else:
         program = dict(json.loads(Path(__file__).with_name("programs.json").read_text())["reference"], name="reference")
     command_sha = hashlib.sha256((obs / "commands.npz").read_bytes()).hexdigest()
-    designation = dict(
-        program=program,
-        acquisition_commit=info["git_commit"],
-        command_archive_sha256=command_sha,
-        control_samples=len(s["t"]),
-        duration_s=float(s["t"][-1]),
-        command_columns="six revolute rad, two prismatic m",
-        waypoint_columns=["time_s", "lateral_y_m", "height_above_approach_tcp_m", "total_jaw_reference_m"],
-        waypoint_null="continue the jacket pinch reference",
-    )
+    designation = {
+        "program": program,
+        "acquisition_commit": info["git_commit"],
+        "command_archive_sha256": command_sha,
+        "control_samples": len(s["t"]),
+        "duration_s": float(s["t"][-1]),
+        "command_columns": "six revolute rad, two prismatic m",
+        "waypoint_columns": ["time_s", "lateral_y_m", "height_above_approach_tcp_m", "total_jaw_reference_m"],
+        "waypoint_null": "continue the jacket pinch reference",
+    }
     (obs / "recording.json").write_text(json.dumps(designation, indent=2) + "\n")
     (obs / "landmarks.json").write_text(json.dumps(definitions, indent=2))
     geom = obs / "geometry"
@@ -150,14 +150,14 @@ def export(run, asset):
         target = gripper / source.name
         shutil.copy2(source, target)
         pad_cad.append(
-            dict(
-                link=link,
-                file=target.relative_to(obs).as_posix(),
-                scale=np.fromstring(mesh.get("scale", "1 1 1"), sep=" ").tolist(),
-                mesh_origin_xyz_m=np.fromstring(origin.get("xyz"), sep=" ").tolist(),
-                mesh_origin_rpy_rad=np.fromstring(origin.get("rpy"), sep=" ").tolist(),
-                sha256=hashlib.sha256(target.read_bytes()).hexdigest(),
-            )
+            {
+                "link": link,
+                "file": target.relative_to(obs).as_posix(),
+                "scale": np.fromstring(mesh.get("scale", "1 1 1"), sep=" ").tolist(),
+                "mesh_origin_xyz_m": np.fromstring(origin.get("xyz"), sep=" ").tolist(),
+                "mesh_origin_rpy_rad": np.fromstring(origin.get("rpy"), sep=" ").tolist(),
+                "sha256": hashlib.sha256(target.read_bytes()).hexdigest(),
+            }
         )
     scene["pad_collision_cad"] = pad_cad
     scene["pad_pose_convention"] = (
@@ -171,27 +171,36 @@ def export(run, asset):
         tet_part_labels=np.load(asset / "heterogeneous_params.npz")["tet_part_labels"],
     )
     scene.update(
-        dict(
-            mass_kg=calibration["mass_kg"],
-            world_frame="right-handed metres, Z up, gravity [0,0,-9.81] m/s^2",
-            joint_order=["joint1", "joint2", "joint3", "joint4", "joint5", "joint6", "g2_left_joint", "g2_right_joint"],
-            role_order=["housing", "cable"],
-            pad_order=["left", "right"],
-            part_order=["housing", "jacket_and_root", "distal_collar", "plug"],
-            dimensions_m=np.ptp(frames[0], axis=0).tolist(),
-            starting_rotation_wxyz=[1, 0, 0, 0],
-            resolution=RESOLUTION,
-            command_timing="commands[k] is held on [k/60,(k+1)/60); sensor sample k+1 ends that interval",
-            video_timing="Frame f displays control sample 2*f, time f/30 seconds; both videos share their first frame at initialization",
-            jaw_units="two prismatic displacements in m; measured aperture is their sum",
-            pad_loads="single-pad sum of native normal impulses over all physical substeps divided by the control interval; newtons",
-            mocap="quantized synthetic surface-marker instruments; the video tracks have per-camera depth-tested visibility",
-            surface_marker_coordinates="housing frame origin midway between housing_left and housing_right; +X from left to right, +Y toward housing_back",
-            wrist_link="end_link",
-            quaternion_order="wxyz",
-            robot_source_commit="3624989aea2925f26166c33f1d09b109ed63aa80",
-            asset_source_commit="737cb81a10f62d317c066b223e3385bc875b7569",
-        )
+        {
+            "mass_kg": calibration["mass_kg"],
+            "world_frame": "right-handed metres, Z up, gravity [0,0,-9.81] m/s^2",
+            "joint_order": [
+                "joint1",
+                "joint2",
+                "joint3",
+                "joint4",
+                "joint5",
+                "joint6",
+                "g2_left_joint",
+                "g2_right_joint",
+            ],
+            "role_order": ["housing", "cable"],
+            "pad_order": ["left", "right"],
+            "part_order": ["housing", "jacket_and_root", "distal_collar", "plug"],
+            "dimensions_m": np.ptp(frames[0], axis=0).tolist(),
+            "starting_rotation_wxyz": [1, 0, 0, 0],
+            "resolution": RESOLUTION,
+            "command_timing": "commands[k] is held on [k/60,(k+1)/60); sensor sample k+1 ends that interval",
+            "video_timing": "Frame f displays control sample 2*f, time f/30 seconds; both videos share their first frame at initialization",
+            "jaw_units": "two prismatic displacements in m; measured aperture is their sum",
+            "pad_loads": "single-pad sum of native normal impulses over all physical substeps divided by the control interval; newtons",
+            "mocap": "quantized synthetic surface-marker instruments; the video tracks have per-camera depth-tested visibility",
+            "surface_marker_coordinates": "housing frame origin midway between housing_left and housing_right; +X from left to right, +Y toward housing_back",
+            "wrist_link": "end_link",
+            "quaternion_order": "wxyz",
+            "robot_source_commit": "3624989aea2925f26166c33f1d09b109ed63aa80",
+            "asset_source_commit": "737cb81a10f62d317c066b223e3385bc875b7569",
+        }
     )
     (obs / "apparatus.json").write_text(json.dumps(scene, indent=2))
     wrist = np.stack([s["links"][:, i, info["link_names"][i].index("end_link")] for i in range(2)], axis=1)

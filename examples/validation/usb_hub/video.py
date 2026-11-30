@@ -106,12 +106,12 @@ def run(folder, preview):
     destination = ev / "preview" if preview else obs
     destination.mkdir(exist_ok=True)
     calibration = {
-        name: dict(
-            K=host(cam.intrinsics).reshape(3, 3).tolist(),
-            world_to_camera_cv=host(cam.extrinsics).reshape(4, 4).tolist(),
-            image_size=[w, h],
-            convention="OpenCV +x right, +y down, +z forward; pixels (u,v) from top left",
-        )
+        name: {
+            "K": host(cam.intrinsics).reshape(3, 3).tolist(),
+            "world_to_camera_cv": host(cam.extrinsics).reshape(4, 4).tolist(),
+            "image_size": [w, h],
+            "convention": "OpenCV +x right, +y down, +z forward; pixels (u,v) from top left",
+        }
         for name, cam in cams.items()
     }
     (destination / "cameras.json").write_text(json.dumps(calibration, indent=2))

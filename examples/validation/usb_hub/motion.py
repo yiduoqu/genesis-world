@@ -30,7 +30,7 @@ def references(cfg, urdf, role, program=None):
         sign = 1 if side == 0 else -1
         target_r = np.array([[0, sign, 0], [sign, 0, 0], [0, 0, -1]]) @ tip[:3, :3]
 
-        def fk(q):
+        def fk(q, base=base):
             world = base.copy()
             for frame, angle in zip(frames, q):
                 c, s = np.cos(angle), np.sin(angle)
@@ -103,7 +103,7 @@ def references(cfg, urdf, role, program=None):
         for t, y, height, aperture in keys:
             target = np.array([x, y, height])
 
-            def error(q):
+            def error(q, target=target, target_r=target_r):
                 T = fk(q)
                 return np.r_[T[:3, 3] - target, 0.18 * Rotation.from_matrix(T[:3, :3] @ target_r.T).as_rotvec()]
 
