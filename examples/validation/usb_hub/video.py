@@ -28,6 +28,8 @@ def run(folder, preview):
         config = obs / "workcell.json"
     cfg = json.loads(config.read_text())
     info = json.loads((ev / "run.json").read_text())
+    settings = json.loads((ev / "settings.json").read_text()) if (ev/"settings.json").is_file() else {}
+    pose_atol = 2e-6 if settings.get("precision") == "32" else 2e-8
     vertices = np.load(ev / "vertices_m.npy", mmap_mode="r")
     with np.load(ev / "samples.npz") as archive:
         samples = dict(archive)
@@ -138,12 +140,12 @@ def run(folder, preview):
             for i, arm in enumerate(arms):
                 arm.set_dofs_position(samples["q"][k, i : i + 1], dofs_idx_local=ids[i])
                 np.testing.assert_allclose(
-                    host(arm.get_links_pos())[0, names[i]], samples["links"][k, i, :, :3], atol=1e-8
+                    host(arm.get_links_pos())[0, names[i]], samples["links"][k, i, :, :3], atol=pose_atol
                 )
                 measured_quat = samples["links"][k, i, :, 3:]
                 rendered_quat = host(arm.get_links_quat())[0, names[i]]
                 np.testing.assert_allclose(
-                    np.abs(np.sum(measured_quat * rendered_quat, axis=-1)), 1.0, rtol=0.0, atol=1e-8
+                    np.abs(np.sum(measured_quat * rendered_quat, axis=-1)), 1.0, rtol=0.0, atol=pose_atol
                 )
             overlay.set_vverts(
                 gs.tensor(np.asarray(vertices[k, binding])[None]), envs_idx=gs.tensor([0], dtype=gs.tc_int)

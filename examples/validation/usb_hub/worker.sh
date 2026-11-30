@@ -6,7 +6,12 @@ here=$(cd "$(dirname "$0")" && pwd)
 repo=$(cd "$here/../../.." && pwd)
 task=$(dirname "$repo")
 base="$(dirname "$task")/usb-hub-full-fem"
-export PYTHONPATH="$task/runtime:$base/runtime:$repo:$task/inputs/hag4r:$PYTHONPATH"
+if [[ "$1" == video ]]; then
+    # The archived calibrated optical instrument is shared by every physics engine.
+    export PYTHONPATH="$base/runtime:$base/genesis:$task/inputs/hag4r:$PYTHONPATH"
+else
+    export PYTHONPATH="$task/runtime:$base/runtime:$repo:$task/inputs/hag4r:$PYTHONPATH"
+fi
 # The cluster supplies versioned GL libraries. Resolve PyOpenGL's unversioned lookups
 # to the same system GLVND implementation that owns the EGL context.
 gl_links="$task/cache/$WORKER_INDEX/system-gl"
