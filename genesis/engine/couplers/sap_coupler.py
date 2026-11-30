@@ -8671,10 +8671,10 @@ class RigidFEMContactHandler(GeomsTreeMixin, RigidContactHandler):
         self.boundary_faces.from_numpy(np.asarray(candidates, dtype=np.int32))
 
     @qd.func
-    def _rest_pressure(self, i_e, tet_vertices, barycentric, fem_info: FEMInfo):
+    def _rest_pressure(self, i_e, tet_vertices, barycentric, vertex_indices, rest_edge_inverse):
         rest = qd.Matrix.zero(gs.qd_float, 3, 4)
         for j in qd.static(range(4)):
-            rest[:, j] = self.rest_vertices[fem_info.elements.el2v[i_e][j]]
+            rest[:, j] = self.rest_vertices[vertex_indices[j]]
         point = rest @ barycentric
         best = qd.cast(1e30, gs.qd_float)
         delta = qd.Vector.zero(gs.qd_float, 3)
@@ -8688,7 +8688,7 @@ class RigidFEMContactHandler(GeomsTreeMixin, RigidContactHandler):
                 best = diff.norm_sqr()
                 delta = diff
         ds = qd.Matrix.cols([tet_vertices[:, j] - tet_vertices[:, 3] for j in qd.static(range(3))])
-        deformation = ds @ fem_info.elements.B[i_e]
+        deformation = ds @ rest_edge_inverse
         depth = qd.sqrt(best)
         slope = qd.static(self.rest_pressure_slope)
         gradient = deformation.inverse().transpose() @ (delta * (slope / qd.max(depth, 1e-15)))
@@ -8853,7 +8853,9 @@ class RigidFEMContactHandler(GeomsTreeMixin, RigidContactHandler):
             rigid_g = grad.dot(normal)
             pressure = barycentric0.dot(tet_pressures)
             if qd.static(self.use_rest_pressure):
-                pressure, grad = self._rest_pressure(i_e, tet_vertices, barycentric0, fem_info)
+                pressure, grad = self._rest_pressure(
+                    i_e, tet_vertices, barycentric0, fem_info.elements.el2v[i_e], fem_info.elements.B[i_e]
+                )
                 rigid_g = grad.dot(normal)
             if rigid_g <= sap_info.contact_gradient_rtol[None] * grad.norm():
                 continue
