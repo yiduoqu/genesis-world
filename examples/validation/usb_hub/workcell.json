@@ -1,7 +1,7 @@
 {
   "object_translation_m": [0.18, 0, 0.0077],
   "table_size_m": [0.65, 0.64, 0.055],
-  "table_center_m": [0.212, 0, -0.0275],
+  "table_center_m": [0.255, 0, -0.0275],
   "base_positions_m": [[0.0, -0.24, 0.0], [0.69, 0.24, 0.0]],
   "base_yaw_deg": [0, 180],
   "arm_kp": 1600, "arm_kv": 65, "arm_effort_limit_nm": 35,
@@ -11,10 +11,10 @@
   "housing_tcp_z_m": 0.010, "jacket_tcp_z_m": 0.0058,
   "housing_lift_m": 0.025, "jacket_lift_m": 0.032, "jacket_sweep_m": 0.027,
   "control_hz": 60, "substeps": 4, "finger_sdf_cell_m": 0.00075,
-  "pressure_gradient_pa_per_m": 1500000000, "fem_friction": 0.7,
+  "sap_sigma": 0.5, "pressure_gradient_pa_per_m": 1500000000, "fem_friction": 0.7,
   "pad_friction": 0.85, "table_friction": 0.36,
   "cameras": {
     "overview": {"eye": [0.46,-0.69,0.60], "look_at": [0.37,0.0,0.075], "vertical_fov_deg": 38},
-    "closeup": {"eye": [0.505,-0.21,0.13], "look_at": [0.475,0.012,0.016], "vertical_fov_deg": 26}
+    "closeup": {"eye": [0.644,-0.126,0.146], "look_at": [0.475,0.012,0.016], "vertical_fov_deg": 26}
   }, "image_size": [1280,720]
 }

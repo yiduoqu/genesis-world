@@ -1,0 +1,242 @@
+"""Measure the grasp and compare independent runs using the declared sensor resolutions."""
+
+import argparse
+import json
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+import numpy as np
+import trimesh
+from observations import RESOLUTION, export, landmarks, signals
+from scipy.spatial.transform import Rotation
+
+ASSET = Path(__file__).resolve().parents[4] / "inputs/examples/10_heterogeneous/assets/usb_hub_gen_coarse"
+PAD_LINKS = ["g2_left_link", "g2_right_link"]
+
+
+def read_json(path):
+    return json.loads(path.read_text())
+
+
+def load(run, definitions):
+    ev = run / "evaluator"
+    completed = read_json(ev / "completed.json")["completed"]
+    info = read_json(ev / "run.json")
+    with np.load(ev / "samples.npz") as archive:
+        s = dict(archive)
+    assert completed == len(s["t"]) - 1 == info["steps"]
+    v = np.load(ev / "vertices_m.npy", mmap_mode="r")
+    s["xyz"], s["width"], s["relative"] = signals(v, definitions)
+    s["info"] = info
+    s["cfg"] = read_json(ev / "workcell.json")
+    s["geometry"] = read_json(ev / "geometry.json")
+    s["health"] = [json.loads(line) for line in (ev / "solver.jsonl").read_text().splitlines()]
+    assert len(s["health"]) == completed * info["physics_substeps"]
+    np.testing.assert_array_equal(s["t"], np.arange(completed + 1) / s["cfg"]["control_hz"])
+    s["pad"] = s["loads"].sum(axis=-1)
+    s["wrist"] = np.stack(
+        [s["links"][:, i, names.index("end_link")] for i, names in enumerate(info["link_names"])], axis=1
+    )
+    s["events"] = []
+    for i in range(2):
+        # Two consecutive intervals with one quantum on each pad to identify a sustained grasp.
+        opposition = (s["loads"][:, i, :, i] >= RESOLUTION["normal_load_n"]).all(axis=1)
+        hits = np.flatnonzero(opposition[:-1] & opposition[1:])
+        s["events"].append(int(hits[0]) if len(hits) else None)
+    occupied = np.any(s["loads"][:, 1, :, 1] >= RESOLUTION["normal_load_n"] / 2, axis=1)
+    held = np.flatnonzero(occupied)
+    s["events"].append(int(held[-1] + 1) if len(held) and held[-1] + 1 < len(occupied) else None)
+    return s
+
+
+def pad_clearance(run, data):
+    # CAD vertices of both actual finger collision meshes, transformed by the measured link poses.
+    tree = ET.parse(run / "evaluator/play_g2.pads.urdf")
+    cfg = data["cfg"]
+    top = cfg["table_center_m"][2] + cfg["table_size_m"][2] / 2
+    center = np.array(cfg["table_center_m"][:2])
+    half = np.array(cfg["table_size_m"][:2]) / 2
+    lowest = np.full((2, 2), np.inf)
+    for j, name in enumerate(PAD_LINKS):
+        collision = tree.find(f"./link[@name='{name}']/collision")
+        origin = collision.find("origin")
+        mesh = collision.find("geometry/mesh")
+        v = np.asarray(trimesh.load(mesh.get("filename"), process=False).vertices)
+        v = np.unique(v, axis=0) * np.fromstring(mesh.get("scale", "1 1 1"), sep=" ")
+        v = Rotation.from_euler("xyz", np.fromstring(origin.get("rpy"), sep=" ")).apply(v) + np.fromstring(
+            origin.get("xyz"), sep=" "
+        )
+        for i, names in enumerate(data["info"]["link_names"]):
+            poses = data["links"][:, i, names.index(name)]
+            for pose in poses:
+                world = Rotation.from_quat(pose[3:], scalar_first=True).apply(v) + pose[:3]
+                over = np.all(np.abs(world[:, :2] - center) <= half, axis=1)
+                if np.any(over):
+                    lowest[i, j] = min(lowest[i, j], world[over, 2].min() - top)
+    return lowest
+
+
+def excursion(track, mask):
+    a = track[mask]
+    return float(np.linalg.norm(a - a[0], axis=-1).max())
+
+
+def describe(run, s, defs):
+    t, pad, xyz, relative = s["t"], s["pad"], s["xyz"], s["relative"]
+    housing = t >= 3.9
+    cable = (t >= 5.25) & (t <= 7.5)
+    rest = (t >= 0.8) & (t <= 1)
+    bent = (t >= 7.25) & (t <= 7.5)
+    starting = (t >= 5.15) & (t <= 5.35)
+    index = [d["name"] for d in defs].index("jacket_295")
+    rel = relative[:, index]
+    wr = s["wrist"][:, 1]
+    grip = Rotation.from_quat(wr[:, 3:], scalar_first=True).inv().apply(xyz[:, index] - wr[:, :3])
+    post = t >= (t[s["events"][2]] if s["events"][2] is not None else 7.75)
+    after = np.flatnonzero(post & (s["table_loads"][:, 2:].sum(axis=1) > 0.001))
+    bad = s["health"]
+    abs_width = s["width"] - np.median(s["width"][rest])
+    centroid_split = np.abs(np.diff(s["contact_points"][:, :, :, 1], axis=2))[:, :, 0]
+    return dict(
+        events_tick=s["events"],
+        events_s=[None if k is None else float(t[k]) for k in s["events"]],
+        housing_hold_range_n=[pad[housing, 0].min(axis=0).tolist(), pad[housing, 0].max(axis=0).tolist()],
+        housing_hold_median_n=np.median(pad[housing, 0], axis=0).tolist(),
+        cable_hold_range_n=[pad[cable, 1].min(axis=0).tolist(), pad[cable, 1].max(axis=0).tolist()],
+        cable_hold_median_n=np.median(pad[cable, 1], axis=0).tolist(),
+        max_wrong_part_n=float(max(s["loads"][:, 0, :, 1:].sum(axis=-1).max(), s["loads"][:, 1, :, [0, 2, 3]].max())),
+        peak_pad_n=pad.max(axis=0).tolist(),
+        min_opposing_pad_centroid_y_separation_m=[
+            float(np.nanmin(centroid_split[housing, 0])),
+            float(np.nanmin(centroid_split[cable, 1])),
+        ],
+        min_pad_table_clearance_m=pad_clearance(run, s).tolist(),
+        peak_effective_pad_penetration_m=s["penetration"].max(axis=0).tolist(),
+        unloaded_width_m=float(np.median(s["width"][rest])),
+        squeeze_width_change_m=float(np.median(abs_width[(t >= 2.97) & (t <= 3.1)])),
+        peak_squeeze_width_change_m=float(np.max(np.abs(abs_width[(t >= 1) & (t <= 3.1)]))),
+        held_wrist_excursion_m=excursion(s["wrist"][:, 0, :3], housing),
+        local_jacket_bend_xyz_m=(np.median(rel[bent], axis=0) - np.median(rel[starting], axis=0)).tolist(),
+        material_point_slip_in_gripper_m=excursion(grip, cable),
+        local_plug_motion_after_release_m=excursion(relative[:, -1], post),
+        plug_table_peak_after_release_n=float(s["table_loads"][post, 3].max()),
+        first_distal_table_contact_after_release_s=float(t[after[0]]) if len(after) else None,
+        minimum_j=float(min(h["min_j"] for h in bad)),
+        substeps=len(bad),
+        unconverged=sum(not h["converged"] for h in bad),
+        nonfinite=sum(not h["finite"] for h in bad),
+        overflow=sum(h["overflow"] for h in bad),
+        unknown_contact=sum(h["unknown_mode"] or h["unexpected_link"] for h in bad),
+    )
+
+
+def difference(a, b, mask):
+    events = [None if x is None or y is None else abs(x - y) for x, y in zip(a["events"], b["events"])]
+
+    def norm(key, selection):
+        return float(np.max(np.linalg.norm(a[key][mask][:, selection] - b[key][mask][:, selection], axis=-1)))
+
+    result = dict(
+        max_width_m=float(np.max(np.abs(a["width"][mask] - b["width"][mask]))),
+        max_pad_n=float(np.max(np.abs(a["pad"][mask] - b["pad"][mask]))),
+        max_world_landmark_m=norm("xyz", slice(None)),
+        max_local_cable_m=norm("relative", slice(5, -2)),
+        max_local_plug_m=norm("relative", -1),
+        event_differences_ticks=events,
+    )
+    result["within_resolution"] = bool(
+        result["max_width_m"] <= RESOLUTION["housing_width_m"]
+        and result["max_pad_n"] <= RESOLUTION["normal_load_n"]
+        and max(result[k] for k in ["max_world_landmark_m", "max_local_cable_m", "max_local_plug_m"])
+        <= RESOLUTION["position_m"]
+        and all(d is not None and d <= 1 for d in events)
+    )
+    return result
+
+
+def plot(s, defs, out):
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    t = s["t"]
+    fig, (ax1, ax2, ax3) = plt.subplots(3, 1, figsize=(8.2, 8.2), layout="constrained")
+    mask = (t >= 1) & (t <= 3.0)
+    for j, label in enumerate(("left housing pad", "right housing pad")):
+        ax1.plot(s["pad"][mask, 0, j], 1e3 * s["width"][mask], label=label)
+    ax1.set(xlabel="Pad normal load (N)", ylabel="Housing width (mm)")
+    ax1.ticklabel_format(useOffset=False, style="plain")
+    ax1.legend()
+    for i, name in enumerate(("Housing", "Jacket")):
+        for j, side in enumerate(("left", "right")):
+            ax2.plot(t, s["pad"][:, i, j], label=f"{name} {side}")
+    ax2.set(ylabel="Pad normal load (N)")
+    ax2.legend(ncols=2)
+    for name in ["root", "jacket_170", "jacket_295", "plug"]:
+        i = [d["name"] for d in defs].index(name)
+        p = s["relative"][:, i]
+        ax3.plot(t, np.linalg.norm(p - p[0], axis=1) * 1e3, label=name)
+    ax3.set(xlabel="Time (s)", ylabel="Displacement in housing frame (mm)")
+    ax3.legend(ncols=2)
+    for ax in (ax2, ax3):
+        ax.axvspan(1, 3, color="#b7b7b7", alpha=0.14)
+        ax.axvspan(6, 7.1, color="#1a84a2", alpha=0.10)
+        ax.axvline(7.5, color="#a94b3b", lw=1)
+    ax2.set_title("Housing squeeze 1–3 s     •     Sideways bend 6–7.1 s     •     Opening starts 7.5 s", fontsize=10)
+    fig.savefig(out, dpi=160)
+    plt.close(fig)
+
+
+def main(capture, replay, refined):
+    defs = landmarks(ASSET)
+    runs = [capture, replay, refined]
+    s, r, f = [load(run, defs) for run in runs]
+    assert s["info"]["physics_substeps"] == r["info"]["physics_substeps"] < f["info"]["physics_substeps"]
+    reference = (capture / "observations/commands.npz").read_bytes()
+    assert all((run / "observations/commands.npz").read_bytes() == reference for run in runs)
+    metrics = [describe(run, data, defs) for run, data in zip(runs, [s, r, f])]
+    rep = difference(s, r, s["t"] >= 0)
+    fine = difference(s, f, (s["t"] >= 3) & (s["t"] <= 7.75))
+    m = metrics[0]
+    requirements = dict(
+        healthy=all(
+            d["minimum_j"] > 0 and not any(d[k] for k in ["unconverged", "nonfinite", "overflow", "unknown_contact"])
+            for d in metrics
+        ),
+        regions=m["max_wrong_part_n"] == 0,
+        housing_hold=min(m["housing_hold_range_n"][0]) >= RESOLUTION["normal_load_n"],
+        cable_hold=min(m["cable_hold_range_n"][0]) >= RESOLUTION["normal_load_n"],
+        cable_sweep=m["local_jacket_bend_xyz_m"][1] > 0.015,
+        wrist_still=m["held_wrist_excursion_m"] <= 0.001,
+        release=m["events_tick"][2] is not None and m["local_plug_motion_after_release_m"] > 0.001,
+        pad_table_clearance=np.min(m["min_pad_table_clearance_m"]) > 0,
+        replay=rep["within_resolution"],
+        refinement=fine["within_resolution"],
+    )
+    report = dict(
+        accepted=all(requirements.values()),
+        requirements={k: bool(v) for k, v in requirements.items()},
+        measurement_resolution=RESOLUTION,
+        geometry=s["geometry"],
+        capture=m,
+        replay=rep,
+        smaller_step_loaded=fine,
+        run_diagnostics=metrics,
+        run_paths=[str(run.resolve()) for run in runs],
+    )
+    dest = capture / "validation"
+    dest.mkdir(exist_ok=True)
+    (dest / "validation.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
+    plot(s, defs, dest / "signals.png")
+    export(capture, ASSET)
+    print(json.dumps(report, indent=2))
+    return report["accepted"]
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    for key in ("capture", "replay", "refined"):
+        parser.add_argument(key, type=Path)
+    args = parser.parse_args()
+    raise SystemExit(0 if main(args.capture, args.replay, args.refined) else 1)
