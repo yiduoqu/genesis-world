@@ -165,11 +165,16 @@ def package(run):
         finally:
             decoder.close()
         assert frame_count == len(tracks["time_s"]) and metadata["fps"] == 30 and tuple(metadata["size"]) == (w, h)
-        assert np.any(visible[:, 11])
+        marker = report["capture"]["closeup_marker_name"]
+        station_index = list(tracks["names"]).index(marker)
+        assert np.any(visible[:, station_index])
+        held = (tracks["time_s"] >= 5.25) & (tracks["time_s"] <= report["program"]["opening_start_s"])
         if name == "overview":
             assert np.any(visible[:, -1])
         videos[name] = dict(
             frames=frame_count,
+            grasp_neighborhood_marker=marker,
+            visible_frames_while_pinched={str(n): int(v) for n, v in zip(tracks["names"], visible[held].sum(axis=0))},
             fps=metadata["fps"],
             size=[w, h],
             first_s=float(tracks["time_s"][0]),
