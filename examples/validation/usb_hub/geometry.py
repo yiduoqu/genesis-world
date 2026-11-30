@@ -16,10 +16,12 @@ def read_source(root):
 
 
 def audit(entity, mesh, material, translation, destination):
+    from genesis.utils.misc import qd_to_numpy
+
     x = entity.get_verts_pos().cpu().numpy().reshape(-1, 3)
     solver = entity.solver
     el = solver.fem_info.elements
-    info = {key: getattr(el, key).to_numpy() for key in ("el2v", "mu", "lam", "mass_scaled", "V")}
+    info = {key: qd_to_numpy(getattr(el, key)) for key in ("el2v", "mu", "lam", "mass_scaled", "V")}
     # The merged volume solver assembles the entire element array, without a per-tet activity mask.
     count = solver.n_elements
     assert count == 6974 and len(info["V"]) == count and np.all(info["V"] > 0)
@@ -39,7 +41,7 @@ def audit(entity, mesh, material, translation, destination):
     assert abs(mass.sum() - 0.06648708251185943) < (1e-7 if fp32 else 1e-12)
     counts = np.bincount(labels)
     assert list(counts) == [2758, 1186, 1737, 1293]
-    assert not np.any(solver.vertex_constraints.envs_n_constraints.to_numpy())
+    assert solver.options.max_vertex_constraints == 0
     assert not entity.scene.get_rigid_fem_snap_constraints()["rows"]
     from scipy.sparse import coo_matrix
     from scipy.sparse.csgraph import connected_components
