@@ -2149,7 +2149,7 @@ class SAPCoupler(BuildableMixin, BatchedMixin, ErrnoMixin, CheckpointMixin, RBC)
             pcg_rtz = qd_to_numpy(envs.health_pcg_rtz)
 
         n_pairs = 0
-        max_penetration = None
+        max_penetration = 0.0 if self._rigid_fem_readback is not None else None
         handler = self.handlers.rigid_fem
         if handler is not None:
             pairs = handler.contact_pairs

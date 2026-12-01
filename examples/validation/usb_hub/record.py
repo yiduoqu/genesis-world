@@ -286,7 +286,7 @@ def run(args):
                     "settings": args.solver,
                     "precision": args.precision,
                     "device": device_name,
-                "gpu": device_name if is_gpu else None,
+                    "gpu": device_name if is_gpu else None,
                 },
                 indent=2,
             )

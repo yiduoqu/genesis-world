@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 from pathlib import Path
 
 import imageio_ffmpeg
@@ -12,7 +13,7 @@ from hag4r_mpc.assets.medit import parse_medit_v1
 from hag4r_mpc.assets.play_g2 import ARM_JOINTS, DERIVED_URDF, FINGER_JOINTS
 from observations import landmarks, points
 from PIL import Image
-from record import ASSET
+ASSET = Path(os.environ.get("USB_HUB_TASK_ROOT", Path(__file__).resolve().parents[4])) / "inputs/examples/10_heterogeneous/assets/usb_hub_gen_coarse"
 
 import genesis as gs
 
