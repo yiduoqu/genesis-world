@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -11,7 +12,7 @@ from observations import RESOLUTION, export, housing_frame, landmarks, signals
 from pad_overlap import measure as pad_overlap
 from scipy.spatial.transform import Rotation
 
-ASSET = Path(__file__).resolve().parents[4] / "inputs/examples/10_heterogeneous/assets/usb_hub_gen_coarse"
+ASSET = Path(os.environ.get("USB_HUB_TASK_ROOT", Path(__file__).resolve().parents[4])) / "inputs/examples/10_heterogeneous/assets/usb_hub_gen_coarse"
 PAD_LINKS = ["g2_left_link", "g2_right_link"]
 
 

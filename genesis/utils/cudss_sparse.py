@@ -9,7 +9,12 @@ import numpy as np
 
 import genesis as gs
 
-_CUDSS_THREADING_LAYER = "nvidia/cu12/lib/libcudss_mtlayer_gomp.so.0"
+def _cudss_threading_layer() -> Path:
+    import cupy as cp
+
+    major = cp.cuda.runtime.runtimeGetVersion() // 1000
+    distribution = metadata.distribution(f"nvidia-cudss-cu{major}")
+    return Path(distribution.locate_file(f"nvidia/cu{major}/lib/libcudss_mtlayer_gomp.so.0"))
 
 
 def is_cudss_available() -> bool:
@@ -17,10 +22,10 @@ def is_cudss_available() -> bool:
     if gs.backend != gs.cuda or find_spec("cupy") is None or find_spec("nvmath") is None:
         return False
     try:
-        distribution = metadata.distribution("nvidia-cudss-cu12")
+        layer = _cudss_threading_layer()
     except metadata.PackageNotFoundError:
         return False
-    return Path(distribution.locate_file(_CUDSS_THREADING_LAYER)).is_file()
+    return layer.is_file()
 
 
 def _set_config(cudss, config, param, value):
@@ -60,8 +65,7 @@ class CudssSpdFactor:
         self._data = cudss.data_create(self._handle)
         self._stream = cp.cuda.get_current_stream()
         cudss.set_stream(self._handle, self._stream.ptr)
-        distribution_root = Path(metadata.distribution("nvidia-cudss-cu12").locate_file(""))
-        threading_layer = distribution_root / _CUDSS_THREADING_LAYER
+        threading_layer = _cudss_threading_layer()
         cudss.set_threading_layer(self._handle, str(threading_layer.resolve()))
         _set_config(cudss, self._config, cudss.ConfigParam.IR_N_STEPS, 0)
         _set_config(cudss, self._config, cudss.ConfigParam.HOST_NTHREADS, 4)
@@ -321,8 +325,7 @@ class CudssDeviceSpdFactor(CudssSpdFactor):
         self._data = cudss.data_create(self._handle)
         self._stream = cp.cuda.get_current_stream()
         cudss.set_stream(self._handle, self._stream.ptr)
-        distribution_root = Path(metadata.distribution("nvidia-cudss-cu12").locate_file(""))
-        threading_layer = distribution_root / _CUDSS_THREADING_LAYER
+        threading_layer = _cudss_threading_layer()
         cudss.set_threading_layer(self._handle, str(threading_layer.resolve()))
         _set_config(cudss, self._config, cudss.ConfigParam.IR_N_STEPS, 0)
         _set_config(cudss, self._config, cudss.ConfigParam.HOST_NTHREADS, 4)

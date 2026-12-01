@@ -22,7 +22,7 @@ import genesis as gs
 from genesis.utils.misc import qd_to_numpy
 
 HERE = Path(__file__).resolve().parent
-TASK = HERE.parents[3]
+TASK = Path(os.environ.get("USB_HUB_TASK_ROOT", HERE.parents[3]))
 ASSET = TASK / "inputs/examples/10_heterogeneous/assets/usb_hub_gen_coarse"
 ROLES = ("housing", "cable")
 
@@ -107,7 +107,12 @@ def run(args):
     (ev / "program.json").write_text(json.dumps(program, indent=2) + "\n")
     mesh, material = read_source(ASSET)
     gx = args.solver == "gx"
-    gs.init(backend=gs.gpu, precision=args.precision, seed=0, logging_level="info")
+    is_gpu = args.backend == "gpu"
+    backend = gs.cuda if is_gpu else gs.cpu
+    device_name = torch.cuda.get_device_name() if is_gpu else "CPU"
+    synchronize_device = torch.cuda.synchronize if is_gpu else qd.sync
+    sap_linear_solver = {"gx": "pcg", "direct": "contact_schur", "gx-direct": "sparse_direct"}[args.solver]
+    gs.init(backend=backend, precision=args.precision, seed=0, logging_level="info")
     scene = gs.Scene(
         show_viewer=False,
         show_FPS=False,
@@ -132,7 +137,7 @@ def run(args):
             enable_qualification_safety_extrema=not args.timing_only,
         ),
         coupler_options=gs.options.SAPCouplerOptions(
-            linear_solver="pcg" if gx else "contact_schur",
+            linear_solver=sap_linear_solver,
             n_sap_iterations=100 if gx else 220,
             n_pcg_iterations=100,
             n_linesearch_iterations=10 if gx else 18,
@@ -165,7 +170,8 @@ def run(args):
                 "solver": args.solver,
                 "contact": args.contact,
                 "precision": args.precision,
-                "gpu": torch.cuda.get_device_name(),
+                "device": device_name,
+                "gpu": device_name if is_gpu else None,
                 "host": socket.gethostname(),
                 "slurm_job_id": os.getenv("SLURM_JOB_ID"),
                 "cuda": torch.version.cuda,
@@ -256,12 +262,12 @@ def run(args):
             for i, arm in enumerate(arms):
                 arm.control_dofs_position(commands[k, i : i + 1], dofs_idx_local=dofs[i])
             qd.sync()
-            torch.cuda.synchronize()
+            synchronize_device()
             clock = time.perf_counter()
             for _ in range(sub):
                 scene.step(update_visualizer=False, refresh_visualizer=False)
             qd.sync()
-            torch.cuda.synchronize()
+            synchronize_device()
             elapsed = time.perf_counter() - clock
             for phase, (low, high) in windows.items():
                 if low <= k < high:
@@ -279,7 +285,8 @@ def run(args):
                     "substeps_per_tick": sub,
                     "settings": args.solver,
                     "precision": args.precision,
-                    "gpu": torch.cuda.get_device_name(),
+                    "device": device_name,
+                "gpu": device_name if is_gpu else None,
                 },
                 indent=2,
             )
@@ -325,11 +332,11 @@ def run(args):
             assert snap_count == 0
             for j in range(sub):
                 qd.sync()
-                torch.cuda.synchronize()
+                synchronize_device()
                 physics_start = time.perf_counter()
                 scene.step(update_visualizer=False, refresh_visualizer=False)
                 qd.sync()
-                torch.cuda.synchronize()
+                synchronize_device()
                 physics_s = time.perf_counter() - physics_start
                 h = scene.get_last_completed_solver_health().substeps[0]
                 b = scene.get_rigid_fem_contacts()
@@ -421,7 +428,8 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--trajectory", choices=("reference", "faster", "vertical", "diagonal"), default="reference")
     p.add_argument("--config", type=Path, default=HERE / "workcell.json")
-    p.add_argument("--solver", choices=("direct", "gx"), default="direct")
+    p.add_argument("--backend", choices=("gpu", "cpu"), default="gpu")
+    p.add_argument("--solver", choices=("direct", "gx", "gx-direct"), default="direct")
     p.add_argument("--precision", choices=("64", "32"), default="64")
     p.add_argument("--contact", choices=("stock", "pressure", "archived"), default="archived")
     p.add_argument("--newton", type=int)
