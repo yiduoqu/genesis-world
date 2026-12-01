@@ -2213,7 +2213,7 @@ class SAPCoupler(BuildableMixin, BatchedMixin, ErrnoMixin, CheckpointMixin, RBC)
             unknown_rigid_fem_contact_mode=False,
             unwhitelisted_rigid_fem_link_names=(),
             fem_safety_extrema=fem_safety_extrema,
-            linear_solver="pcg" if use_pcg else "contact_schur",
+            linear_solver=self.options.linear_solver,
             **direct_health,
         )
 
