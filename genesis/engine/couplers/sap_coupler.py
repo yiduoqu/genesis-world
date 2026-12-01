@@ -2164,7 +2164,17 @@ class SAPCoupler(BuildableMixin, BatchedMixin, ErrnoMixin, CheckpointMixin, RBC)
         )
         overflow = bool(np.any(qd_to_numpy(self.sap_data.errno) & int(overflow_mask)))
         direct_health = {}
-        if self._health_schur_step is not None:
+        if self.options.linear_solver == "sparse_direct" and qd_to_numpy(envs.health_started).any():
+            exhausted = tuple(map(bool, qd_to_numpy(envs.health_linesearch_exhausted)))
+            direct_health = dict(
+                sparse_direct_sap_iterations_by_batch=tuple(map(int, self._health_sparse_direct_iterations)),
+                sparse_direct_final_original_momentum_norm_by_batch=tuple(map(float, norms[:, VertexDofSum.GRADIENT_NORM])),
+                sparse_direct_converged_by_batch=tuple(
+                    not (active or searching or limited)
+                    for active, searching, limited in zip(sap_active, linesearch_active, exhausted, strict=True)
+                ),
+            )
+        elif self._health_schur_step is not None:
             direct_health = dict(
                 contact_schur_sap_iterations_by_batch=(self._health_schur_iterations,),
                 contact_schur_final_original_momentum_norm_by_batch=(float(norms[0, VertexDofSum.GRADIENT_NORM]),),
@@ -2360,6 +2370,8 @@ class SAPCoupler(BuildableMixin, BatchedMixin, ErrnoMixin, CheckpointMixin, RBC)
         if self.options.enable_completed_solver_health:
             self._health_schur_step = None
             self._health_schur_iterations = 0
+            if self.options.linear_solver == "sparse_direct":
+                self._health_sparse_direct_iterations = np.zeros(self.n_envs_, dtype=np.int32)
             for solver in self._direct_solvers:
                 solver.patch_health = None
         kernel_init_sap_solve(
@@ -2444,6 +2456,8 @@ class SAPCoupler(BuildableMixin, BatchedMixin, ErrnoMixin, CheckpointMixin, RBC)
                 active = qd_to_numpy(self.sap_state.envs.is_active, transpose=True)
                 if not active.any():
                     break
+                if self.options.enable_completed_solver_health and self.options.linear_solver == "sparse_direct":
+                    self._health_sparse_direct_iterations += active
                 kernel_export_sap_contact_tangent(
                     columns, jacobian, hessians, dofs_state, links_state, self.sap_state, fem_info, vertex_constraints,
                     links_info, self.sap_info, self.sap_config, *self.handlers,

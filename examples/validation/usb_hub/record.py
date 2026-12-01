@@ -384,11 +384,11 @@ def run(args):
                     "sap_converged": h.solver_converged,
                     "unexpected_link": bool(h.unwhitelisted_rigid_fem_link_names),
                     "unknown_mode": h.unknown_rigid_fem_contact_mode,
-                    "sap_iterations": h.contact_schur_sap_iterations_by_batch,
-                    "sap_outer": h.contact_schur_sap_converged_by_batch,
+                    "sap_iterations": h.contact_schur_sap_iterations_by_batch or h.sparse_direct_sap_iterations_by_batch,
+                    "sap_outer": h.contact_schur_sap_converged_by_batch or h.sparse_direct_converged_by_batch,
                     "sap_linear": h.contact_schur_linear_converged_by_batch,
                     "overflow": h.contact_overflow,
-                    "sap_residual": h.contact_schur_final_original_momentum_norm_by_batch,
+                    "sap_residual": h.contact_schur_final_original_momentum_norm_by_batch or h.sparse_direct_final_original_momentum_norm_by_batch,
                 }
                 health_log.write(json.dumps(report) + "\n")
                 if not report["finite"] or report["min_j"] <= 0 or report["overflow"]:
