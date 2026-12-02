@@ -12,6 +12,7 @@ class RecordedContact:
     radii: wp.array(dtype=float)
     anchor_local: wp.array(dtype=wp.vec3)
     anchor_half_width: float
+    grid_velocity_before_contact: wp.array3d(dtype=wp.vec3)
     step: wp.array(dtype=int)
     steps_per_tick: int
     table_lower: wp.vec3
@@ -58,24 +59,20 @@ def table_velocity(
     return velocity
 
 
-@wp.kernel
-def apply_recorded_contact(
-    time: float,
+@wp.func
+def recorded_contact_velocity(
     dt: float,
-    state: MPMStateStruct,
-    model: MPMModelStruct,
+    dx: float,
+    point: wp.vec3,
+    incoming: wp.vec3,
     sleeve: RecordedContact,
 ):
-    i, j, k = wp.tid()
-    if state.grid_m[i, j, k] <= 1e-15:
-        return
-    point = model.dx * wp.vec3(float(i), float(j), float(k))
     velocity = table_velocity(
         point,
-        state.grid_v_out[i, j, k],
+        incoming,
         sleeve.table_lower,
         sleeve.table_upper,
-        0.5 * model.dx,
+        0.5 * dx,
         sleeve.table_friction,
     )
     tick = sleeve.step[0] // sleeve.steps_per_tick
@@ -131,7 +128,34 @@ def apply_recorded_contact(
                 )
     if nearest_anchor < corner_distance_squared:
         velocity = anchor_velocity
-    state.grid_v_out[i, j, k] = velocity
+    return velocity
+
+
+@wp.kernel
+def apply_recorded_contact(
+    time: float, dt: float, state: MPMStateStruct, model: MPMModelStruct, sleeve: RecordedContact
+):
+    i, j, k = wp.tid()
+    if state.grid_m[i, j, k] > 1e-15:
+        point = model.dx * wp.vec3(float(i), float(j), float(k))
+        state.grid_v_out[i, j, k] = recorded_contact_velocity(dt, model.dx, point, state.grid_v_out[i, j, k], sleeve)
+
+
+@wp.kernel
+def cache_grid_velocity(time: float, dt: float, state: MPMStateStruct, model: MPMModelStruct, sleeve: RecordedContact):
+    i, j, k = wp.tid()
+    sleeve.grid_velocity_before_contact[i, j, k] = state.grid_v_out[i, j, k]
+
+
+@wp.kernel
+def apply_differentiable_contact(
+    time: float, dt: float, state: MPMStateStruct, model: MPMModelStruct, sleeve: RecordedContact
+):
+    i, j, k = wp.tid()
+    if state.grid_m[i, j, k] > 1e-15:
+        point = model.dx * wp.vec3(float(i), float(j), float(k))
+        velocity = sleeve.grid_velocity_before_contact[i, j, k]
+        state.grid_v_out[i, j, k] = recorded_contact_velocity(dt, model.dx, point, velocity, sleeve)
 
 
 @wp.kernel

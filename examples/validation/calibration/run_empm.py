@@ -9,8 +9,10 @@ import pickle
 import subprocess
 import sys
 import time
+from dataclasses import dataclass
 from pathlib import Path
 from statistics import mean
+from typing import TYPE_CHECKING
 from unittest.mock import patch
 
 import numpy as np
@@ -20,6 +22,11 @@ from prepare_contact import read_mesh
 from prepare_data import checksum, save_json
 from scipy.spatial import cKDTree
 from scipy.spatial.transform import Rotation
+
+if TYPE_CHECKING:
+    import warp as wp
+    from empm_contact import RecordedContact
+    from warp_mpm.warp_mpm_wrapper import WarpMPMWrapper
 
 UPSTREAM_GRID_DAMPING = 0.98
 UPSTREAM_STEP_S = 0.001
@@ -65,14 +72,49 @@ def sample_markers(pos, ids, weights):
     return np.einsum("mnc,mn->mc", pos[ids], weights)
 
 
-def replay(recordings, prepared, name, young, poisson, per_tick, smoke, fine_grid, profile):
+@dataclass
+class ReplayInputs:
+    engine: WarpMPMWrapper
+    contact: RecordedContact
+    meshes: list[wp.Mesh]
+    particles: np.ndarray
+    ids: np.ndarray
+    weights: np.ndarray
+    measurements: np.ndarray
+    times: np.ndarray
+    initial_markers: np.ndarray
+    shift: np.ndarray
+    lower_bound: float
+    upper_bound: np.ndarray
+    per_tick: int
+    contact_window: bool
+
+
+def check_checkout(repo):
+    def git(*arguments):
+        return subprocess.check_output(["git", "-C", str(repo), *arguments], text=True).strip()
+
+    if git("remote", "get-url", "origin") != UPSTREAM or git("status", "--porcelain", "--untracked-files=no"):
+        raise ValueError("Use a clean checkout of the official EMPM repository")
+    return git("rev-parse", "HEAD")
+
+
+def build_replay(
+    recordings,
+    prepared,
+    name,
+    young,
+    poisson,
+    per_tick,
+    frame_limit,
+    fine_grid,
+    profile,
+    *,
+    device,
+    stability_parameters=None,
+):
     import warp as wp
-    from empm_contact import (
-        RecordedContact,
-        apply_recorded_contact,
-        enforce_grid_domain,
-        increment_step,
-    )
+    from empm_contact import RecordedContact, apply_recorded_contact
     from warp_mpm.warp_mpm_wrapper import WarpMPMWrapper
 
     obs = recordings / name / "observations"
@@ -88,7 +130,7 @@ def replay(recordings, prepared, name, young, poisson, per_tick, smoke, fine_gri
         np.load(prepared / name / "source_measurements.npz") as target,
         np.load(obs / "sensors.npz") as sensors,
     ):
-        frames = 2 if smoke else len(target["time_s"])
+        frames = len(target["time_s"]) if frame_limit is None else min(frame_limit, len(target["time_s"]))
         times = target["time_s"][:frames]
         measurements = target["marker_world_m"][:frames]
         ticks = target["source_ticks"][:frames]
@@ -111,7 +153,6 @@ def replay(recordings, prepared, name, young, poisson, per_tick, smoke, fine_gri
     grid_positions = particles + shift
     if (grid_positions <= lower_bound).any() or (grid_positions >= upper_bound).any():
         raise ValueError(f"EMPM initial mesh reaches the grid boundary for {name}")
-    device = "cuda:0"
     meshes, radii = [], []
     for cad in apparatus["pad_collision_cad"]:
         mesh_path = obs / cad["file"]
@@ -156,14 +197,19 @@ def replay(recordings, prepared, name, young, poisson, per_tick, smoke, fine_gri
     contact.padding = profile.empm.pad_padding_m
 
     density = float(apparatus["mass_kg"] / volume.sum())
-    wave_speed = math.sqrt(young * (1 - poisson) / (density * (1 + poisson) * (1 - 2 * poisson)))
+    stable_young, stable_poisson = (young, poisson) if stability_parameters is None else stability_parameters
+    stable_young, stable_poisson = max(stable_young, young), max(stable_poisson, poisson)
+    wave_speed = math.sqrt(
+        stable_young * (1 - stable_poisson) / (density * (1 + stable_poisson) * (1 - 2 * stable_poisson))
+    )
     per_tick = max(per_tick, math.ceil(wave_speed / (profile.control_hz * spacing * MAX_ELASTIC_COURANT)))
     if (per_tick * profile.ticks_per_frame) % 2:
         per_tick += 1
-    steps_per_frame = per_tick * profile.ticks_per_frame
     contact.steps_per_tick = per_tick
     dt = 1 / (profile.control_hz * per_tick)
-    engine = WarpMPMWrapper(grid_size=grid_shape[0], grid_lim=grid.extent_m, frame_dt=1 / profile.frame_hz, sim_dt=dt)
+    engine = WarpMPMWrapper(
+        grid_size=grid_shape[0], grid_lim=grid.extent_m, frame_dt=1 / profile.frame_hz, sim_dt=dt, device=device
+    )
     engine.material_params = {
         "material": "jelly",
         # Match the official trainer's damping over the same elapsed time.
@@ -182,13 +228,49 @@ def replay(recordings, prepared, name, young, poisson, per_tick, smoke, fine_gri
     solver.grid_postprocess.append(apply_recorded_contact)
     solver.collider_params.append(contact)
     solver.modify_bc.append(None)
+    engine.mpm_model.grid_dim_x, engine.mpm_model.grid_dim_y, engine.mpm_model.grid_dim_z = grid_shape
+    return ReplayInputs(
+        engine,
+        contact,
+        meshes,
+        particles,
+        ids,
+        weights,
+        measurements,
+        times,
+        initial_markers,
+        shift,
+        lower_bound,
+        upper_bound,
+        per_tick,
+        contact_window,
+    )
+
+
+def replay(recordings, prepared, name, young, poisson, per_tick, smoke, fine_grid, profile):
+    import warp as wp
+    from empm_contact import apply_recorded_contact, enforce_grid_domain, increment_step
+
+    device = "cuda:0"
+    inputs = build_replay(
+        recordings, prepared, name, young, poisson, per_tick, 2 if smoke else None, fine_grid, profile, device=device
+    )
+    engine = inputs.engine
+    contact = inputs.contact
+    particles, ids, weights = inputs.particles, inputs.ids, inputs.weights
+    times, measurements, shift = inputs.times, inputs.measurements, inputs.shift
+    lower_bound, upper_bound = inputs.lower_bound, inputs.upper_bound
+    per_tick = inputs.per_tick
+    steps_per_frame = per_tick * profile.ticks_per_frame
+    frames = len(times)
+    dt = engine.sim_dt
+    solver = engine.mpm_solver
     a = engine.mpm_state
     b = a.partial_clone(requires_grad=False)
     if fine_grid:
         # The native transfers support distinct grid dimensions. Keep the cubic
         # stock upper clamp on x and guard the shorter axes between transfers.
-        model = engine.mpm_model
-        model.grid_dim_x, model.grid_dim_y, model.grid_dim_z = grid_shape
+        grid_shape = profile.empm.fine_grid.shape
         for state in (a, b):
             state.grid_m = wp.zeros(grid_shape, dtype=float, device=device)
             state.grid_v_in = wp.zeros(grid_shape, dtype=wp.vec3, device=device)
@@ -223,7 +305,8 @@ def replay(recordings, prepared, name, young, poisson, per_tick, smoke, fine_gri
         for _ in range(steps_per_frame // 2):
             step(a, b)
             step(b, a)
-    points = [initial_markers]
+    points = [inputs.initial_markers]
+    grid_positions = particles + shift
     min_grid_margin = np.minimum(grid_positions - lower_bound, upper_bound - grid_positions).min()
     start = time.monotonic()
     for frame in range(1, frames):
@@ -265,10 +348,10 @@ def replay(recordings, prepared, name, young, poisson, per_tick, smoke, fine_gri
     if int(contact.step.numpy()[0]) != (frames - 1) * steps_per_frame:
         raise RuntimeError("EMPM step clock is out of sync with the recording")
     error = 1000 * np.linalg.norm(np.array(points) - measurements, axis=-1)
-    if smoke or contact_window:
+    if smoke or inputs.contact_window:
         phases = [error]
     else:
-        program = json.loads((obs / "recording.json").read_text())["program"]
+        program = json.loads((recordings / name / "observations/recording.json").read_text())["program"]
         cutoffs = [profile.score_start_s, program["main_motion_start_s"], program["opening_start_s"]]
         phase = np.searchsorted(cutoffs, times, side="right")
         phases = [error[phase == i] for i in (1, 2, 3)]
@@ -336,12 +419,7 @@ def main():
     if not args.resume:
         args.out.mkdir(parents=True, exist_ok=False)
 
-    def git(*arguments):
-        return subprocess.check_output(["git", "-C", str(args.empm), *arguments], text=True).strip()
-
-    if git("remote", "get-url", "origin") != UPSTREAM or git("status", "--porcelain", "--untracked-files=no"):
-        raise ValueError("Use a clean checkout of the official EMPM repository")
-    revision = git("rev-parse", "HEAD")
+    revision = check_checkout(args.empm)
     trials = []
     settings = {
         "repository": UPSTREAM,

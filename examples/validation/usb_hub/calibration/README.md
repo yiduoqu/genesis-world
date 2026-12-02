@@ -2,7 +2,7 @@
 
 The three Genesis training recordings are under `D:/DATA/diaggen-follow-up/usb-hub-mass-spring-gpu-handoff/mass-spring-gpu-handoff/recordings`. Each has two camera videos, 60 Hz pad poses and loads, 17 tracked 3D landmarks, and the undeformed mesh. The scripts below use the 3D simulation measurements directly. They bypass RGB-D segmentation, depth reconstruction, point tracking, and Gaussian rendering.
 
-The official PhysTwin and EMPM sources are checked out at `third-party/phystwin` and `third-party/empm`. The fit drivers check the upstream URL and the cleanliness of the source. Use a fresh environment for each project's Python and CUDA dependencies. The PhysTwin driver uses the upstream graph builder, loader, Warp solver, and differentiable loss. It searches global stiffness and damping with CMA-ES, then updates the stock trainable parameters with Adam. It resets physical state between the three recordings and uses one set of learned weights across them. The EMPM driver uses the upstream MPM solver with moving contact regions driven by the recorded pad poses. It fits a shared Young's modulus and Poisson ratio with CMA-ES.
+The official PhysTwin and EMPM sources are checked out at `third-party/phystwin` and `third-party/empm`. The fit drivers check the upstream URL and the cleanliness of the source. Use a fresh environment for each project's Python and CUDA dependencies. The PhysTwin driver uses the upstream graph builder, loader, Warp solver, and differentiable loss. It searches global stiffness and damping with CMA-ES, then updates the stock trainable parameters with Adam. It resets physical state between the three recordings and uses one set of learned weights across them. Both EMPM drivers use the upstream MPM solver with moving contact regions driven by the recorded pad poses.
 
 Both baseline fits use continuous grasp. The adapter starts at 5.1 s, where both grasps are loaded, and ends before opening. It checks every intervening 60 Hz load sample against 0.10 N on each of the four pads. It reconstructs the contact-start mesh from the measured landmarks and the undeformed mesh and checks both the 3D landmark residual and element orientation. This is an estimate of the dense initial state. Its stress and velocity start at zero.
 
@@ -14,7 +14,7 @@ PhysTwin uses its upstream infinite
 ground plane. This matters for the terminal, which hangs below the tabletop
 beyond the table edge throughout the three grasp windows.
 
-The EMPM search starts from the handoff's 3 MPa elastic prior and evaluates
+The forward-only EMPM CMA-ES search starts from the handoff's 3 MPa elastic prior and evaluates
 8 and 1.5 MPa before refining Young's modulus and Poisson ratio with CMA-ES.
 Each candidate is evaluated on all three grasp windows. The grid retains the
 original 5.73 mm spacing and extends beyond the table. A trial that reaches
@@ -61,7 +61,28 @@ python "$scripts/run_phystwin.py" --profile "$profile" --phystwin third-party/ph
   --data "$results/contact-data" --out "$results/phystwin/official-fit"
 ```
 
-Once PhysTwin finishes, run EMPM with its own CUDA environment. `--smoke` checks one video interval before launching the fit. This headless path uses Warp 1.8.1 and the physics dependencies, including jaxtyping and PyVista.
+Once PhysTwin finishes, run EMPM with its own CUDA environment. Both EMPM drivers use Warp 1.8.1 and the upstream physics dependencies, including jaxtyping and PyVista.
+
+The offline EMPM fit follows the paper's AdamW setup with a learning rate of
+`1e-4` and Young's modulus expressed in MPa. It starts from the 3 MPa handoff
+prior and a Poisson ratio of 0.30. It uses the first 35 frames of each grasp
+window, matching the upstream offline trainer's frame cap. The available
+per-frame point cloud consists of the 17 measured landmarks, which also
+provide the labeled correspondences for the tracking term. Mass and density
+are fixed from the handoff. The integration step is constant over the fit
+and uses the reachable parameter bounds for the configured AdamW iterations.
+The fit records its lowest-loss iteration and
+evaluates that model across all three full grasp windows.
+After an interruption, repeat the command with `--resume` and the same paths
+and fit options. The checkpoint keeps the AdamW state and completed clips.
+
+```bash
+python "$scripts/fit_empm_offline.py" --profile "$profile" --empm third-party/empm \
+  --recordings "$handoff/recordings" --prepared "$results/contact-data" \
+  --out "$results/empm/official-offline-fit"
+```
+
+For a forward-only CMA-ES fit, use the original driver. Add `--smoke` to check one video interval.
 
 ```bash
 python "$scripts/run_empm.py" --profile "$profile" --empm third-party/empm \
@@ -83,6 +104,31 @@ score used to select the hybrid modulus.
 ```bash
 python "$scripts/compare_fits.py" --profile "$profile" --prepared "$results/contact-data" \
   --recordings "$handoff/recordings" --phystwin "$results/phystwin/official-fit" \
-  --empm "$results/empm/official-fit" --newton "$results/newton/fit01" \
+  --empm "$results/empm/official-offline-fit" --newton "$results/newton/fit01" \
   --out "$results/fit_comparison.json"
+```
+
+## Newton cable-on-rod task
+
+The three runners use the rod scenes in the `part-aware-sim-control` checkout and its Newton environment. Run them from that checkout with the `examples/10_heterogeneous` modules on `PYTHONPATH`. Each writes a video, the trajectory, the task result and a receipt that verifies the fitted values in the live solver.
+
+- The hybrid runner uses the winning per-tet material arrays, rigid groups and cable damping from the Newton calibration. The rod scene defines its own contact settings.
+- The PhysTwin runner transfers the fitted object springs and damping to the flat starting geometry at the hub's known mass. The robot grasps through Newton contacts. The checkpoint's controller springs were used for the recorded grasp only.
+- The EMPM runner applies the selected Young's modulus and Poisson ratio to the cable particles in the Newton implicit MPM asset.
+
+From the Genesis repository root, set `drape` before changing into the planner checkout. Use the `handoff` and `results` paths defined above and substitute the actual completed fit directories.
+
+```bash
+drape="$PWD/examples/validation/usb_hub/calibration"
+cd /path/to/part-aware-sim-control
+export PYTHONPATH="$PWD:$PWD/examples/10_heterogeneous"
+export ROBOSIMSTUDIO_RENDERER=tiled
+
+uv run --no-sync python "$drape/run_hybrid_drape.py" --fit "$results/newton/fit01" \
+  --out "$results/drape/hybrid"
+uv run --no-sync python "$drape/run_phystwin_drape.py" --fit "$results/phystwin/official-fit" \
+  --prepared "$results/contact-data" --observations "$handoff/recordings/calibration-1-reference/observations" \
+  --out "$results/drape/phystwin"
+uv run --no-sync python "$drape/run_empm_drape.py" --fit "$results/empm/official-offline-fit/result.json" \
+  --out "$results/drape/empm"
 ```
