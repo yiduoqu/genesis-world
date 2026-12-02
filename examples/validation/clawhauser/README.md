@@ -68,7 +68,7 @@ The three calibration programs must share this grasp exactly. The calibration ad
 
 The friction coefficients in `workcell.json` are starting values. The contact pressure gradient, SAP regularization and Rayleigh damping are the USB hub's. They have not been tuned for the plush.
 
-The `penetration` array in `evaluator/samples.npz` is unreliable for the tail arm's left pad. It reports depths of metres in some ticks while the pad load stays at its limit. Measured from the toy's vertices and the pad faces, the toy crosses a pad face by at most 0.54 mm.
+The `penetration` array in `evaluator/samples.npz` is unreliable for the tail arm's left pad. It reports depths of metres in some ticks while the pad load stays at its limit. Measured from the toy's vertices and the pad faces, the toy crosses a pad face by at most 0.60 mm.
 
 ## Programs
 
@@ -83,7 +83,7 @@ Every program shares the grasps above and starts its own motion at 6.35 s. Its m
 
 The tail is four times softer than the body. In the lifting programs the body and tail turn nearly together, the neck between the loop and the body takes most of the bending, and the toy leaves the table while it hangs between the two grippers. The angles below are measured against the pose at 5.0 s, when the loop is held and the tail not yet touched. `tail-bend` bends the neck from the tail end. At its peak the body has turned 29° and the loop 11°, and the tail is bent 8° against the body. `loop-lift` bends the neck from the loop end, where the loop turns 34° while the body turns 12°. `tail-squeeze` is the program that compresses the plush. The jaw command sets the finger force through the position gain. The two steps load the pads to 5.1 N and 4.3 N and then to 10.9 N and 9.8 N. They narrow the tail from 34.1 mm at the starting grip to 30.5 mm and 24.5 mm. The tail returns to 34.1 mm at the starting grip and to its free width of 42.1 mm on release.
 
-After release the toy lies on the table again, but not in its settled pose. The end that was carried sideways stays where it was let go, so the body ends turned about the vertical, 10° after `tail-bend`, 6° after `loop-lift` and 11° after `tail-tip-diagonal`. It also stays pitched tail-up, 3° after `tail-bend` and 12° after `tail-tip-diagonal`, held by the loop grip and by friction on the table.
+After release the toy lies on the table again, but not in its settled pose. The end that was carried sideways stays where it was let go, so the body ends turned about the vertical, 11° after `tail-bend`, 6° after `loop-lift` and 11° after `tail-tip-diagonal`. It also stays pitched tail-up, 3° after `tail-bend` and 12° after `tail-tip-diagonal`, held by the loop grip and by friction on the table.
 
 The held-out program grips nearer the tip, where the tail thins between the pads as it is lifted. It closes under a 2 N finger force limit, so the force limit sets the grip and the jaw follows the tail. From 6.0 s to the start of opening, every pad of both arms carries at least 1.6 N in every control sample of all four programs. The lowest load is on the tail arm during the hold at the peak of `tail-bend`, where the lifted tail has thinned between the pads.
 
