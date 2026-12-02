@@ -166,3 +166,9 @@ outputs/
 
 # conda envs
 .conda/
+
+results/
+
+testing/
+
+out/
