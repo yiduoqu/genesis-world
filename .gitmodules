@@ -1,3 +1,9 @@
 [submodule "genesis/ext/LuisaRender"]
 	path = genesis/ext/LuisaRender
 	url = https://github.com/Alif-01/LuisaRender
+[submodule "third-party/phystwin"]
+	path = third-party/phystwin
+	url = https://github.com/Jianghanxiao/PhysTwin.git
+[submodule "third-party/empm"]
+	path = third-party/empm
+	url = https://github.com/rai-opensource/empm.git

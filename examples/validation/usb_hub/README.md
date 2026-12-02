@@ -65,4 +65,6 @@ The accepted reference uses 12 physical substeps per 60 Hz command, giving 720 H
 
 Use calibration 1–3 together for each fit. The diagonal clip is reserved for evaluating the resulting fixed parameters. Each clip's `common-observations.tar.gz` can be distributed independently. Run its `replay.sh` from the Arrhenius login node with a fresh absolute output directory. The wrapper uses the handoff's existing allocations. Its underlying `worker.sh record --replay` entry also works inside a suitably provisioned GPU worker.
 
+The [calibration workflow](calibration/README.md) prepares the shared observations, fits PhysTwin and EMPM on sustained grasps, and tunes the Newton hybrid on the three full recordings.
+
 The Arrhenius delivery index is `usb-hub-full-fem/recordings/README.md` under the user's project directory. It links each observation archive, video and one-page result. Each clip's `observations/recording.json` identifies the acquisition revision. The branch copy of `collection-receipt.json` records the four archive hashes, native contact events and numerical comparisons. To regenerate the receipt from the archived measurements, run `login-env/bin/python genesis/examples/validation/usb_hub/collection.py recordings` from the task directory.
