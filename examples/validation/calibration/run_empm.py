@@ -1,4 +1,4 @@
-"""Fit EMPM's native MPM simulator to the three Genesis training rollouts."""
+"""Fit EMPM's native MPM simulator to Genesis training rollouts."""
 
 from __future__ import annotations
 
@@ -15,25 +15,16 @@ from unittest.mock import patch
 
 import numpy as np
 import trimesh
+from calibration_profile import landmark_part_errors, load_profile
 from prepare_contact import read_mesh
-from prepare_data import CLIPS, checksum, save_json
+from prepare_data import checksum, save_json
 from scipy.spatial import cKDTree
 from scipy.spatial.transform import Rotation
 
-# Keep the calibration grid spacing and alignment to the measured table.
-# Add room for off-table motion at the terminal and behind the housing.
-GRID_SPACING = 0.55 / 96
-SHIFT = np.array([-0.10, 0.25, 0.05]) + GRID_SPACING * np.array([8, 0, 32])
-GRID_SIZE = 120
-GRID_EXTENT = GRID_SIZE * GRID_SPACING
-FINE_GRID_SHAPE = (2 * GRID_SIZE, 80, 128)
-FINE_GRID_SHIFT = SHIFT + 0.5 * GRID_SPACING * np.array([0, -48, 0])
 UPSTREAM_GRID_DAMPING = 0.98
 UPSTREAM_STEP_S = 0.001
 UPSTREAM_CONTACT_HALF_WIDTH_M = 0.015
 MAX_ELASTIC_COURANT = 0.45
-YOUNG_SEEDS_PA = (3_000_000, 8_000_000, 1_500_000)
-LOG_YOUNG_BOUNDS = (5.8, 7.0)
 POISSON_BOUNDS = (0.15, 0.42)
 UPSTREAM = "https://github.com/rai-opensource/empm.git"
 
@@ -74,7 +65,7 @@ def sample_markers(pos, ids, weights):
     return np.einsum("mnc,mn->mc", pos[ids], weights)
 
 
-def replay(recordings, prepared, name, young, poisson, per_tick, smoke, fine_grid):
+def replay(recordings, prepared, name, young, poisson, per_tick, smoke, fine_grid, profile):
     import warp as wp
     from empm_contact import (
         RecordedContact,
@@ -85,8 +76,9 @@ def replay(recordings, prepared, name, young, poisson, per_tick, smoke, fine_gri
     from warp_mpm.warp_mpm_wrapper import WarpMPMWrapper
 
     obs = recordings / name / "observations"
-    grid_shape = FINE_GRID_SHAPE if fine_grid else (GRID_SIZE,) * 3
-    shift = FINE_GRID_SHIFT if fine_grid else SHIFT
+    grid = profile.empm.fine_grid if fine_grid else profile.empm.grid
+    grid_shape = grid.shape
+    shift = np.array(grid.shift_m)
     vertices, tets, tet_volumes, ids, weights, apparatus = rest_geometry(obs)
     initial_mesh = prepared / name / "initial_vertices_world_m.npy"
     contact_window = initial_mesh.is_file()
@@ -100,18 +92,20 @@ def replay(recordings, prepared, name, young, poisson, per_tick, smoke, fine_gri
         times = target["time_s"][:frames]
         measurements = target["marker_world_m"][:frames]
         ticks = target["source_ticks"][:frames]
-        np.testing.assert_array_equal(ticks - ticks[0], np.arange(frames) * 2)
+        np.testing.assert_array_equal(ticks - ticks[0], np.arange(frames) * profile.ticks_per_frame)
         source_interval = slice(ticks[0], ticks[-1] + 1)
-        quats = sensors["pad_link_quat_wxyz"][source_interval].reshape(-1, 4, 4)
-        quats = quats[..., [1, 2, 3, 0]]
+        quats = sensors["pad_link_quat_wxyz"][source_interval]
+        arm_count = quats.shape[1]
+        pad_count = arm_count * quats.shape[2]
+        quats = quats.reshape(-1, pad_count, 4)[..., [1, 2, 3, 0]]
         quats /= np.linalg.norm(quats, axis=-1, keepdims=True)
-        translations = sensors["pad_link_position_m"][source_interval].reshape(-1, 4, 3) + shift
+        translations = sensors["pad_link_position_m"][source_interval].reshape(-1, pad_count, 3) + shift
 
     initial_markers = sample_markers(vertices, ids, weights)
     np.testing.assert_allclose(initial_markers, measurements[0], atol=0.0015, rtol=0)
     # Reject rollouts where the stock solver's grid clamp changes the motion.
     # Table contact is handled separately using the measured apparatus.
-    spacing = GRID_EXTENT / grid_shape[0]
+    spacing = grid.extent_m / grid_shape[0]
     lower_bound, upper_bound = 2 * spacing, spacing * (np.array(grid_shape) - 2)
     particles, volume = material_points(vertices, tets, tet_volumes, fine_grid)
     grid_positions = particles + shift
@@ -134,16 +128,19 @@ def replay(recordings, prepared, name, young, poisson, per_tick, smoke, fine_gri
             )
         )
     contact = RecordedContact()
-    contact.meshes = wp.array([mesh.id for mesh in meshes] * 2, dtype=wp.uint64, device=device)
+    if len(meshes) * arm_count != pad_count:
+        raise ValueError("Recorded gripper geometry does not match pad poses")
+    contact.meshes = wp.array([mesh.id for mesh in meshes] * arm_count, dtype=wp.uint64, device=device)
     contact.positions = wp.array(translations, dtype=wp.vec3, device=device)
     contact.orientations = wp.array(quats, dtype=wp.quat, device=device)
-    contact.radii = wp.array(radii * 2, dtype=float, device=device)
-    anchor_local = np.zeros((4, 3))
+    contact.radii = wp.array(radii * arm_count, dtype=float, device=device)
+    contact.pad_count = pad_count
+    anchor_local = np.zeros((pad_count, 3))
     contact.anchor_half_width = 0.0
     if contact_window:
         with (prepared / name / "final_data.pkl").open("rb") as file:
             points = pickle.load(file)["controller_points"][0]
-        world_points = points.reshape(4, 2, 3) * [1.0, 1.0, -1.0]
+        world_points = points.reshape(pad_count, -1, 3) * [1.0, 1.0, -1.0]
         _, nearest = cKDTree(vertices).query(world_points)
         centers = vertices[nearest].mean(axis=1) + shift
         anchor_local = Rotation.from_quat(quats[0]).inv().apply(centers - translations[0])
@@ -154,16 +151,19 @@ def replay(recordings, prepared, name, young, poisson, per_tick, smoke, fine_gri
     table_half_size = 0.5 * np.array(apparatus["table_size_m"])
     contact.table_lower = wp.vec3(*(table_center - table_half_size))
     contact.table_upper = wp.vec3(*(table_center + table_half_size))
-    contact.table_friction = 0.4
-    contact.pad_friction = 0.725
-    contact.padding = 0.0012
+    contact.table_friction = profile.empm.table_friction
+    contact.pad_friction = profile.empm.pad_friction
+    contact.padding = profile.empm.pad_padding_m
 
     density = float(apparatus["mass_kg"] / volume.sum())
     wave_speed = math.sqrt(young * (1 - poisson) / (density * (1 + poisson) * (1 - 2 * poisson)))
-    per_tick = max(per_tick, math.ceil(wave_speed / (60 * spacing * MAX_ELASTIC_COURANT)))
+    per_tick = max(per_tick, math.ceil(wave_speed / (profile.control_hz * spacing * MAX_ELASTIC_COURANT)))
+    if (per_tick * profile.ticks_per_frame) % 2:
+        per_tick += 1
+    steps_per_frame = per_tick * profile.ticks_per_frame
     contact.steps_per_tick = per_tick
-    dt = 1 / (60 * per_tick)
-    engine = WarpMPMWrapper(grid_size=grid_shape[0], grid_lim=GRID_EXTENT, frame_dt=1 / 30, sim_dt=dt)
+    dt = 1 / (profile.control_hz * per_tick)
+    engine = WarpMPMWrapper(grid_size=grid_shape[0], grid_lim=grid.extent_m, frame_dt=1 / profile.frame_hz, sim_dt=dt)
     engine.material_params = {
         "material": "jelly",
         # Match the official trainer's damping over the same elapsed time.
@@ -220,7 +220,7 @@ def replay(recordings, prepared, name, young, poisson, per_tick, smoke, fine_gri
         patch.object(wp, "ScopedTimer", capture_timer),
         wp.ScopedCapture(device=device, force_module_load=True) as capture,
     ):
-        for _ in range(per_tick):
+        for _ in range(steps_per_frame // 2):
             step(a, b)
             step(b, a)
     points = [initial_markers]
@@ -262,25 +262,17 @@ def replay(recordings, prepared, name, young, poisson, per_tick, smoke, fine_gri
                 f"{name} frame {frame}/{frames - 1} elapsed {time.monotonic() - start:.1f} s",
                 flush=True,
             )
-    if int(contact.step.numpy()[0]) != (frames - 1) * 2 * per_tick:
+    if int(contact.step.numpy()[0]) != (frames - 1) * steps_per_frame:
         raise RuntimeError("EMPM step clock is out of sync with the recording")
     error = 1000 * np.linalg.norm(np.array(points) - measurements, axis=-1)
     if smoke or contact_window:
         phases = [error]
     else:
         program = json.loads((obs / "recording.json").read_text())["program"]
-        cutoffs = [4.0, program["main_motion_start_s"], program["opening_start_s"]]
+        cutoffs = [profile.score_start_s, program["main_motion_start_s"], program["opening_start_s"]]
         phase = np.searchsorted(cutoffs, times, side="right")
         phases = [error[phase == i] for i in (1, 2, 3)]
-    part_errors = {
-        part: mean(float(e[:, indices].mean()) for e in phases)
-        for part, indices in (
-            ("housing", slice(0, 5)),
-            ("jacket", slice(5, 15)),
-            ("collar", slice(15, 16)),
-            ("plug", slice(16, 17)),
-        )
-    }
+    part_errors = landmark_part_errors(phases, profile.parts)
     return (
         {
             "frame_count": frames,
@@ -300,12 +292,14 @@ def replay(recordings, prepared, name, young, poisson, per_tick, smoke, fine_gri
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--empm", required=True, type=Path)
+    parser.add_argument("--profile", required=True, type=Path)
     parser.add_argument("--recordings", required=True, type=Path)
     parser.add_argument("--prepared", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--substeps-per-tick", type=int, default=200, help="Minimum substeps per tick")
     parser.add_argument("--cma-generations", type=int, default=2)
-    parser.add_argument("--fine-grid", action="store_true", help="Use half the standard cell width")
+    parser.add_argument("--young-seeds-pa", type=float, nargs="+", metavar="PA")
+    parser.add_argument("--fine-grid", action="store_true", help="Use the profile's fine grid")
     parser.add_argument(
         "--cma-start",
         type=float,
@@ -320,12 +314,16 @@ def main():
         help="Reuse completed trials from an interrupted fit",
     )
     args = parser.parse_args()
+    profile = load_profile(args.profile)
+    profile_digest = checksum(args.profile)
+    grid = profile.empm.fine_grid if args.fine_grid else profile.empm.grid
+    seeds = args.young_seeds_pa or profile.empm.young_seeds_pa
+    lower_log, upper_log = profile.empm.log_young_bounds
     if args.resume and args.smoke:
         parser.error("--resume requires a full fit")
     prior = None
     if args.cma_start:
         young, poisson = args.cma_start
-        lower_log, upper_log = LOG_YOUNG_BOUNDS
         if (
             args.smoke
             or args.cma_generations < 1
@@ -348,12 +346,12 @@ def main():
     settings = {
         "repository": UPSTREAM,
         "empm_revision": revision,
-        "grid_size": FINE_GRID_SHAPE[0] if args.fine_grid else GRID_SIZE,
-        "grid_extent_m": GRID_EXTENT,
-        "grid_shape": list(FINE_GRID_SHAPE if args.fine_grid else (GRID_SIZE,) * 3),
-        "grid_spacing_m": (0.5 if args.fine_grid else 1.0) * GRID_SPACING,
+        "grid_size": grid.shape[0],
+        "grid_extent_m": grid.extent_m,
+        "grid_shape": list(grid.shape),
+        "grid_spacing_m": grid.spacing_m,
         "particle_sampling": "vertices_and_tet_centroids" if args.fine_grid else "vertices",
-        "grid_shift_m": (FINE_GRID_SHIFT if args.fine_grid else SHIFT).tolist(),
+        "grid_shift_m": list(grid.shift_m),
         "minimum_substeps_per_tick": args.substeps_per_tick,
         "max_initial_elastic_courant": MAX_ELASTIC_COURANT,
         "grid_damping_per_millisecond": UPSTREAM_GRID_DAMPING,
@@ -368,6 +366,8 @@ def main():
             raise ValueError("Resume requires a running receipt with identical fit settings")
         if receipt.get("cma_generations", args.cma_generations) != args.cma_generations:
             raise ValueError("Resume requires the same number of CMA generations")
+        if receipt.get("profile_sha256", profile_digest) != profile_digest:
+            raise ValueError("Resume requires the same calibration profile")
         saved_trials = receipt["trials"]
 
     def save_receipt(status):
@@ -380,6 +380,7 @@ def main():
             args.out / "result.json",
             {
                 **settings,
+                "profile_sha256": profile_digest,
                 "status": status,
                 "cma_generations": args.cma_generations,
                 "trials": trials,
@@ -393,7 +394,7 @@ def main():
         # Prefer longer valid replays among failed proposals. Only candidates
         # that complete every clip get a fit score or enter winner selection.
         progress = len(row["clips"]) + row["failed_frame"] / row["failed_frame_count"]
-        return 1e6 + len(CLIPS) - progress
+        return 1e6 + len(profile.clips) - progress
 
     def evaluate(proposal):
         young, poisson = 10 ** float(proposal[0]), float(proposal[1])
@@ -417,7 +418,7 @@ def main():
         case.mkdir(exist_ok=args.resume)
         row = {"young_pa": young, "poisson_ratio": poisson, "clips": {}}
         try:
-            for name in CLIPS[:1] if args.smoke else CLIPS:
+            for name in profile.clips[:1] if args.smoke else profile.clips:
                 metrics, predictions, times = replay(
                     args.recordings,
                     args.prepared,
@@ -427,6 +428,7 @@ def main():
                     args.substeps_per_tick,
                     args.smoke,
                     args.fine_grid,
+                    profile,
                 )
                 row["clips"][name] = metrics
                 np.savez_compressed(case / f"{name}.npz", marker_world_m=predictions, time_s=times)
@@ -443,7 +445,7 @@ def main():
         return trial_cost(row)
 
     if prior is None:
-        values = YOUNG_SEEDS_PA[:1] if args.smoke else YOUNG_SEEDS_PA
+        values = seeds[:1] if args.smoke else seeds
         starts = [[np.log10(young), 0.30] for young in values]
         errors = [evaluate(proposal) for proposal in starts]
         prior = starts[int(np.argmin(errors))]
@@ -455,8 +457,8 @@ def main():
             0.20,
             {
                 "bounds": [
-                    [LOG_YOUNG_BOUNDS[0], POISSON_BOUNDS[0]],
-                    [LOG_YOUNG_BOUNDS[1], POISSON_BOUNDS[1]],
+                    [lower_log, POISSON_BOUNDS[0]],
+                    [upper_log, POISSON_BOUNDS[1]],
                 ],
                 "seed": 42,
                 "popsize": 4,

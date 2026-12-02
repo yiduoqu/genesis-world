@@ -9,7 +9,8 @@ import shutil
 from pathlib import Path
 
 import numpy as np
-from prepare_data import CLIPS, checksum, farthest_indices, save_json, to_twin
+from calibration_profile import load_profile
+from prepare_data import checksum, farthest_indices, save_json, to_twin
 from scipy.interpolate import RBFInterpolator
 from scipy.spatial import cKDTree
 
@@ -100,7 +101,7 @@ def export_clip(name, recordings, data_root, out, threshold, start_s):
     data["interior_points"] = to_twin(initial[np.setdiff1d(np.arange(len(initial)), surface_ids)])
     data["object_points"][0] = to_twin(np.einsum("mnc,mn->mc", initial[ids], weights))
     structure = np.concatenate((data["object_points"][0], data["surface_points"], data["interior_points"]))
-    first_pad_points = data["controller_points"][0].reshape(4, -1, 3)
+    first_pad_points = data["controller_points"][0].reshape(loads[0].size, -1, 3)
     links = []
     anchor_separations = []
     for pad, points in enumerate(first_pad_points):
@@ -146,11 +147,14 @@ def export_clip(name, recordings, data_root, out, threshold, start_s):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--recordings", type=Path, required=True)
+    parser.add_argument("--profile", type=Path, required=True)
     parser.add_argument("--prepared", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--threshold-n", type=float, default=0.10)
-    parser.add_argument("--start-s", type=float, default=5.1)
+    parser.add_argument("--start-s", type=float)
     args = parser.parse_args()
+    profile = load_profile(args.profile)
+    start_s = profile.grasp_start_s if args.start_s is None else args.start_s
     args.out.mkdir(parents=True, exist_ok=False)
     datasets, receipts = zip(
         *(
@@ -160,9 +164,9 @@ def main():
                 args.prepared,
                 args.out,
                 args.threshold_n,
-                args.start_s,
+                start_s,
             )
-            for name in CLIPS
+            for name in profile.clips
         )
     )
     merged = dict(datasets[0])
@@ -187,7 +191,7 @@ def main():
         merged[key] = np.concatenate([data[key] for data in datasets])
     starts = np.cumsum([0] + [len(data["object_points"]) for data in datasets[:-1]]).tolist()
     merged["episode_starts"] = starts
-    merged["object_motions_valid"][np.array(starts[1:]) - 1] = False
+    merged["object_motions_valid"][np.array(starts[1:], dtype=int) - 1] = False
     out = args.out / "all_training"
     out.mkdir()
     with (out / "final_data.pkl").open("wb") as file:

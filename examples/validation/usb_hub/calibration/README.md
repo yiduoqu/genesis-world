@@ -42,28 +42,29 @@ From the Genesis repository root in WSL, initialize the two calibration submodul
 git submodule update --init third-party/phystwin third-party/empm
 handoff=/mnt/d/DATA/diaggen-follow-up/usb-hub-mass-spring-gpu-handoff/mass-spring-gpu-handoff
 results=/mnt/d/DATA/diaggen-follow-up/usb-calibration
-scripts=examples/validation/usb_hub/calibration
+scripts=examples/validation/calibration
+profile=examples/validation/usb_hub/calibration/profile.json
 ```
 
-Create the adapter outputs in fresh directories using a Python environment with NumPy, SciPy and trimesh:
+Create the adapter outputs in fresh directories using a Python environment with NumPy, SciPy and trimesh.
 
 ```bash
-python "$scripts/prepare_data.py" --recordings "$handoff/recordings" --out "$results/data"
-python "$scripts/prepare_contact.py" --recordings "$handoff/recordings" \
+python "$scripts/prepare_data.py" --profile "$profile" --recordings "$handoff/recordings" --out "$results/data"
+python "$scripts/prepare_contact.py" --profile "$profile" --recordings "$handoff/recordings" \
   --prepared "$results/data" --out "$results/contact-data"
 ```
 
 Run PhysTwin first with a CUDA environment containing its native physics dependencies. Add `--smoke` to exercise native forward and backward passes on three frames per clip. The fit writes its selected parameters and the predicted 3D tracks to the output directory.
 
 ```bash
-python "$scripts/run_phystwin.py" --phystwin third-party/phystwin \
+python "$scripts/run_phystwin.py" --profile "$profile" --phystwin third-party/phystwin \
   --data "$results/contact-data" --out "$results/phystwin/official-fit"
 ```
 
 Once PhysTwin finishes, run EMPM with its own CUDA environment. `--smoke` checks one video interval before launching the fit. This headless path uses Warp 1.8.1 and the physics dependencies, including jaxtyping and PyVista.
 
 ```bash
-python "$scripts/run_empm.py" --empm third-party/empm \
+python "$scripts/run_empm.py" --profile "$profile" --empm third-party/empm \
   --recordings "$handoff/recordings" --prepared "$results/contact-data" \
   --out "$results/empm/official-fit"
 ```
@@ -71,7 +72,7 @@ python "$scripts/run_empm.py" --empm third-party/empm \
 For the hybrid replay, use the package versions in the handoff's `code/requirements.txt`. The planner directory must contain `examples/10_heterogeneous/rigid_part_body.py`, `robosimstudio_materials`, and `robosimstudio` from revision `e0b809192aea5a838a11253d4a2b4441fc19d764`. A Git archive of those paths is sufficient. The runner imports the Newton source shipped in the handoff.
 
 ```bash
-python "$scripts/fit_newton.py" --handoff "$handoff" --planner /root/pm/usb-planner \
+python "$scripts/fit_newton.py" --profile "$profile" --handoff "$handoff" --planner /root/pm/usb-planner \
   --out "$results/newton/fit01"
 ```
 
@@ -80,7 +81,7 @@ the same three grasp windows. The report also keeps the full-recording Newton
 score used to select the hybrid modulus.
 
 ```bash
-python "$scripts/compare_fits.py" --prepared "$results/contact-data" \
+python "$scripts/compare_fits.py" --profile "$profile" --prepared "$results/contact-data" \
   --recordings "$handoff/recordings" --phystwin "$results/phystwin/official-fit" \
   --empm "$results/empm/official-fit" --newton "$results/newton/fit01" \
   --out "$results/fit_comparison.json"

@@ -19,6 +19,7 @@ class RecordedContact:
     table_friction: float
     pad_friction: float
     padding: float
+    pad_count: int
 
 
 @wp.func
@@ -84,7 +85,7 @@ def apply_recorded_contact(
     corner_distance_squared = 3.0 * limit * limit
     nearest_anchor = corner_distance_squared
     anchor_velocity = wp.vec3(0.0)
-    for pad in range(4):
+    for pad in range(sleeve.pad_count):
         start = sleeve.positions[tick, pad]
         end = sleeve.positions[tick + 1, pad]
         p = (1.0 - alpha) * start + alpha * end

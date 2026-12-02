@@ -1,4 +1,4 @@
-"""Fit original PhysTwin on the three continuous-grasp Genesis windows."""
+"""Fit original PhysTwin on continuous-grasp Genesis windows."""
 
 from __future__ import annotations
 
@@ -14,7 +14,8 @@ from pathlib import Path
 from statistics import mean
 
 import numpy as np
-from prepare_data import CLIPS, checksum, save_json
+from calibration_profile import landmark_part_errors, load_profile
+from prepare_data import checksum, save_json
 
 UPSTREAM = "https://github.com/Jianghanxiao/PhysTwin.git"
 
@@ -39,6 +40,7 @@ def check_checkout(repo):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--phystwin", required=True, type=Path)
+    parser.add_argument("--profile", required=True, type=Path)
     parser.add_argument(
         "--data",
         required=True,
@@ -50,6 +52,7 @@ def main():
     parser.add_argument("--cma-generations", type=int, default=2)
     parser.add_argument("--smoke", action="store_true")
     args = parser.parse_args()
+    profile = load_profile(args.profile)
     revision = check_checkout(args.phystwin)
     package = args.phystwin / "qqtt"
     open_headless_package("qqtt", package.resolve())
@@ -67,6 +70,7 @@ def main():
     torch.manual_seed(42)
     cfg.load_from_yaml(str(args.phystwin / "configs/real.yaml"))
     cfg.device = "cuda:0"
+    cfg.FPS = profile.frame_hz
     cfg.dt = 1.0 / (cfg.FPS * cfg.num_substeps)
     # The available supervision is labeled 3D tracks. The untracked rest mesh
     # is a topology prior, so do not treat it as a per-frame target cloud.
@@ -75,8 +79,8 @@ def main():
     cfg.controller_radius = 0.005
     cfg.controller_max_neighbours = 1
     clip_manifest = json.loads((args.data / "manifest.json").read_text())
-    if [clip["clip"] for clip in clip_manifest["clips"]] != list(CLIPS):
-        raise ValueError("Expected the three contact-only training windows")
+    if [clip["clip"] for clip in clip_manifest["clips"]] != list(profile.clips):
+        raise ValueError("Prepared grasp windows do not match the profile")
     source = args.data / "all_training/final_data.pkl"
     args.out.mkdir(parents=True, exist_ok=False)
     cfg.data_path = str(source)
@@ -99,7 +103,7 @@ def main():
         controller_radius=cfg.controller_radius,
         controller_max_neighbours=cfg.controller_max_neighbours,
     )
-    if len(edges) - n_object_springs != 8:
+    if len(edges) - n_object_springs != data.controller_points.shape[1]:
         raise ValueError("Expected one native PhysTwin attachment spring per selected pad point")
     if torch.unique(edges[:n_object_springs]).numel() != data.num_all_points:
         raise ValueError("Some PhysTwin structure points have no object springs")
@@ -134,11 +138,11 @@ def main():
             disable_backward=not backward,
         )
 
-    measure = [np.load(args.data / name / "source_measurements.npz") for name in CLIPS]
+    measure = [np.load(args.data / name / "source_measurements.npz") for name in profile.clips]
 
     def rollout(sim, optimizer=None):
         errors, trajectories = {}, {}
-        for name, (start, stop), target in zip(CLIPS, episodes, measure):
+        for name, (start, stop), target in zip(profile.clips, episodes, measure):
             sim.set_init_state(sim.wp_init_vertices, sim.wp_init_velocities)
             sim.set_acc_count(False)
             predictions = [sim.wp_init_vertices.numpy()[: data.num_original_points]]
@@ -163,15 +167,7 @@ def main():
             world = np.array(predictions) * [1, 1, -1]
             measured = target["marker_world_m"][: len(world)]
             distance = 1000 * np.linalg.norm(world - measured, axis=-1)
-            parts = {
-                part: float(distance[:, indices].mean())
-                for part, indices in (
-                    ("housing", slice(0, 5)),
-                    ("jacket", slice(5, 15)),
-                    ("collar", slice(15, 16)),
-                    ("plug", slice(16, 17)),
-                )
-            }
+            parts = landmark_part_errors([distance], profile.parts)
             errors[name] = {
                 "frames": stop - start,
                 "mean_mm": mean(parts.values()),
@@ -248,7 +244,7 @@ def main():
             num_object_springs=n_object_springs,
             dashpot_damping=selected["dashpot_damping"],
         )
-        for name, target in zip(CLIPS, measure):
+        for name, target in zip(profile.clips, measure):
             points = predictions[name]
             np.savez_compressed(
                 args.out / f"{name}.npz",
