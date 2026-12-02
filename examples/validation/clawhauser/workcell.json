@@ -31,19 +31,19 @@
     90
   ],
   "ring_tcp_m": [
-    -0.0009,
+    -0.0001,
     0.0816,
-    0.031
+    0.0261
   ],
   "tail_tcp_m": [
     0.0011,
-    -0.0843,
-    0.0088
+    -0.0847,
+    0.0075
   ],
   "park_height_m": 0.07,
   "approach_gap_m": 0.06,
   "ring_gap_m": 0.03,
-  "tail_gap_m": 0.036,
+  "tail_gap_m": 0.03,
   "arm_kp": 1600,
   "arm_kv": 65,
   "arm_effort_limit_nm": 35,
@@ -68,7 +68,12 @@
     [
       0,
       "youngs_modulus_pa",
-      100000.0
+      50000.0
+    ],
+    [
+      1,
+      "youngs_modulus_pa",
+      200000.0
     ],
     [
       2,
@@ -85,29 +90,29 @@
   "cameras": {
     "overview": {
       "eye": [
-        -0.66,
-        -0.22,
-        0.5
+        -0.44,
+        -0.01,
+        0.26
       ],
       "look_at": [
         0.0,
-        0.0,
-        0.07
+        -0.005,
+        0.055
       ],
-      "vertical_fov_deg": 38
+      "vertical_fov_deg": 28
     },
     "closeup": {
       "eye": [
-        -0.17,
-        -0.36,
-        0.21
+        0.42,
+        0.01,
+        0.11
       ],
       "look_at": [
-        0.012,
-        -0.06,
-        0.04
+        0.0,
+        -0.005,
+        0.055
       ],
-      "vertical_fov_deg": 30
+      "vertical_fov_deg": 24
     }
   },
   "image_size": [
