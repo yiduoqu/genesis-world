@@ -1,0 +1,85 @@
+{
+  "tail-bend": {
+    "directory": "calibration-1-tail-bend",
+    "designation": "calibration",
+    "description": "Lift the tail and carry it sideways while the loop is held",
+    "mover": "tail",
+    "main_motion_start_s": 6.35,
+    "main_motion_end_s": 8.1,
+    "peak_hold_end_s": 8.5,
+    "opening_start_s": 8.5,
+    "withdrawal_end_s": 9.25,
+    "waypoints": [
+      [7.0, 0.0, 0.0, 0.06, null],
+      [8.1, 0.023, 0.0, 0.06, null],
+      [8.5, 0.023, 0.0, 0.06, null],
+      [8.75, 0.023, 0.0, 0.06, 0.06],
+      [9.25, 0.023, 0.0, 0.13, 0.06],
+      [11.0, 0.023, 0.0, 0.13, 0.06]
+    ]
+  },
+  "loop-lift": {
+    "directory": "calibration-2-loop-lift",
+    "designation": "calibration",
+    "description": "Lift the loop and carry it sideways while the tail is held",
+    "mover": "ring",
+    "main_motion_start_s": 6.35,
+    "main_motion_end_s": 8.1,
+    "peak_hold_end_s": 8.5,
+    "opening_start_s": 8.5,
+    "withdrawal_end_s": 9.25,
+    "waypoints": [
+      [7.0, 0.0, 0.0, 0.04, null],
+      [8.1, -0.02, 0.0, 0.04, null],
+      [8.5, -0.02, 0.0, 0.04, null],
+      [8.75, -0.02, 0.0, 0.04, 0.06],
+      [9.25, -0.02, 0.0, 0.11, 0.06],
+      [11.0, -0.02, 0.0, 0.11, 0.06]
+    ]
+  },
+  "tail-squeeze": {
+    "directory": "calibration-3-tail-squeeze",
+    "designation": "calibration",
+    "description": "Squeeze the tail in two steps and unload it to the starting grip while the loop is held",
+    "mover": "tail",
+    "main_motion_start_s": 6.35,
+    "main_motion_end_s": 8.35,
+    "peak_hold_end_s": 8.85,
+    "opening_start_s": 9.6,
+    "withdrawal_end_s": 10.35,
+    "waypoints": [
+      [7.35, 0.0, 0.0, 0.0, 0.024],
+      [7.85, 0.0, 0.0, 0.0, 0.024],
+      [8.35, 0.0, 0.0, 0.0, 0.012],
+      [8.85, 0.0, 0.0, 0.0, 0.012],
+      [9.35, 0.0, 0.0, 0.0, 0.036],
+      [9.6, 0.0, 0.0, 0.0, 0.036],
+      [9.85, 0.0, 0.0, 0.0, 0.06],
+      [10.35, 0.0, 0.0, 0.07, 0.06],
+      [12.0, 0.0, 0.0, 0.07, 0.06]
+    ]
+  },
+  "tail-tip-diagonal": {
+    "directory": "held-out-tail-tip-diagonal",
+    "designation": "held-out",
+    "description": "Grip the tail 15 mm nearer its tip and move it up and sideways at once while the loop is held",
+    "mover": "tail",
+    "workcell": {
+      "tail_tcp_m": [-0.0043, -0.0998, 0.0074],
+      "tail_gap_m": 0.03,
+      "finger_force_limits_n": [3.2, 2.0]
+    },
+    "main_motion_start_s": 6.35,
+    "main_motion_end_s": 7.95,
+    "peak_hold_end_s": 8.5,
+    "opening_start_s": 8.5,
+    "withdrawal_end_s": 9.25,
+    "waypoints": [
+      [7.95, 0.018, 0.0, 0.045, null],
+      [8.5, 0.018, 0.0, 0.045, null],
+      [8.75, 0.018, 0.0, 0.045, 0.06],
+      [9.25, 0.018, 0.0, 0.115, 0.06],
+      [11.0, 0.018, 0.0, 0.115, 0.06]
+    ]
+  }
+}
