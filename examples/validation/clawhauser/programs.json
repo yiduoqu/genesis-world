@@ -65,7 +65,7 @@
     "description": "Grip the tail 15 mm nearer its tip and move it up and sideways at once while the loop is held",
     "mover": "tail",
     "workcell": {
-      "tail_tcp_m": [-0.0043, -0.0998, 0.0074],
+      "tail_tcp_m": [-0.0036, -0.0996, 0.0064],
       "tail_gap_m": 0.03,
       "finger_force_limits_n": [3.2, 2.0]
     },

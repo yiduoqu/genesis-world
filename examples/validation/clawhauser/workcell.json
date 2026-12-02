@@ -31,14 +31,14 @@
     90
   ],
   "ring_tcp_m": [
-    0.0008,
-    0.0813,
-    0.021
+    -0.0009,
+    0.0816,
+    0.031
   ],
   "tail_tcp_m": [
-    0.0003,
-    -0.0845,
-    0.0094
+    0.0011,
+    -0.0843,
+    0.0088
   ],
   "park_height_m": 0.07,
   "approach_gap_m": 0.06,
@@ -64,6 +64,18 @@
   "finger_sdf_cell_m": 0.00075,
   "sap_sigma": 0.5,
   "pressure_gradient_pa_per_m": 1500000000,
+  "part_overrides": [
+    [
+      0,
+      "youngs_modulus_pa",
+      100000.0
+    ],
+    [
+      2,
+      "density_kg_m3",
+      300.0
+    ]
+  ],
   "fem_friction": 0.8,
   "pad_friction": 0.85,
   "table_friction": 0.5,

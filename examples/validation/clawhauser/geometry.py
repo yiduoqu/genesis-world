@@ -12,7 +12,14 @@ PARTS = ("tail", "body", "loop_and_clasp")
 TETS_PER_PART = [2335, 2713, 1802]
 INTERFACE_FACES = {"0-1": 200, "1-2": 167}
 VERTICES = 1840
-MASS_KG = 0.12506550861549387
+# The mass of the asset as it is on disk, before any part override.
+ASSET_MASS_KG = 0.12506550861549387
+# The fields a `(part, field, value)` override row may name, as the column of the archive's `tet_` and `part_` arrays.
+FIELDS = {
+    "youngs_modulus_pa": ("E_nu", 0),
+    "poisson_ratio": ("E_nu", 1),
+    "density_kg_m3": ("density", ...),
+}
 
 
 def read_medit(path):
@@ -32,11 +39,30 @@ def read_medit(path):
     )
 
 
-def read_source(root):
+def part_mass(mesh, material):
+    """The mass of each material part in `PARTS` order."""
+    corners = mesh.vertices[mesh.tetrahedra]
+    volume = np.abs(np.linalg.det(corners[:, 1:] - corners[:, :1])) / 6
+    return np.bincount(material["tet_part_labels"], weights=volume * material["tet_density"], minlength=len(PARTS))
+
+
+def read_source(root, overrides=()):
+    """The asset's mesh and per-tet material, where each `(part, field, value)` row replaces one part's value."""
     for name, expected in SHA256.items():
         if hashlib.sha256((root / name).read_bytes()).hexdigest() != expected:
             raise ValueError(f"asset mismatch for {name}")
-    return read_medit(root / "final_mesh.mesh"), np.load(root / "heterogeneous_params.npz")
+    mesh = read_medit(root / "final_mesh.mesh")
+    with np.load(root / "heterogeneous_params.npz") as archive:
+        material = {key: archive[key].copy() for key in archive.files}
+    assert abs(part_mass(mesh, material).sum() - ASSET_MASS_KG) < 1e-12
+    for part, field, value in overrides:
+        key, column = FIELDS[field]
+        rows = material["tet_part_labels"] == part
+        if not rows.any() or not value > 0:
+            raise ValueError(f"invalid part override {part, field, value}")
+        material["tet_" + key][rows, column] = value
+        material["part_" + key][material["part_indices"] == part, column] = value
+    return mesh, material
 
 
 def part_vertices(mesh, material):
@@ -63,7 +89,8 @@ def audit(entity, mesh, material, translation, destination):
     np.testing.assert_allclose(info["lam"], e * nu / ((1 + nu) * (1 - 2 * nu)), rtol=1e-12)
     mass = info["mass_scaled"] / solver.vol_scale
     np.testing.assert_allclose(mass / info["V"], material["tet_density"], rtol=2e-12)
-    assert abs(mass.sum() - MASS_KG) < 1e-12
+    expected_mass = part_mass(mesh, material)
+    assert abs(mass.sum() - expected_mass.sum()) < 1e-12
     counts = np.bincount(labels)
     assert list(counts) == TETS_PER_PART
     assert not solver._enable_vertex_constraints and entity.sim.coupler.rigid_fem_snap is None
@@ -102,6 +129,7 @@ def audit(entity, mesh, material, translation, destination):
         "material_labels_exact": True,
         "per_tet_lame_and_density_verified": True,
         "mass_kg": float(mass.sum()),
+        "part_mass_kg": expected_mass.tolist(),
         "toy_fem_entities": 1,
         "toy_rigid_entities": 0,
         "pins": 0,

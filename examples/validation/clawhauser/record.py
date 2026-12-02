@@ -8,7 +8,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import numpy as np
-from geometry import MASS_KG, PARTS, audit, part_vertices, read_source
+from geometry import PARTS, audit, part_mass, part_vertices, read_source
 
 import genesis as gs
 
@@ -64,11 +64,10 @@ def add_arm(scene, cfg, side, folder, robot):
     )
 
 
-def settling(vertices, table_loads, parts, hz):
+def settling(vertices, table_loads, parts, hz, weight):
     """How close the last sixth of a second is to rest, and how far each part has dropped from its placed height."""
     window = slice(-min(10, len(table_loads)), None)
     speed = np.linalg.norm(np.diff(vertices, axis=0), axis=2).max(axis=1) * hz
-    weight = MASS_KG * GRAVITY
     load = float(table_loads[window].sum(axis=1).mean())
     return {
         "ticks": len(table_loads),
@@ -99,7 +98,10 @@ def run(args):
     (ev / "workcell.json").write_text(json.dumps(cfg, indent=2))
     if program:
         (ev / "program.json").write_text(json.dumps(program, indent=2) + "\n")
-    mesh, material = read_source(ASSET)
+    # The toy is built from the asset's material with the workcell's part overrides applied.
+    mesh, material = read_source(ASSET, cfg["part_overrides"])
+    np.savez(ev / "material.npz", **material)
+    weight = float(part_mass(mesh, material).sum()) * GRAVITY
     robot = None
     if args.role != "toy":
         import arm as robot
@@ -146,7 +148,7 @@ def run(args):
         material=gs.materials.FEM.Elastic(
             model="linear_corotated",
             friction_mu=cfg["fem_friction"],
-            heterogeneous=gs.materials.FEM.HeterogeneousMaterial(file=str(ASSET / "heterogeneous_params.npz")),
+            heterogeneous=gs.materials.FEM.HeterogeneousMaterial(file=str(ev / "material.npz")),
         ),
         name="clawhauser",
     )
@@ -208,7 +210,6 @@ def run(args):
             indent=2,
         )
     )
-    np.savez(ev / "material.npz", **material)
     state_vertices = np.lib.format.open_memmap(ev / "vertices_m.npy", "w+", np.float64, (steps + 1, len(rest), 3))
     state_vertices[0] = rest
     labels = material["tet_part_labels"]
@@ -314,7 +315,7 @@ def run(args):
                 )
                 (ev / "samples.partial.npz").replace(ev / "samples.npz")
                 print(
-                    f"tick {k + 1}/{steps}, table load {table_loads.sum():.4f} N of {MASS_KG * GRAVITY:.4f} N, "
+                    f"tick {k + 1}/{steps}, table load {table_loads.sum():.4f} N of {weight:.4f} N, "
                     f"pad loads {loads.sum(2).round(3).tolist()}, min J {report['min_j']:.4f}, "
                     f"elapsed {time.monotonic() - start:.1f}s",
                     flush=True,
@@ -324,6 +325,7 @@ def run(args):
         np.stack([r["table_loads"] for r in data[1:]]),
         part_vertices(mesh, material),
         hz,
+        weight,
     )
     (ev / "settling.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps(summary, indent=2), flush=True)

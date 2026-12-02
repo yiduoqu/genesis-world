@@ -34,27 +34,39 @@ Both launchers select the cuDSS sparse direct backend for the implicit FEM solve
 
 The toy keeps the asset frame's orientation. Its mesh origin sits at `object_translation_m`, which leaves the lowest vertex 1 mm above the table before gravity acts. The loop is at the +Y end and the tail at the -Y end. World coordinates are metres with Z up. The table top is at z = 0.
 
-| Part | Label | Asset-frame extent along Y | Mass |
-|---|---|---|---|
-| Tail | 0 | -110 to -27 mm | 17.5 g |
-| Body | 1 | -50 to 57 mm | 100.5 g |
-| Loop and clasp | 2 | 47 to 110 mm | 7.1 g |
+| Part | Label | Asset-frame extent along Y |
+|---|---|---|
+| Tail | 0 | -110 to -27 mm |
+| Body | 1 | -50 to 57 mm |
+| Loop and clasp | 2 | 47 to 110 mm |
 
 Arm 0 (`ring`) stands on the -X side and reaches the loop. Arm 1 (`tail`) stands on the +X side and reaches the tail. Both jaws close along world X, across the toy's width. Each base is placed so that its grasp station has nearly the same position in the base frame as in the USB hub workcell, about 0.19 m forward and 0.24 m to the left for arm 0, and 0.21 m forward and 0.24 m to the left for arm 1.
 
-The toy does not stay flat. Its centre of mass lies on the tail side of the belly, so the body and tail pitch about 8° tail-down within the first two seconds, and the loop droops about 17° relative to the body at the neck. `ring_tcp_m` and `tail_tcp_m` are therefore world TCP positions measured on the settled toy. At its station the settled loop is 45 mm wide and spans z = 29 to 43 mm. The settled tail is 42 mm wide and spans z = 6 to 43 mm. The parked TCP is `park_height_m` above each station.
+The toy does not stay flat. Its centre of mass lies on the tail side of the belly, so the body and tail pitch about 9° tail-down within the first two seconds, and the loop droops about 5° relative to the body at the neck. `ring_tcp_m` and `tail_tcp_m` are therefore world TCP positions measured on the settled toy. At its station the settled loop is 45 mm wide and spans z = 40 to 52 mm. The settled tail is 42 mm wide and spans z = 6 to 42 mm. The parked TCP is `park_height_m` above each station.
+
+## Material
+
+The toy's material is the asset's `heterogeneous_params.npz` with the rows of `part_overrides` in `workcell.json` applied. Each row is a part label, a field and a value that replaces the asset's value for every tetrahedron of that part. The fields are `youngs_modulus_pa`, `poisson_ratio` and `density_kg_m3`. `record.py` writes the resulting material to `evaluator/material.npz` and builds the toy from that file.
+
+| Part | Young's modulus | Poisson ratio | Density | Mass |
+|---|---|---|---|---|
+| Tail | 0.1 MPa, where the asset has 0.5 MPa | 0.45 | 300 kg/m³ | 17.5 g |
+| Body | 0.5 MPa | 0.45 | 300 kg/m³ | 100.5 g |
+| Loop and clasp | 5 MPa | 0.49 | 300 kg/m³, where the asset has 1100 kg/m³ | 1.9 g |
+
+The two rows are those of `REFERENCE.part_overrides` in `examples/10_heterogeneous/clawhauser_scene.py` of `yiduoqu/part-aware-sim-control` at `e0b809192aea5a838a11253d4a2b4441fc19d764`, the settings its Clawhauser tasks start from. That table has a third row, a damping of the loop alone. It has no counterpart here, because the recorder's Rayleigh damping is one pair of coefficients for the whole toy. The toy weighs 119.93 g with the overrides and 125.07 g without them. The grasp stations and the numbers in this file are those of the overridden material, and a change to `part_overrides` needs the stations measured again.
 
 ## Grasps
 
 Both arms hold by pad contact and friction alone, as in the USB hub recorder. The scene has no pins and no snap constraints. Each G2 finger is a wedge whose inner face is flat, 4 mm wide at the tip and wider above it. The tip is 5 mm below the TCP. The commanded jaw opening equals the distance between the two inner faces. Each TCP sits 15 mm below the middle of the part it grips, which puts the contact on a wider section of the wedge.
 
-Arm 0 waits one second, descends with the jaw 60 mm open, and closes on the outer sides of the loop at its widest point. The 30 mm jaw command is narrower than the loop, so the 3.2 N finger force limit sets the grip. The loop narrows from 45.1 to 41.7 mm.
+Arm 0 waits one second, descends with the jaw 60 mm open, and closes on the outer sides of the loop at its widest point. The 30 mm jaw command is narrower than the loop, so the 3.2 N finger force limit sets the grip. The loop narrows from 45.2 to 41.8 mm.
 
-Arm 1 descends from 4.7 s and closes on the tail at mid-length. Its 36 mm jaw command sets the grip through the finger position gain, about 3 N on each pad, under a 25 N finger force limit. All four pads are loaded together from 5.8 s. These intervals are those of the USB hub's reference program.
+Arm 1 descends from 4.7 s and closes on the tail at mid-length. Its 36 mm jaw command sets the grip through the finger position gain, 1.8 N on one pad and 1.3 N on the other, under a 25 N finger force limit. The tail narrows from 42.1 to 38.6 mm. All four pads are loaded together from 5.9 s. These intervals are those of the USB hub's reference program.
 
 The three calibration programs must share this grasp exactly. The calibration adapters rebuild the toy's shape at the start of the fitting window from the landmarks, and they require the landmarks and the pad poses at that instant to agree across the calibration recordings. A force limit holds for a whole run, so the squeeze's higher limit applies to every calibration program and the jaw command sets the grip.
 
-The friction coefficients in `workcell.json` are starting values. The contact pressure gradient, SAP regularization and Rayleigh damping are the USB hub's. They have not been tuned for the 0.5 MPa plush.
+The friction coefficients in `workcell.json` are starting values. The contact pressure gradient, SAP regularization and Rayleigh damping are the USB hub's. They have not been tuned for the plush.
 
 The `penetration` array in `evaluator/samples.npz` is unreliable for the tail arm's left pad. It reports depths of metres in some ticks while the pad load stays at its limit. Measured from the toy's vertices and the pad faces, the toy crosses a pad face by at most 0.5 mm.
 
@@ -69,11 +81,11 @@ Every program shares the grasps above and starts its own motion at 6.35 s. Its m
 | `tail-squeeze` | Calibration | Tail arm | Narrows the jaw command from 36 mm to 24 mm and then 12 mm, returns to 36 mm, opens and withdraws | None |
 | `tail-tip-diagonal` | Held out | Tail arm | Grips the tail 15 mm nearer its tip, then lifts it 45 mm and carries it 18 mm along +X in one 1.6 s move | Tail grasp station, 30 mm tail jaw command under a 2 N finger force limit |
 
-The plush parts are stiff under a few newtons of grip. In the lifting programs the body and tail pitch together, the neck between the loop and the body takes the bending, and the toy leaves the table while it hangs between the two grippers. `tail-bend` bends the neck from the tail end and `loop-lift` from the loop end, where the loop turns about 32 degrees while the body turns 7. `tail-squeeze` is the program that compresses the plush. The jaw command sets the finger force through the position gain. The two steps load each pad to about 12 N and 19 N and narrow the tail from 42.2 mm to 37.9 mm and 36.3 mm. The tail recovers its width on release.
+The body is stiff under a few newtons of grip, and the tail is five times softer. In the lifting programs the body and tail turn nearly together, the neck between the loop and the body takes most of the bending, and the toy leaves the table while it hangs between the two grippers. The angles below are measured against the pose at 5.0 s, when the loop is held and the tail not yet touched. `tail-bend` bends the neck from the tail end. At its peak the body has turned 27° and the loop 10°, and the tail is bent 6° against the body. `loop-lift` bends the neck from the loop end, where the loop turns 31° while the body turns 12°. `tail-squeeze` is the program that compresses the plush. The jaw command sets the finger force through the position gain. The two steps load each pad to about 7 N and 13.5 N and narrow the tail from 42.1 mm to 33.1 mm and 28.7 mm. The tail recovers its width on release.
 
-After release the toy does not always return to its settled pose. It falls back to within 5 mm after the 60 mm lift of `tail-bend`. After the 45 mm lift of `tail-tip-diagonal` it stays pitched tail-up, held by friction at the loop and on the table.
+After release the toy lies on the table again, but not in its settled pose. The end that was carried sideways stays where it was let go, so the body ends turned about the vertical, 10° after `tail-bend` and `loop-lift` and 8° after `tail-tip-diagonal`. After `tail-tip-diagonal` it also stays pitched 3° tail-up, held by friction at the loop and on the table.
 
-The held-out program grips nearer the tip, where the tail thins between the pads as it is lifted and the position-set grip lets go. It therefore closes to a 30 mm jaw command under a 2 N force limit, which follows the tail. From 6.0 s to the start of opening, every pad of both arms carries at least 1.1 N in every control sample of all four programs.
+The held-out program grips nearer the tip, where the tail thins between the pads as it is lifted and the position-set grip lets go. It therefore closes to a 30 mm jaw command under a 2 N force limit, which follows the tail. From 6.0 s to the start of opening, every pad of both arms carries at least 0.49 N in every control sample of all four programs. The lowest load is on the tail arm at the peak of `tail-bend`, where the lifted tail has thinned between the pads.
 
 ## Observations
 
@@ -91,7 +103,7 @@ The held-out program grips nearer the tip, where the tail thins between the pads
 
 Landmark positions are rounded to 1 mm, pad loads to 0.05 N and tail width to 0.1 mm. Landmarks 0 to 6 are on the loop and clasp, 7 to 18 on the body and 19 to 29 on the tail. The ring frame has its origin midway between `loop_left` and `loop_right`, +X from left to right and +Y toward `loop_far`. The tail width is the distance between `tail_width_minus` and `tail_width_plus`, which face each other across the squeeze station.
 
-The three calibration recordings pass `prepare_data.py` and `prepare_contact.py` of the shared calibration workflow on `hanson/usb-hub-guanxiong` with a profile that starts the fitting window at 6.0 s. The rebuilt starting mesh matches the landmarks to 0.21 mm and its smallest tetrahedron volume ratio is 0.81.
+The three calibration recordings pass `prepare_data.py` and `prepare_contact.py` of the shared calibration workflow on `hanson/usb-hub-guanxiong` with a profile that starts the fitting window at 6.0 s. The rebuilt starting mesh matches the landmarks to 0.17 mm and its smallest tetrahedron volume ratio is 0.91.
 
 ## Run
 
@@ -111,7 +123,7 @@ worker="$PWD/genesis/examples/validation/clawhauser/venv-worker.sh"
 "$worker" record --trajectory tail-bend --out "$PWD/runs/calibration-1-tail-bend"
 ```
 
-The run first compares the built FEM entity with the asset before gravity is enabled. It checks every rest vertex, every ordered tetrahedron, the part labels, the per-element Lamé coefficients and density, the interface face counts and the total mass of 125.07 g. It then steps the role's control ticks at 60 Hz with 12 physical substeps each. `--steps` cuts a role short. A substep that is nonfinite, inverts an element or overflows the contact buffer stops the run. `evaluator/samples.npz` holds the joint states, link poses and per-pad loads by part at every tick, and `evaluator/vertices_m.npy` the toy's vertices.
+The run first checks the asset's mass of 125.07 g, applies the part overrides and compares the built FEM entity with the result before gravity is enabled. It checks every rest vertex, every ordered tetrahedron, the part labels, the per-element Lamé coefficients and density, the interface face counts and the total mass. It then steps the role's control ticks at 60 Hz with 12 physical substeps each. `--steps` cuts a role short. A substep that is nonfinite, inverts an element or overflows the contact buffer stops the run. `evaluator/samples.npz` holds the joint states, link poses and per-pad loads by part at every tick, and `evaluator/vertices_m.npy` the toy's vertices.
 
 To export the observations of a finished program run and render it:
 
