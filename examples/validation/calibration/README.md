@@ -1,5 +1,31 @@
 # Calibration from Genesis observations
 
+`calibrate.py --method vlm` runs the default part-wise VLM method for any of
+the three Newton representations. It fits stiffness, damping and part mass
+or density using frozen reference episodes and synchronized comparison
+images. Its procedure, proposal budget and saved artifacts are specified in
+[the VLM calibration protocol](VLM_PROTOCOL.md).
+
+The two methods are `vlm` and `native`. With `--method native`, select
+`--representation phystwin` for the existing PhysTwin pipeline,
+`--representation empm` for the EMPM offline pipeline, or
+`--representation hybrid` for the existing Newton fit. Pass the same
+arguments accepted by that fitter, using its Python environment. The native
+method retains each representation's initialization, data preparation and
+optimization procedures.
+The December 3 USB campaign selects `vlm` for all three representations.
+
+Freeze a prepared campaign, then run each representation with its simulator
+worker. The VLM command resumes completed candidate/episode boundaries.
+
+```sh
+python examples/validation/calibration/calibrate.py --campaign "$campaign" \
+  --spec "$campaign/spec.json" --freeze-only
+python examples/validation/calibration/calibrate.py --campaign "$campaign" \
+  --representation hybrid --out "$campaign/fits/local/hybrid" \
+  --worker-command "$worker_python -m part_aware_control.calibration_replay"
+```
+
 Run the scripts from the Genesis repository root using the Python environment for each solver. Every script takes a `--profile` JSON file. The profile selects the training clips, cameras, sample rates, landmark groups, and contact and scoring windows. It also sets the stiffness priors and the EMPM grid and contact parameters.
 
 1. `prepare_data.py` reads the measured Genesis landmarks and pad poses and samples the supplied rest mesh and pad geometry. It writes per-clip tracks and combined PhysTwin inputs.
