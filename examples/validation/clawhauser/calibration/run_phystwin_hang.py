@@ -15,8 +15,11 @@ from representations.mass_spring.tasks import clawhauser_on_rod as task
 from scipy.spatial import cKDTree
 
 OBJECT = "clawhauser"
-# PhysTwin builds its graph on the first training clip's grasp-start mesh.
-FIRST_CLIP = "calibration-1-tail-bend"
+# PhysTwin builds its graph on the first training clip's grasp-start mesh; the prepared manifest names it.
+
+
+def first_clip(prepared):
+    return json.loads((prepared / "manifest.json").read_text())["clips"][0]["clip"]
 
 
 def transfer(fit, prepared, observations, asset_dir):
@@ -52,7 +55,7 @@ def transfer(fit, prepared, observations, asset_dir):
     bindings = json.loads((observations / "landmarks.json").read_text())
     ids = np.array([marker["physics_vertices"] for marker in bindings])
     weights = np.array([marker["weights"] for marker in bindings])
-    initial_mesh = np.load(prepared / FIRST_CLIP / "initial_vertices_world_m.npy")
+    initial_mesh = np.load(prepared / first_clip(prepared) / "initial_vertices_world_m.npy")
     marker_count = len(bindings)
     np.testing.assert_allclose(
         fitted_world[:marker_count], np.einsum("mnc,mn->mc", initial_mesh[ids], weights), atol=2e-7, rtol=0
@@ -142,6 +145,19 @@ def transfer(fit, prepared, observations, asset_dir):
     return model_path, model, config, audit
 
 
+def verify_live_springs(sim, entity, model):
+    """Check the live mass-spring solver holds the transferred springs, damping and masses."""
+    live = sim.pipeline.program.solver_for(entity.name).model
+    spring_indices = live.spring_indices.numpy().reshape(-1, 2)
+    offset = entity.particles[0]
+    selected = np.isin(spring_indices[:, 0], entity.particles)
+    np.testing.assert_array_equal(spring_indices[selected] - offset, model.springs)
+    np.testing.assert_allclose(live.spring_rest_length.numpy()[selected], model.rest_length, rtol=1e-6)
+    np.testing.assert_allclose(live.spring_stiffness.numpy()[selected], model.stiffness, rtol=1e-6)
+    np.testing.assert_allclose(live.spring_damping.numpy()[selected], model.damping, rtol=1e-6)
+    np.testing.assert_allclose(live.particle_mass.numpy()[entity.particles], model.mass, rtol=1e-6)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--fit", type=Path, required=True)
@@ -162,15 +178,7 @@ def main():
     def checked_build(*a, **kw):
         built = build(*a, **kw)
         sim, entity = built[:2]
-        live = sim.pipeline.program.solver_for(entity.name).model
-        spring_indices = live.spring_indices.numpy().reshape(-1, 2)
-        offset = entity.particles[0]
-        selected = np.isin(spring_indices[:, 0], entity.particles)
-        np.testing.assert_array_equal(spring_indices[selected] - offset, model.springs)
-        np.testing.assert_allclose(live.spring_rest_length.numpy()[selected], model.rest_length, rtol=1e-6)
-        np.testing.assert_allclose(live.spring_stiffness.numpy()[selected], model.stiffness, rtol=1e-6)
-        np.testing.assert_allclose(live.spring_damping.numpy()[selected], model.damping, rtol=1e-6)
-        np.testing.assert_allclose(live.particle_mass.numpy()[entity.particles], model.mass, rtol=1e-6)
+        verify_live_springs(sim, entity, model)
         audit["verified_in_live_solver"] = True
         audit_path.write_text(json.dumps(audit, indent=2) + "\n")
         return built

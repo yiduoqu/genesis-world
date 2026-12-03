@@ -19,6 +19,66 @@ from robosimstudio_materials.mpm.spec import NEWTON_MPM_STRESS_SCALE
 # The homogeneous fit sets the tail and the body. The loop and clasp keep the task model's
 # values, as the housing and the plug do in the USB hub task.
 PLUSH = (0, 1)
+# The solver settings of the planner's MPM rod tasks, by ``config`` keyword and the task's command-line
+# flag. The grid grip stays off and the post-step projection on: the task's command-line defaults.
+TASK_SOLVER = {
+    "steps_per_frame": ("--steps-per-frame", 16),
+    "max_iterations": ("--max-iterations", 250),
+    "strain_basis": ("--strain-basis", "P1d"),
+    "collider_basis": ("--collider-basis", "Q1"),
+    "rod_margin": ("--rod-margin", -0.0025),
+    "max_upper_node_count": ("--grid-cap", 1024),
+}
+
+
+def task_config(name):
+    """The task's solver configuration for the model at ``name``, as its command line builds it."""
+    return task.config(
+        name, grip=False, project_outside=True, **{key: value for key, (_, value) in TASK_SOLVER.items()}
+    )
+
+
+def load_fit(path):
+    """The completed offline EMPM receipt at ``path`` and its SHA-256."""
+    source = path.read_bytes()
+    receipt = json.loads(source)
+    if receipt["status"] != "complete" or receipt["method"] != "offline_adamw":
+        raise ValueError("The rod task needs the completed offline EMPM fit")
+    best = receipt["winner"]
+    if not (np.isfinite(best["young_pa"]) and best["young_pa"] > 0 and 0 < best["poisson_ratio"] < 0.5):
+        raise ValueError("The fitted material is out of bounds")
+    return receipt, hashlib.sha256(source).hexdigest()
+
+
+def write_model(path, receipt, digest, folder):
+    """Write the task's default model with the fitted plush material to ``folder``.
+
+    Returns the written ``mpm.json``, the model read back from it, and its audit record.
+    """
+    young_pa, poisson = receipt["winner"]["young_pa"], receipt["winner"]["poisson_ratio"]
+    original_path = model_path(task.NAME)
+    original = loader.load(original_path)
+    material_path = loader.write(folder, with_plush_material(original, young_pa, poisson))
+    material = loader.load(material_path)
+    plush = np.isin(material.label, PLUSH)
+    np.testing.assert_allclose(material.young_modulus[plush], young_pa)
+    np.testing.assert_allclose(material.poisson_ratio[plush], poisson)
+    np.testing.assert_array_equal(material.young_modulus[~plush], original.young_modulus[~plush])
+    np.testing.assert_array_equal(material.poisson_ratio[~plush], original.poisson_ratio[~plush])
+    np.testing.assert_array_equal(material.mass, original.mass)
+    audit = {
+        "fit_receipt": str(path.resolve()),
+        "fit_receipt_sha256": digest,
+        "empm_revision": receipt["empm_revision"],
+        "selected_iteration": receipt["selected_iteration"],
+        "task_solver": "Newton SolverImplicitMPM",
+        "task_base_model": str(original_path),
+        "plush_labels": list(PLUSH),
+        "plush_particles": int(plush.sum()),
+        "young_pa": young_pa,
+        "poisson_ratio": poisson,
+    }
+    return material_path, material, audit
 
 
 def with_plush_material(model, young_pa, poisson):
@@ -62,40 +122,10 @@ def main():
     if frames < 1:
         parser.error("Duration must cover at least one control frame")
 
-    source_fit = args.fit.read_bytes()
-    receipt = json.loads(source_fit)
-    if receipt["status"] != "complete" or receipt["method"] != "offline_adamw":
-        raise ValueError("The rod task needs the completed offline EMPM fit")
-    best = receipt["winner"]
-    young_pa, poisson = best["young_pa"], best["poisson_ratio"]
-    if not (np.isfinite(young_pa) and young_pa > 0 and 0 < poisson < 0.5):
-        raise ValueError("The fitted material is out of bounds")
-
-    original_path = model_path(task.NAME)
-    original = loader.load(original_path)
+    receipt, digest = load_fit(args.fit)
     result_dir = args.out.resolve()
     result_dir.mkdir(parents=True, exist_ok=False)
-    material_path = loader.write(result_dir / "asset", with_plush_material(original, young_pa, poisson))
-    material = loader.load(material_path)
-    plush = np.isin(material.label, PLUSH)
-    np.testing.assert_allclose(material.young_modulus[plush], young_pa)
-    np.testing.assert_allclose(material.poisson_ratio[plush], poisson)
-    np.testing.assert_array_equal(material.young_modulus[~plush], original.young_modulus[~plush])
-    np.testing.assert_array_equal(material.poisson_ratio[~plush], original.poisson_ratio[~plush])
-    np.testing.assert_array_equal(material.mass, original.mass)
-
-    audit = {
-        "fit_receipt": str(args.fit.resolve()),
-        "fit_receipt_sha256": hashlib.sha256(source_fit).hexdigest(),
-        "empm_revision": receipt["empm_revision"],
-        "selected_iteration": receipt["selected_iteration"],
-        "task_solver": "Newton SolverImplicitMPM",
-        "task_base_model": str(original_path),
-        "plush_labels": list(PLUSH),
-        "plush_particles": int(plush.sum()),
-        "young_pa": young_pa,
-        "poisson_ratio": poisson,
-    }
+    material_path, material, audit = write_model(args.fit, receipt, digest, result_dir / "asset")
     audit_path = result_dir / "material_provenance.json"
     audit_path.write_text(json.dumps(audit, indent=2) + "\n")
     original_watch = task.Watch
@@ -116,18 +146,7 @@ def main():
         str(result_dir),
         "--duration",
         str(args.duration),
-        "--steps-per-frame",
-        "16",
-        "--max-iterations",
-        "250",
-        "--strain-basis",
-        "P1d",
-        "--collider-basis",
-        "Q1",
-        "--rod-margin",
-        "-0.0025",
-        "--grid-cap",
-        "1024",
+        *(str(item) for flag, value in TASK_SOLVER.values() for item in (flag, value)),
     ]
     with patch.object(task, "Watch", checked_watch), patch.object(sys, "argv", args):
         task.main()

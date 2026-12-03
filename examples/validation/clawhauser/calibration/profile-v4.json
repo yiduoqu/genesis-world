@@ -1,0 +1,70 @@
+{
+  "clips": [
+    "calibration-2-tail-swing",
+    "calibration-4-tail-lift",
+    "calibration-3-tail-squeeze"
+  ],
+  "landmark_parts": {
+    "loop": [
+      0,
+      7
+    ],
+    "body": [
+      7,
+      19
+    ],
+    "tail": [
+      19,
+      30
+    ]
+  },
+  "cameras": [
+    "overview",
+    "closeup"
+  ],
+  "control_hz": 60,
+  "frame_hz": 30,
+  "grasp_start_s": 6.0,
+  "score_start_s": 4.0,
+  "newton_young_prior_pa": 500000,
+  "empm": {
+    "grid": {
+      "shape": [
+        120,
+        120,
+        120
+      ],
+      "spacing_m": 0.005729166666666667,
+      "shift_m": [
+        0.34375,
+        0.34375,
+        0.23333333333333334
+      ]
+    },
+    "fine_grid": {
+      "shape": [
+        64,
+        64,
+        48
+      ],
+      "spacing_m": 0.005729166666666667,
+      "shift_m": [
+        0.18333333333333335,
+        0.18333333333333335,
+        0.09166666666666667
+      ]
+    },
+    "table_friction": 0.4,
+    "pad_friction": 0.725,
+    "pad_padding_m": 0.0012,
+    "young_seeds_pa": [
+      500000,
+      1300000,
+      250000
+    ],
+    "log_young_bounds": [
+      4.7,
+      6.7
+    ]
+  }
+}
