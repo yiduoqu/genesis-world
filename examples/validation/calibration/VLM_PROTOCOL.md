@@ -1,6 +1,6 @@
 # Part-wise VLM calibration
 
-Protocol version `partwise-vlm-v1` makes VLM calibration the default entry
+Protocol version `partwise-vlm-v1.1` makes VLM calibration the default entry
 point for hybrid FEM, mass–spring and MPM models in Newton. Run
 `calibrate.py --method vlm` for this method. The other method is
 `--method native`, which invokes the selected representation's existing
@@ -77,6 +77,10 @@ proposal's requested and realized stiffness and mass are recorded together.
    equally over the declared motion phases and equally over episodes.
    Save each part/phase/episode contribution. Any incomplete, nonfinite
    or physically invalid rollout is ineligible for selection.
+   Preserve its finite replay prefix, completed control count and failure
+   reason. Include its comparison images in the next proposal when the
+   search has no eligible candidate. Continue evaluating the other episode
+   from its own reset. Images identify the observed prefix duration.
 5. Repeat for the predeclared proposal budget. Select the eligible candidate
    with the lowest measured objective, including the initial candidate.
    Break an exact tie by the earlier candidate index. Replay is resumable

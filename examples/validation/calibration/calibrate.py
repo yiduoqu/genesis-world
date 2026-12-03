@@ -16,7 +16,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 from vlm_assets import digest, save_json, write_asset
 
-PROTOCOL = "partwise-vlm-v1"
+PROTOCOL = "partwise-vlm-v1.1"
 PROMPT = """Calibrate the {representation} Newton representation against observed USB hub motion.
 The attached sheets show synchronized reference and simulated states in two orthographic
 views. Each sheet labels its episode, candidate, projection and exact times. Colors identify
@@ -29,6 +29,10 @@ particle mass. Hybrid and MPM expose density per part. Geometry, contact, robot 
 initial state and integration settings are frozen. Hybrid housing and collar/plug are rigid
 groups, so their elastic parameters are fixed. Interface spring factors and stability caps
 are described in the protocol. Realized caps appear in the numeric history.
+
+Failed simulations provide their finite measured prefix, executed duration and failure
+reason. Use those observations to recover stable dynamics when no eligible candidate
+exists. Incomplete trajectories cannot be selected as the fitted model.
 
 Return one complete parameter vector within the supplied bounds, plus the observed
 physical reason for the changes. Use the best measured candidate as the starting point.
@@ -119,8 +123,10 @@ def score(reference, prediction, episode):
 def comparison_sheet(reference, prediction, episode, candidate, out):
     with np.load(reference) as source, np.load(prediction) as fitted:
         duration = float(source["time_s"][-1])
-        ticks = np.rint(np.linspace(0, duration * 60, 8)).astype(int)
-        reference_points = source["points_world_m"][ticks]
+        final_tick = min(len(source["time_s"]), len(fitted["time_s"])) - 1
+        ticks = np.rint(np.linspace(0, final_tick, 8)).astype(int)
+        reference_all = source["points_world_m"]
+        reference_points = reference_all[ticks]
         predicted_points = fitted["points_world_m"][ticks]
         predicted_initial = fitted["points_world_m"][0]
         ref_labels = source["point_part_ids"]
@@ -136,9 +142,11 @@ def comparison_sheet(reference, prediction, episode, candidate, out):
         canvas = Image.new("RGB", (1600, 480), "white")
         draw = ImageDraw.Draw(canvas)
         draw.text(
-            (10, 8), f"{episode['name']} | candidate {candidate} | {name} | top reference, bottom Newton", fill="black"
+            (10, 8),
+            f"{episode['name']} | candidate {candidate} | {name} | top reference, bottom Newton | measured through {final_tick / 60:.2f}/{duration:.2f} s",
+            fill="black",
         )
-        all_points = np.concatenate((reference_points.reshape(-1, 3), predicted_points.reshape(-1, 3)))
+        all_points = reference_all.reshape(-1, 3)
         low = min(float(all_points[:, axis].min()), 0.5 if axis == 0 else -0.25) - 0.015
         high = max(float(all_points[:, axis].max()), 0.9 if axis == 0 else 0.2) + 0.015
         zlow = min(float(all_points[:, 2].min()), 0.74) - 0.01
@@ -162,11 +170,24 @@ def comparison_sheet(reference, prediction, episode, candidate, out):
                     draw.ellipse((a[0] - radius, a[1] - radius, a[0] + radius, a[1] + radius), fill=(180, 40, 50))
                 else:
                     draw.line((*a, *b), fill=(180, 40, 50), width=max(2, round(2 * radius)))
+                outside = 0
                 for point, label in zip(frames[column], labels):
                     x, y = project(point, column, row)
+                    if not (column * 200 < x < (column + 1) * 200 and row * 225 + 40 < y < row * 225 + 225):
+                        outside += 1
+                        continue
                     draw.ellipse((x - 1, y - 1, x + 1, y + 1), fill=colors[int(label)])
                 jacket = [project(p, column, row) for p in tracks[column, 5:]]
+                jacket = [
+                    (
+                        float(np.clip(x, column * 200, (column + 1) * 200 - 1)),
+                        float(np.clip(y, row * 225 + 40, row * 225 + 225)),
+                    )
+                    for x, y in jacket
+                ]
                 draw.line(jacket, fill=(190, 70, 160), width=1)
+                if outside:
+                    draw.text((column * 200 + 8, row * 225 + 210), f"outside view {outside}", fill=(150, 30, 30))
         path = out / f"comparison-{episode['name']}-{name}.png"
         canvas.save(path)
         paths.append(path)
@@ -184,7 +205,7 @@ def evaluate(root, protocol, representation, parameters, directory, worker):
         if json.loads((asset / "parameters.json").read_text()) != parameters:
             raise ValueError("Saved candidate has different parameters")
         realized = json.loads((asset / "realized_parameters.json").read_text())
-    scores, images = {}, []
+    scores, images, failures = {}, [], {}
     for episode in spec["episodes"]:
         episode_out = directory / episode["name"]
         result_path = episode_out / "result.json"
@@ -220,30 +241,28 @@ def evaluate(root, protocol, representation, parameters, directory, worker):
                     f"Worker exit {completed.returncode}; inspect {episode_out / 'worker.log'} before resuming"
                 )
         result = json.loads(result_path.read_text())
-        if not result["valid"] or not result["complete"]:
-            save_json(
-                directory / "score.json",
-                {
-                    "eligible": False,
-                    "failure": result.get("failure") or "invalid or incomplete rollout",
-                    "parameters": parameters,
-                    "realized": realized,
-                },
-            )
-            return json.loads((directory / "score.json").read_text())
         if result["command_sha256"] != digest(root / episode["commands"]) or result["reference_sha256"] != digest(
             root / episode["reference"]
         ):
             raise ValueError("Worker receipt belongs to different calibration inputs")
-        scores[episode["name"]] = score(root / episode["reference"], episode_out / "predictions.npz", episode)
         images.extend(
             comparison_sheet(
                 root / episode["reference"], episode_out / "predictions.npz", episode, directory.name, directory
             )
         )
+        if not result["valid"] or not result["complete"]:
+            failures[episode["name"]] = {
+                "reason": result.get("failure") or "invalid or incomplete rollout",
+                "completed_ticks": result["completed_ticks"],
+                "requested_ticks": result["requested_ticks"],
+                "valid": result["valid"],
+            }
+        else:
+            scores[episode["name"]] = score(root / episode["reference"], episode_out / "predictions.npz", episode)
     result = {
-        "eligible": True,
-        "mean_mm": float(np.mean([row["mean_mm"] for row in scores.values()])),
+        "eligible": not failures,
+        "mean_mm": float(np.mean([row["mean_mm"] for row in scores.values()])) if not failures else None,
+        "failures": failures,
         "episodes": scores,
         "parameters": parameters,
         "realized": realized,
@@ -332,16 +351,16 @@ def main():
                 save_json(directory / "response-schema.json", schema)
                 generate = make_codex_generate_fn(spec["vlm_model"], "calibrate", timeout_s=600, schema=schema)
                 contents = [prompt]
-                if best is not None:
-                    for image_path in history[best]["images"]:
-                        contents.append(Image.open(image_path).copy())
+                image_source = best if best is not None else len(history) - 1
+                for image_path in history[image_source]["images"]:
+                    contents.append(Image.open(image_path).copy())
                 save_json(
                     directory / "vlm-inputs.json",
                     {
                         "model": spec["vlm_model"],
                         "prompt_sha256": digest(directory / "prompt.txt"),
                         "schema_sha256": digest(directory / "response-schema.json"),
-                        "images": {p: digest(p) for p in history[best]["images"]} if best is not None else {},
+                        "images": {p: digest(p) for p in history[image_source]["images"]},
                     },
                 )
                 response_path = directory / "response.txt"
