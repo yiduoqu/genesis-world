@@ -1,0 +1,5 @@
+# The planner (SIMPACT) environment of the hybrid line, as built on the calibration pod (uv pip freeze).
+numpy==2.5.5
+pillow==13.0.0
+python-dotenv==1.2.4
+scipy==1.18.1
