@@ -20,7 +20,7 @@ GRAVITY = 9.81
 # The `toy` role builds no arm, so it runs without the robot model. The roles that move an arm run
 # to the end of their keyframes unless `--steps` cuts them short.
 ROLES_OF_RUN = ("toy", "settle", "ring", "record")
-TRAJECTORIES = ("tail-bend", "loop-lift", "tail-squeeze", "tail-tip-diagonal")
+TRAJECTORIES = tuple(json.loads((HERE / "programs.json").read_text()))
 LIMITS = {"toy": 120, "settle": 120}
 
 
