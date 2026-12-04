@@ -1,0 +1,40 @@
+{
+ "description": "Loop pickup; 0.72 rad tilt with centered insertion. [grasp+lift only, resolution test]",
+ "action_sequence": [
+  {
+   "type": "move",
+   "delta_x": 0.00323,
+   "delta_y": -0.0002,
+   "delta_z": -0.14,
+   "delta_roll": 0.0,
+   "delta_pitch": 0.0,
+   "delta_yaw": 0.0,
+   "reasoning": "Approach above the loop."
+  },
+  {
+   "type": "move",
+   "delta_x": 0.0,
+   "delta_y": 0.0,
+   "delta_z": -0.089,
+   "delta_roll": 0.0,
+   "delta_pitch": 0.0,
+   "delta_yaw": 0.0,
+   "reasoning": "Descend to grasp height."
+  },
+  {
+   "type": "gripper_control",
+   "width": 0.0303,
+   "reasoning": "Grasp the loop edge."
+  },
+  {
+   "type": "move",
+   "delta_x": 0.0,
+   "delta_y": 0.0,
+   "delta_z": 0.24,
+   "delta_roll": 0.0,
+   "delta_pitch": 0.0,
+   "delta_yaw": 0.0,
+   "reasoning": "Lift the whole toy."
+  }
+ ]
+}

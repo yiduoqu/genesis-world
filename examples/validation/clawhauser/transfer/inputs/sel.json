@@ -1,0 +1,12 @@
+{
+  "schema": "clawhauser-simpact-parameters-v1",
+  "created": "2026-12-03T11:26:23Z",
+  "mpm": {
+    "result": "/workspace/diagen/clawhauser-task/calibration-v4/empm/offline/result.json",
+    "receipt_sha256": "6dc462b0fbc16d2e8f628ad15b5a123fd14d5df6cace5e2b3253f08d3c0b5e5d",
+    "young_pa": 197725.5344390869,
+    "poisson_ratio": 0.2810392677783966,
+    "selected_iteration": 23,
+    "mean_calibration_mm": 5.787650291639661
+  }
+}
