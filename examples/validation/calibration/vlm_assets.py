@@ -32,7 +32,9 @@ def part_volumes(source):
     return {int(p): float(volume[labels == p].sum()) for p in np.unique(labels)}
 
 
-def write_hybrid(seed, destination, parameters):
+def write_hybrid(seed, destination, parameters, scalar_part):
+    if scalar_part not in parameters:
+        raise ValueError("The hybrid profile must select a parameter label for its scalar runtime settings")
     shutil.copytree(seed, destination)
     with np.load(seed / "heterogeneous_params.npz") as archive:
         arrays = {key: archive[key].copy() for key in archive.files}
@@ -48,7 +50,8 @@ def write_hybrid(seed, destination, parameters):
     np.savez_compressed(destination / "heterogeneous_params.npz", **arrays)
     save_json(destination / "inferred_params.json", materials)
     meta = json.loads((seed / "model.json").read_text())
-    meta.update(value=parameters["1"]["young_pa"], damping_pa_s=parameters["1"]["damping_pa_s"])
+    meta.update(value=parameters[scalar_part]["young_pa"], damping_pa_s=parameters[scalar_part]["damping_pa_s"])
+    meta["scalar_part"] = scalar_part
     volumes = part_volumes(destination)
     masses = [volumes[p] * parameters[str(p)]["density_kg_m3"] for p in sorted(volumes)]
     meta.update(
@@ -149,14 +152,14 @@ def write_mpm(seed, destination, parameters):
     return {"parts_mass_kg": masses, "total_mass_kg": total}
 
 
-def write_asset(representation, seed, destination, parameters):
+def write_asset(representation, seed, destination, parameters, options):
     seed, destination = map(Path, (seed, destination))
     if destination.exists():
         raise FileExistsError(destination)
     writers = {
-        "hybrid": lambda: write_hybrid(seed, destination, parameters),
-        "phystwin": lambda: write_springs(seed, destination, parameters),
-        "empm": lambda: write_mpm(seed, destination, parameters),
+        "hybrid": lambda: write_hybrid(seed, destination, parameters, **options),
+        "phystwin": lambda: write_springs(seed, destination, parameters, **options),
+        "empm": lambda: write_mpm(seed, destination, parameters, **options),
     }
     receipt = writers[representation]()
     save_json(destination / "parameters.json", parameters)

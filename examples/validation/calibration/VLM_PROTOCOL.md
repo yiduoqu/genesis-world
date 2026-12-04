@@ -1,11 +1,45 @@
 # Part-wise VLM calibration
 
-Protocol version `partwise-vlm-v1.1` makes VLM calibration the default entry
+Protocol version `partwise-vlm-v1.2` makes VLM calibration the default entry
 point for hybrid FEM, mass–spring and MPM models in Newton. Run
 `calibrate.py --method vlm` for this method. The other method is
 `--method native`, which invokes the selected representation's existing
 fitter, including its original initialization and optimization procedure.
 Its mass–spring fitter is PhysTwin and its MPM fitter is EMPM.
+
+## Task profiles and replay adapters
+
+The VLM proposal, scoring and candidate-selection loop is independent of the
+object and robot. A campaign specification supplies `observation_context`,
+arbitrary integer part labels with bounds, and a `worker_task` for each
+representation. The worker task names an importable `replay_adapter` as
+`module:callable` and contains that adapter's scene settings. The controller
+adds the representation, candidate asset path and episode reference scene.
+The adapter receives the worker CLI arguments and owns command decoding,
+reset, simulation and physical-validity checks. Other objects need their own
+scene adapter and measured reference data.
+
+Optional `comparison.part_colors` maps part labels to RGB values. Otherwise
+colors are assigned across the observed labels. Optional `comparison.guides`
+contains line segments with two world-space `points`, RGB `color` and an
+optional `radius_m`. Plot bounds follow the reference data and these guides.
+Markers have no assumed ordering or object-specific polyline connections.
+
+Hybrid profiles must set `asset_options.scalar_part` to the label supplying
+the existing scalar runtime stiffness and damping fields. Per-tet modulus
+and density are still written for every part. Supporting independent runtime
+damping across several flexible regions requires a compatible scene adapter.
+The mass-spring and MPM writers retain their native asset formats.
+
+The USB profile and AIRBOT workcell adapter are supplied by
+`hpc/usb_simpact/prepare_vlm_campaign.py` in diaggen-follow-up and
+`part_aware_control.usb_calibration_replay` in part-aware-sim-control.
+USB geometry, colors, rigid-group assumptions and fixture locations belong
+there. The shared controller has no USB task name or fixed part count.
+
+This version requires a new frozen campaign. The completed December 3 USB
+study used `partwise-vlm-v1.1` at commit `722d5b01` and worker commit
+`7305d970`. Keep those versions for its saved-output audits and replay.
 
 ## Reference and split
 
