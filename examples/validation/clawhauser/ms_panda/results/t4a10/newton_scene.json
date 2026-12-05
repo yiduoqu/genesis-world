@@ -1,0 +1,1729 @@
+{
+  "representation": "mass_spring",
+  "geometry": {
+    "gripper": "arm",
+    "hole_centre_local": [
+      0.0033,
+      0.0874,
+      0.0002
+    ],
+    "hole_inradius_m": 0.014785113255838856,
+    "hole_inradius_median_m": 0.01694903175581411,
+    "reach_m": 0.02313200461977851,
+    "grasp": "loop",
+    "pad_half_thickness_m": 0.003,
+    "grip_squeeze_m": 0.016,
+    "force_cap_n": 20.0,
+    "toy_height_m": 0.22072593300927407,
+    "hole_height_m": 0.19785359491255872,
+    "grip_z_m": 0.007,
+    "loop_z_m": 0.037929598167227865,
+    "seat_drop_m": 0.008785113255838856,
+    "rod_z_m": 0.2666387081683976,
+    "rod_free_y_m": 0.03,
+    "lift_m": 0.27585359491255873,
+    "slide_m": 0.07173801839412002,
+    "engagement_m": 0.041738018394120016,
+    "rod_radius_m": 0.006,
+    "seat_z_m": 0.2578535949125587,
+    "thread_z_m": 0.2628535949125587,
+    "thread_lift_m": 0.005,
+    "withdraw_z_m": 0.06,
+    "grip_centre_m": [
+      -0.1266613155167712,
+      0.0,
+      0.007
+    ],
+    "model_task_geometry": {
+      "grasp": "tail",
+      "reach_m": 0.021244557382969514,
+      "grip_squeeze_m": 0.016,
+      "force_cap_n": 20.0,
+      "hole_centre_local": [
+        0.0033,
+        0.0874,
+        0.0002
+      ],
+      "hole_inradius_m": 0.014785113255838856,
+      "rod_radius_m": 0.006,
+      "rod_z_m": 0.2666387081683976,
+      "rod_x_m": -0.1266613155167712,
+      "grip_centre_m": [
+        -0.1294911866025021,
+        -0.1728535949125587,
+        0.012
+      ],
+      "inner_particles": 94
+    },
+    "physics": "representations.mass_spring rod task scene with the transferred PhysTwin springs (run_phystwin_hang.transfer)",
+    "material_settings": {
+      "source": "/workspace/diagen/clawhauser-task/calibration-v4/phystwin/official/best_model.npz",
+      "checkpoint_sha256": "b9b37aa5920ef0b78dedf28ed132e6669c707ec3c2cd7af4b45284e69aa7a9bf",
+      "phystwin_revision": "81c718790a37e5e0102eb77af2c6edd34a9db25f",
+      "selected_epoch": 199,
+      "mean_calibration_mm": 1.2433272910366011,
+      "solver": "Newton-backed SolverMassSpring",
+      "particles": 1207,
+      "object_springs": 19269,
+      "removed_controller_springs": 8,
+      "rest_geometry": "source rest geometry with the checkpoint node identities and spring tangent stiffness",
+      "max_rest_length_change_percent": 20.694953593106714,
+      "mass_scale": 0.00010361682635608732,
+      "source_dashpot_damping": 53.863080799866005,
+      "stiffness_n_m_range": [
+        0.7276678085327148,
+        3021.364990234375
+      ],
+      "small_displacement_explicit_stability_bound": 0.25441706675716946,
+      "task_jaw_force_n": 20.0,
+      "render_triangles": 1305,
+      "embodiment": "Franka Panda + Franka hand (arm_gripper_panda.py)",
+      "model_fixes": "ms-panda/simpact-panda/ms_patch.py: per-part mass and nn contact radius; springs unchanged",
+      "part_mass": true,
+      "radius_mode": "nn",
+      "mass_kg_by_part": [
+        0.018280356380273588,
+        0.10477871491457336,
+        0.0020064351465407526
+      ],
+      "contact_radius_m_range": [
+        0.001500000013038516,
+        0.004999999888241291
+      ],
+      "verified_in_live_solver": true
+    },
+    "rod_free_end_world_m": [
+      0.4733386844832288,
+      0.03,
+      1.0166387081683976
+    ],
+    "rod_axis_world": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "rod_length_m": 0.12,
+    "rest_surface_z_world_m": 0.7549999998882413,
+    "weight_n": 1.2268926181900133,
+    "finger_force_tolerance": 0.5,
+    "target_kind": "ring threaded onto rod; rod-supported after release, clear of table",
+    "pose_interpolation": "TCP endpoints in world metres; pad midpoint follows a straight line while wrist rotates",
+    "arrangement": {
+      "control_hz": 60,
+      "substeps": 8,
+      "gravity": -9.81,
+      "use_cuda_graph": true,
+      "backends": [
+        [
+          "articulated",
+          {
+            "solver": "mujoco",
+            "params": [],
+            "substeps": 1
+          }
+        ],
+        [
+          "rigid",
+          {
+            "solver": "mujoco",
+            "params": [],
+            "substeps": 1
+          }
+        ],
+        [
+          "mass_spring",
+          {
+            "solver": "mass_spring",
+            "params": [
+              [
+                "collide_object_elas",
+                0.7
+              ],
+              [
+                "collide_object_fric",
+                0.3
+              ],
+              [
+                "collision_dist",
+                0.003
+              ],
+              [
+                "contact_mu",
+                0.9
+              ],
+              [
+                "drag",
+                3
+              ],
+              [
+                "inner_substeps",
+                150
+              ],
+              [
+                "rest_exclusion",
+                0.006
+              ],
+              [
+                "self_collision",
+                false
+              ]
+            ],
+            "substeps": 1
+          }
+        ],
+        [
+          "*",
+          {
+            "solver": "mujoco",
+            "params": [],
+            "substeps": 1
+          }
+        ]
+      ],
+      "coupling": {
+        "method": "proxy",
+        "params": [
+          [
+            "mass_scale",
+            1000.0
+          ]
+        ]
+      },
+      "collision": {
+        "soft_contact_margin": 0.004,
+        "full_surface_contact": false,
+        "force_sdf": false,
+        "rigid_gap": null,
+        "contact_ke": null,
+        "contact_kd": null,
+        "rigid_contact_max": 0,
+        "collide_every": 1,
+        "contact_matching": "disabled",
+        "broad_phase": "explicit"
+      },
+      "overrides": []
+    },
+    "max_aperture_m": 0.079,
+    "pad_size_tool_xyz_m": [
+      0.0105,
+      0.004,
+      0.04
+    ],
+    "close_axis_tool": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "finger_effort_limit_n": 20.0,
+    "quaternion_order": "xyzw",
+    "action_frame": "world",
+    "width_convention": "total jaw opening in metres",
+    "surface_origin_world_m": [
+      0.6,
+      0.0,
+      0.75
+    ],
+    "common_initial_tcp_world_m": [
+      0.47,
+      0.0,
+      1.0
+    ],
+    "common_initial_quaternion_xyzw": [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "grip_centre_frame": "work_surface, nominal before initial settling",
+    "nominal_grip_centre_world_m": [
+      0.4733386844832288,
+      0.0,
+      0.757
+    ],
+    "tcp_for_pads_offset_world_m": [
+      0.0,
+      0.0,
+      0.0033
+    ],
+    "grasp_reference_note": "Choose a loop or tail pickup; final success still requires hanging by the loop. For a downward grasp add the selected nominal pad center, its matching settled_part_shifts_m and tcp_for_pads_offset_world_m. Moves and holds maintain the previous commanded jaw opening; only an explicit gripper_control changes it.",
+    "pad_midpoint_offset_tool_m": [
+      0.0,
+      0.0,
+      0.0033
+    ],
+    "grasp_candidates": {
+      "loop": {
+        "part_id": 2,
+        "nominal_pad_center_world_m": [
+          0.4733386844832288,
+          0.0,
+          0.757
+        ],
+        "outer_width_m": 0.04626400923955702
+      },
+      "tail": {
+        "part_id": 0,
+        "nominal_pad_center_world_m": [
+          0.47050881339749784,
+          -0.1728535949125587,
+          0.757
+        ],
+        "outer_width_m": 0.04248911476593903
+      }
+    },
+    "representation": "mass_spring",
+    "toy_contact_radius_m": 0.004999999888241291,
+    "success_gate": "Success is measured from particle positions with the same gates for every object representation: the toy's lowest point rose >=0.03 m; throughout the final 0.5 s the hole contour has |rod_axis_winding| >=0.5, minimum_hole_engagement_m >=0.010 and maximum_hole_engagement_m <= rod_length_m, and loop_center_world_m is within 0.010 m of the rod in x; the jaws are >=0.060 m open and finger_proximity_particles is 0; the whole toy is >=0.020 m above the table; the centroid drifts <=0.003 m at <=0.01 m/s; and the representation's own integrity check passes."
+  },
+  "camera": {
+    "eye": [
+      1.02,
+      -0.36,
+      1.14
+    ],
+    "look_at": [
+      0.46,
+      0.06,
+      0.93
+    ],
+    "fov_y_deg": 45.0,
+    "width": 960,
+    "height": 540
+  },
+  "arm": {
+    "mount_surface_frame_xyz_xyzw": [
+      -0.5,
+      -0.1,
+      0.0,
+      0.0,
+      0.0,
+      0.08715574274765817,
+      0.9961946980917455
+    ],
+    "base_body_world_xyz_xyzw": [
+      0.10000000149011612,
+      -0.10000000149011612,
+      0.75,
+      0.0,
+      0.0,
+      0.08715574443340302,
+      0.9961947202682495
+    ],
+    "link6_body_world_xyz_xyzw": null,
+    "arm_coords": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "tcp_body": "link6",
+    "tcp_offset_m": [
+      0.0,
+      0.0,
+      0.005
+    ],
+    "grasp_quat_xyzw": [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "close_axis_tool": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "finger_effort_limit_n": 20.0,
+    "open_half_gap_m": 0.0395
+  },
+  "bodies_world_xyz_xyzw": {
+    "base/worldbody/robot0_base": [
+      0.10000000149011612,
+      -0.10000000149011612,
+      0.75,
+      0.0,
+      0.0,
+      0.08715574443340302,
+      0.9961947202682495
+    ],
+    "base/worldbody/robot0_base/robot0_link0": [
+      0.10000000149011612,
+      -0.10000000149011612,
+      0.75,
+      0.0,
+      0.0,
+      0.08715574443340302,
+      0.9961947202682495
+    ],
+    "base/worldbody/robot0_base/robot0_link0/robot0_link1": [
+      0.10000000149011612,
+      -0.10000000149011612,
+      1.0830000638961792,
+      0.0,
+      0.0,
+      0.08715574443340302,
+      0.9961947202682495
+    ],
+    "base/worldbody/robot0_base/robot0_link0/robot0_link1/robot0_link2": [
+      0.10000000149011612,
+      -0.10000000149011612,
+      1.0830000638961792,
+      -0.7070648074150085,
+      0.0077131870202720165,
+      0.13037653267383575,
+      0.6949835419654846
+    ],
+    "base/worldbody/robot0_base/robot0_link0/robot0_link1/robot0_link2/robot0_link3": [
+      0.16071200370788574,
+      -0.08929494023323059,
+      1.3929283618927002,
+      -0.008542743511497974,
+      0.09764419496059418,
+      0.08673610538244247,
+      0.9913981556892395
+    ],
+    "base/worldbody/robot0_base/robot0_link0/robot0_link1/robot0_link2/robot0_link3/robot0_link4": [
+      0.24039775133132935,
+      -0.07524420320987701,
+      1.3768333196640015,
+      0.05394097417593002,
+      0.7050468921661377,
+      -0.684968888759613,
+      0.17555159330368042
+    ],
+    "base/worldbody/robot0_base/robot0_link0/robot0_link1/robot0_link2/robot0_link3/robot0_link4/robot0_link5": [
+      0.4388904869556427,
+      -0.0402439720928669,
+      1.0397303104400635,
+      -0.08599172532558441,
+      0.9828900098800659,
+      0.014197309501469135,
+      0.16227582097053528
+    ],
+    "base/worldbody/robot0_base/robot0_link0/robot0_link1/robot0_link2/robot0_link3/robot0_link4/robot0_link5/robot0_link6": [
+      0.4388904869556427,
+      -0.0402439720928669,
+      1.0397303104400635,
+      0.7069104313850403,
+      0.016715742647647858,
+      0.10629189759492874,
+      0.6990734934806824
+    ],
+    "base/worldbody/robot0_base/robot0_link0/robot0_link1/robot0_link2/robot0_link3/robot0_link4/robot0_link5/robot0_link6/robot0_link7": [
+      0.5248537063598633,
+      -0.025086399167776108,
+      1.0508980751037598,
+      0.9517897367477417,
+      -0.30009815096855164,
+      0.05639783293008804,
+      -0.02935888059437275
+    ],
+    "base/worldbody/robot0_base/robot0_link0/robot0_link1/robot0_link2/robot0_link3/robot0_link4/robot0_link5/robot0_link6/robot0_link7/robot0_right_hand": [
+      0.538163959980011,
+      -0.022739438340067863,
+      0.945259153842926,
+      0.994161069393158,
+      0.0872245579957962,
+      0.06334137916564941,
+      -0.005525956861674786
+    ],
+    "base/worldbody/robot0_base/robot0_link0/robot0_link1/robot0_link2/robot0_link3/robot0_link4/robot0_link5/robot0_link6/robot0_link7/robot0_right_hand/gripper0_right_gripper": [
+      0.538163959980011,
+      -0.022739438340067863,
+      0.945259153842926,
+      0.6413016319274902,
+      0.7646559476852417,
+      0.0486966110765934,
+      0.040881719440221786
+    ],
+    "base/worldbody/robot0_base/robot0_link0/robot0_link1/robot0_link2/robot0_link3/robot0_link4/robot0_link5/robot0_link6/robot0_link7/robot0_right_hand/gripper0_right_gripper/gripper0_eef": [
+      0.5502869486808777,
+      -0.020601822063326836,
+      0.8490434288978577,
+      0.6413023471832275,
+      0.7646567821502686,
+      0.04869666323065758,
+      0.04088176414370537
+    ],
+    "base/worldbody/robot0_base/robot0_link0/robot0_link1/robot0_link2/robot0_link3/robot0_link4/robot0_link5/robot0_link6/robot0_link7/robot0_right_hand/gripper0_right_gripper/gripper0_leftfinger": [
+      0.5447129011154175,
+      -0.021584685891866684,
+      0.8932828307151794,
+      0.9941632151603699,
+      0.08722477406263351,
+      0.06334151327610016,
+      -0.005525968968868256
+    ],
+    "base/worldbody/robot0_base/robot0_link0/robot0_link1/robot0_link2/robot0_link3/robot0_link4/robot0_link5/robot0_link6/robot0_link7/robot0_right_hand/gripper0_right_gripper/gripper0_leftfinger/gripper0_finger_joint1_tip": [
+      0.5531919002532959,
+      -0.028720756992697716,
+      0.8377361297607422,
+      0.9941642880439758,
+      0.08722487092018127,
+      0.06334158033132553,
+      -0.005525975022464991
+    ],
+    "base/worldbody/robot0_base/robot0_link0/robot0_link1/robot0_link2/robot0_link3/robot0_link4/robot0_link5/robot0_link6/robot0_link7/robot0_right_hand/gripper0_right_gripper/gripper0_rightfinger": [
+      0.5447129011154175,
+      -0.021584685891866684,
+      0.8932828307151794,
+      0.9941632151603699,
+      0.08722477406263351,
+      0.06334151327610016,
+      -0.005525968968868256
+    ],
+    "base/worldbody/robot0_base/robot0_link0/robot0_link1/robot0_link2/robot0_link3/robot0_link4/robot0_link5/robot0_link6/robot0_link7/robot0_right_hand/gripper0_right_gripper/gripper0_rightfinger/gripper0_finger_joint2_tip": [
+      0.5502316355705261,
+      -0.011980459094047546,
+      0.8377350568771362,
+      0.9941642880439758,
+      0.08722487092018127,
+      0.06334158033132553,
+      -0.005525975022464991
+    ]
+  },
+  "statics": [
+    {
+      "index": 0,
+      "key": "table",
+      "type": "BOX",
+      "transform_xyz_xyzw": [
+        0.6000000238418579,
+        0.0,
+        0.375,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        0.6200000047683716,
+        0.6499999761581421,
+        0.375
+      ]
+    },
+    {
+      "index": 1,
+      "key": "rod_base",
+      "type": "BOX",
+      "transform_xyz_xyzw": [
+        0.47333869338035583,
+        0.1599999964237213,
+        0.7559999823570251,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        0.029999999329447746,
+        0.029999999329447746,
+        0.006000000052154064
+      ]
+    },
+    {
+      "index": 2,
+      "key": "rod_foot",
+      "type": "MESH",
+      "transform_xyz_xyzw": [
+        0.47333869338035583,
+        0.1599999964237213,
+        0.75,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "index": 3,
+      "key": "rod_post",
+      "type": "CYLINDER",
+      "transform_xyz_xyzw": [
+        0.47333869338035583,
+        0.1599999964237213,
+        0.8833193778991699,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        0.009999999776482582,
+        0.13331934809684753,
+        0.0
+      ]
+    },
+    {
+      "index": 4,
+      "key": "rod_elbow",
+      "type": "SPHERE",
+      "transform_xyz_xyzw": [
+        0.47333869338035583,
+        0.1599999964237213,
+        1.0166387557983398,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        0.009999999776482582,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 5,
+      "key": "rod",
+      "type": "CYLINDER",
+      "transform_xyz_xyzw": [
+        0.47333869338035583,
+        0.09000000357627869,
+        1.0166387557983398,
+        -0.7071067690849304,
+        0.0,
+        0.0,
+        0.7071067690849304
+      ],
+      "scale": [
+        0.006000000052154064,
+        0.05999999865889549,
+        0.0
+      ]
+    },
+    {
+      "index": 77,
+      "key": "ground_plane",
+      "type": "PLANE",
+      "transform_xyz_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "table_top_z_m": 0.75,
+  "rod": {
+    "free_end_world_m": [
+      0.4733386844832288,
+      0.03,
+      1.0166387081683976
+    ],
+    "axis_world": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "length_m": 0.12,
+    "radius_m": 0.006,
+    "post_y_surface_m": 0.16,
+    "post_radius_m": 0.01
+  },
+  "toy": {
+    "source_asset": "/workspace/diagen/clawhauser-task/simpact/part-aware-sim-control/examples/10_heterogeneous/assets/clawhauser",
+    "source_sha256": {},
+    "rotation_world_from_source": [
+      [
+        1.0000000000000002,
+        2.872175929040258e-09,
+        -1.3813329845566318e-08
+      ],
+      [
+        -2.8721757494784632e-09,
+        1.0,
+        2.6777401380668017e-09
+      ],
+      [
+        1.3813329856204587e-08,
+        -2.677740091282645e-09,
+        1.0
+      ]
+    ],
+    "translation_world_m": [
+      0.46999999834724504,
+      -0.08738324057234244,
+      0.7926857469397813
+    ],
+    "particle_fit_max_m": 4.09804140551334e-08,
+    "particle_fit_rms_m": 2.0333233146427776e-08,
+    "built_particle_min_z_m": 0.7560000419616699,
+    "source_vertex_count": 1840,
+    "world_vertex_min_z_m": 0.7560000232498735,
+    "hole_centre_local_m": [
+      0.0033386844832288052,
+      0.08738324035552135,
+      0.0002438743558398477
+    ],
+    "loop_ids": [
+      50,
+      51,
+      54,
+      56,
+      58,
+      59,
+      60,
+      62,
+      63,
+      64,
+      67,
+      69,
+      70,
+      73,
+      74,
+      76,
+      77,
+      79,
+      81,
+      82,
+      92,
+      95,
+      96,
+      98,
+      100,
+      101,
+      105,
+      106,
+      107,
+      112,
+      113,
+      114,
+      117,
+      118,
+      119,
+      122,
+      129,
+      131,
+      133,
+      136,
+      139,
+      142,
+      144,
+      148,
+      154,
+      158,
+      162,
+      164,
+      165,
+      166,
+      168,
+      171,
+      176,
+      179,
+      183,
+      185,
+      188,
+      192,
+      198,
+      199,
+      201,
+      205,
+      206,
+      208,
+      210,
+      211,
+      212,
+      214,
+      216,
+      218,
+      221,
+      223,
+      226,
+      231,
+      232,
+      233,
+      237,
+      238,
+      242,
+      243,
+      249,
+      250,
+      251,
+      255,
+      258,
+      259,
+      260,
+      261,
+      263,
+      264,
+      266,
+      267,
+      268,
+      269,
+      272,
+      277,
+      279,
+      281,
+      283,
+      290,
+      293,
+      294,
+      297,
+      298,
+      299,
+      301,
+      303,
+      306,
+      311,
+      314,
+      315,
+      317,
+      318,
+      319,
+      324,
+      329,
+      330,
+      331,
+      332,
+      334,
+      337,
+      339,
+      344,
+      347,
+      348,
+      355,
+      357,
+      358,
+      359,
+      362,
+      363,
+      364,
+      366,
+      368,
+      369,
+      373,
+      374,
+      376,
+      378,
+      380,
+      382,
+      383,
+      384,
+      386,
+      387,
+      388,
+      392,
+      393,
+      394,
+      395,
+      396,
+      400,
+      401,
+      405,
+      410,
+      411,
+      412,
+      413,
+      416,
+      422,
+      423,
+      426,
+      429,
+      430,
+      432,
+      434,
+      438,
+      443,
+      444,
+      446,
+      452,
+      455,
+      458,
+      459,
+      464,
+      465,
+      466,
+      467,
+      469,
+      470,
+      475,
+      479,
+      481,
+      483,
+      487,
+      491,
+      495,
+      499,
+      500,
+      501,
+      504,
+      509,
+      512,
+      517,
+      519,
+      520,
+      521,
+      523,
+      524,
+      525,
+      526,
+      528,
+      531,
+      533,
+      535,
+      539,
+      541,
+      543,
+      547,
+      549,
+      551,
+      555,
+      556,
+      557,
+      558,
+      561,
+      565,
+      567,
+      577,
+      578,
+      579,
+      580,
+      581,
+      582,
+      585,
+      586,
+      587,
+      588,
+      589,
+      591,
+      592,
+      593,
+      595,
+      596,
+      597,
+      600,
+      603,
+      604,
+      605,
+      679,
+      685,
+      692,
+      719,
+      722,
+      727,
+      728,
+      744,
+      748,
+      756,
+      762,
+      763,
+      784,
+      785,
+      790,
+      792,
+      794,
+      795,
+      796,
+      797,
+      800,
+      801,
+      802,
+      806,
+      808,
+      811,
+      819,
+      1012,
+      1014,
+      1015,
+      1016,
+      1019,
+      1021,
+      1022,
+      1023,
+      1025,
+      1026,
+      1027,
+      1028,
+      1029,
+      1030,
+      1032,
+      1035,
+      1036,
+      1037,
+      1040,
+      1041,
+      1042,
+      1043,
+      1045,
+      1046,
+      1047,
+      1048,
+      1049,
+      1052,
+      1053,
+      1054,
+      1058,
+      1060,
+      1061,
+      1073,
+      1079,
+      1081,
+      1082,
+      1083,
+      1086,
+      1091,
+      1094,
+      1095,
+      1097,
+      1098,
+      1101,
+      1105,
+      1112,
+      1118,
+      1119,
+      1121,
+      1122,
+      1123,
+      1124,
+      1129,
+      1130,
+      1131,
+      1136,
+      1137,
+      1140,
+      1143,
+      1148,
+      1150,
+      1151,
+      1155,
+      1157,
+      1159,
+      1161,
+      1162,
+      1165,
+      1168,
+      1170,
+      1171,
+      1175,
+      1176,
+      1181,
+      1183,
+      1184,
+      1186,
+      1194,
+      1195,
+      1199,
+      1200,
+      1202,
+      1204,
+      1207,
+      1210,
+      1215,
+      1220,
+      1224,
+      1227,
+      1229,
+      1230,
+      1235,
+      1237,
+      1239,
+      1248,
+      1249,
+      1250,
+      1259,
+      1260,
+      1266,
+      1267,
+      1268,
+      1269,
+      1270,
+      1271,
+      1272,
+      1275,
+      1288,
+      1289,
+      1293,
+      1296,
+      1298,
+      1299,
+      1300,
+      1303,
+      1307,
+      1312,
+      1316,
+      1319,
+      1320,
+      1323,
+      1325,
+      1328,
+      1334,
+      1335,
+      1339,
+      1340,
+      1342,
+      1343,
+      1346,
+      1348,
+      1351,
+      1353,
+      1355,
+      1356,
+      1379,
+      1383,
+      1384,
+      1386,
+      1387,
+      1389,
+      1390,
+      1395,
+      1398,
+      1399,
+      1401,
+      1402,
+      1403,
+      1404,
+      1406,
+      1408,
+      1409,
+      1412,
+      1415,
+      1418,
+      1419,
+      1420,
+      1423,
+      1426,
+      1430,
+      1436,
+      1437,
+      1438,
+      1442,
+      1453,
+      1456,
+      1457,
+      1460,
+      1462,
+      1464,
+      1465,
+      1470,
+      1471,
+      1474,
+      1476,
+      1486,
+      1487,
+      1489,
+      1493,
+      1499,
+      1501,
+      1504,
+      1509,
+      1512,
+      1518,
+      1519,
+      1522,
+      1524,
+      1529,
+      1534,
+      1537,
+      1541,
+      1543,
+      1546,
+      1548,
+      1549,
+      1554,
+      1555,
+      1556,
+      1559,
+      1564,
+      1568,
+      1572,
+      1573,
+      1575,
+      1576,
+      1577,
+      1578,
+      1581,
+      1582,
+      1587,
+      1589,
+      1597,
+      1600,
+      1605,
+      1609,
+      1617,
+      1620,
+      1621,
+      1622,
+      1626,
+      1627,
+      1632,
+      1639,
+      1641,
+      1644,
+      1649,
+      1650,
+      1653,
+      1654,
+      1655,
+      1656,
+      1657,
+      1658,
+      1659,
+      1660,
+      1661,
+      1663,
+      1665,
+      1666,
+      1667,
+      1670,
+      1671,
+      1672,
+      1678,
+      1687,
+      1688,
+      1692,
+      1694,
+      1696,
+      1697,
+      1699,
+      1700,
+      1702,
+      1705,
+      1709,
+      1712,
+      1716,
+      1718,
+      1720,
+      1722,
+      1723,
+      1724,
+      1726,
+      1728,
+      1732,
+      1734,
+      1737,
+      1738,
+      1739,
+      1742,
+      1745,
+      1746,
+      1747,
+      1748,
+      1750,
+      1751,
+      1755,
+      1757,
+      1760,
+      1762,
+      1764,
+      1765,
+      1766,
+      1767,
+      1768,
+      1770,
+      1771,
+      1772,
+      1775,
+      1776,
+      1778,
+      1783,
+      1784,
+      1786,
+      1787,
+      1788,
+      1789,
+      1791,
+      1792,
+      1794,
+      1796,
+      1797,
+      1798,
+      1799,
+      1800,
+      1801,
+      1802,
+      1803,
+      1804,
+      1807,
+      1808,
+      1810,
+      1813,
+      1814,
+      1816,
+      1818,
+      1820,
+      1821,
+      1822,
+      1825,
+      1826,
+      1827,
+      1828,
+      1830,
+      1831,
+      1832,
+      1833,
+      1834,
+      1835,
+      1836,
+      1837,
+      1838,
+      1839
+    ],
+    "inner_ids": [
+      82,
+      105,
+      106,
+      107,
+      113,
+      114,
+      117,
+      118,
+      129,
+      131,
+      133,
+      136,
+      139,
+      142,
+      148,
+      154,
+      164,
+      165,
+      166,
+      168,
+      183,
+      188,
+      192,
+      216,
+      232,
+      249,
+      259,
+      261,
+      266,
+      268,
+      279,
+      303,
+      317,
+      324,
+      329,
+      331,
+      339,
+      355,
+      369,
+      373,
+      386,
+      392,
+      393,
+      401,
+      410,
+      432,
+      434,
+      444,
+      446,
+      452,
+      459,
+      466,
+      470,
+      479,
+      487,
+      495,
+      500,
+      501,
+      504,
+      512,
+      519,
+      521,
+      523,
+      525,
+      528,
+      531,
+      533,
+      543,
+      547,
+      549,
+      555,
+      556,
+      557,
+      561,
+      578,
+      581,
+      582,
+      679,
+      790,
+      819,
+      1012,
+      1014,
+      1016,
+      1021,
+      1022,
+      1025,
+      1030,
+      1043,
+      1054,
+      1094,
+      1098,
+      1118,
+      1123,
+      1143,
+      1150,
+      1157,
+      1162,
+      1168,
+      1202,
+      1237,
+      1248,
+      1259,
+      1266,
+      1289,
+      1319,
+      1334,
+      1339,
+      1353,
+      1403,
+      1409,
+      1419,
+      1437,
+      1493,
+      1504,
+      1537,
+      1543,
+      1546,
+      1556,
+      1564,
+      1587,
+      1605,
+      1622,
+      1657,
+      1659,
+      1661,
+      1671,
+      1700,
+      1712,
+      1716,
+      1726,
+      1732,
+      1739,
+      1746,
+      1750,
+      1755,
+      1767,
+      1768,
+      1788,
+      1791,
+      1799,
+      1802,
+      1803,
+      1808,
+      1832,
+      1834,
+      1835,
+      1837
+    ],
+    "contour_groups": [
+      [
+        105,
+        107,
+        1755
+      ],
+      [
+        118,
+        1791
+      ],
+      [
+        82,
+        1098,
+        1799
+      ],
+      [
+        117,
+        136,
+        1716
+      ],
+      [
+        139,
+        1712
+      ],
+      [
+        131,
+        1014
+      ],
+      [
+        165,
+        166,
+        1012
+      ],
+      [
+        1022,
+        1054,
+        1123
+      ],
+      [
+        1021,
+        1025
+      ],
+      [
+        183,
+        188,
+        192
+      ],
+      [
+        1094,
+        1118,
+        1143,
+        1289,
+        1537
+      ],
+      [
+        1016,
+        1319,
+        1587
+      ],
+      [
+        819,
+        1030,
+        1353
+      ],
+      [
+        249
+      ],
+      [
+        268
+      ],
+      [
+        303,
+        1659,
+        1808
+      ],
+      [
+        317,
+        324
+      ],
+      [
+        329,
+        339
+      ],
+      [
+        355
+      ],
+      [
+        369,
+        1803
+      ],
+      [
+        393
+      ],
+      [
+        401,
+        1266
+      ],
+      [
+        1802
+      ],
+      [
+        1739
+      ],
+      [
+        444,
+        446
+      ],
+      [
+        466
+      ],
+      [
+        504,
+        1419
+      ],
+      [
+        495
+      ],
+      [
+        487
+      ],
+      [
+        1259,
+        1746
+      ],
+      [
+        512
+      ],
+      [
+        578,
+        582
+      ],
+      [
+        528
+      ],
+      [
+        547,
+        555,
+        556
+      ],
+      [
+        581,
+        1437,
+        1556
+      ],
+      [
+        557,
+        1409,
+        1493
+      ],
+      [
+        549,
+        1168
+      ],
+      [
+        543,
+        1832
+      ],
+      [
+        561,
+        1661
+      ],
+      [
+        531,
+        1750
+      ],
+      [
+        533
+      ],
+      [
+        521
+      ],
+      [
+        523,
+        1768
+      ],
+      [
+        500,
+        501
+      ],
+      [
+        525,
+        1150
+      ],
+      [
+        519,
+        1700,
+        1835,
+        1837
+      ],
+      [
+        470,
+        479,
+        1403
+      ],
+      [
+        459
+      ],
+      [
+        452,
+        1834
+      ],
+      [
+        432,
+        434
+      ],
+      [
+        410,
+        1622
+      ],
+      [
+        392
+      ],
+      [
+        373,
+        386,
+        1788
+      ],
+      [
+        1767
+      ],
+      [
+        1339,
+        1657
+      ],
+      [
+        331,
+        1732
+      ],
+      [
+        279,
+        1162
+      ],
+      [
+        266
+      ],
+      [
+        259,
+        261
+      ],
+      [
+        232
+      ],
+      [
+        216,
+        1671
+      ],
+      [
+        154,
+        168
+      ],
+      [
+        679,
+        1202,
+        1248
+      ],
+      [
+        1237,
+        1546,
+        1605
+      ],
+      [
+        142,
+        148
+      ],
+      [
+        164
+      ],
+      [
+        133,
+        1564
+      ],
+      [
+        129
+      ],
+      [
+        113,
+        1504
+      ],
+      [
+        1543
+      ],
+      [
+        106,
+        114,
+        1334,
+        1726
+      ],
+      [
+        790,
+        1043,
+        1157
+      ]
+    ],
+    "model_radius_m": 0.004999999888241291,
+    "model_mass_kg": 0.1250655064413877
+  },
+  "gate": {
+    "definition": "unified_geometric_v1",
+    "touch_m": 0.001,
+    "loop_x_tolerance_m": 0.01,
+    "released_jaw_m": 0.06
+  }
+}

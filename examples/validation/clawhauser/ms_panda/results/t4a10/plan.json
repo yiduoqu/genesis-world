@@ -1,0 +1,145 @@
+{
+  "description": "Use the tail grasp so the hand stays above and away from the rod while the ring is threaded. Earlier rollouts lifted and released the toy, but winding stayed near zero: the hole was below or beside the rod during insertion, and the toy fell to the table. Tail rollout 008 brought the hole close in x and placed its contour within the rod length, but its measured hole center was about 0.038 m below the rod. This plan raises and centers the hole before it crosses the free tip, inserts along +y, lowers to transfer weight to the rod, then releases and withdraws. The spring model remained within its integrity limits in the prior rollouts.",
+  "action_sequence": [
+    {
+      "type": "move",
+      "delta_x": -0.000717,
+      "delta_y": -0.178456,
+      "delta_z": -0.06,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Approach the settled tail pickup with open jaws."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": -0.1797,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Place the pads at the settled tail grasp height."
+    },
+    {
+      "type": "gripper_control",
+      "width": 0.0265,
+      "reasoning": "Grip the tail within the 20 N finger limit."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.3697,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Lift well clear of the table and let the measured tail-grasp deformation develop before alignment."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0033,
+      "delta_z": -0.0033,
+      "delta_roll": -1.5708,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Turn the hole plane toward the rod axis while compensating the rotated pad offset."
+    },
+    {
+      "type": "move",
+      "delta_x": -0.0056,
+      "delta_y": 0.075,
+      "delta_z": 0.0911,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Stage the hole outside the free tip. The raised TCP compensates for the approximately 0.16 m measured drop from the tail grip to the turned hole."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Allow the ring to stop swinging before entry."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.045,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Pass the leading portion of the hole contour over the rod tip at rod height."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.04,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Move the entire inner contour inboard, targeting a hole center near y=0.075 m with margin from both rod ends."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": -0.008,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Lower the ring gently onto the rod to transfer the toy's weight before release."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Hold for load transfer with the jaws closed."
+    },
+    {
+      "type": "gripper_control",
+      "width": 0.079,
+      "reasoning": "Release the tail with jaws above the required 0.060 m opening."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": -0.12,
+      "delta_z": 0.07,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Withdraw the open hand from the toy and rod without pulling along the inserted ring."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Allow the released toy to settle while the hand remains clear."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Continue settling with the jaws open and no finger contact."
+    }
+  ]
+}

@@ -1,0 +1,2541 @@
+{
+  "schema_version": 1,
+  "index": 0,
+  "timestamp": "1796363604990646326",
+  "task": {
+    "name": "clawhauser_hang",
+    "cube_start": [
+      -0.13,
+      0.0
+    ],
+    "target_xy": [
+      0.02,
+      0.0
+    ],
+    "target_half": [
+      0.06,
+      0.1
+    ],
+    "cube_half": 0.02,
+    "minimum_lift": 0.03,
+    "settle_seconds": 2.0,
+    "initial_settle_seconds": 1.0,
+    "settle_window_seconds": 0.5,
+    "max_settled_speed": 0.01,
+    "max_settled_drift": 0.003,
+    "surface_tolerance": 0.002,
+    "max_table_penetration": 0.005,
+    "max_ik_error": 0.002,
+    "max_ik_orientation_error": 0.08726646259971647,
+    "minimum_hang_clearance": 0.02,
+    "minimum_rod_support_fraction": 0.9,
+    "minimum_rod_engagement": 0.01,
+    "max_contact_penetration": 0.0005
+  },
+  "geometry": {
+    "gripper": "arm",
+    "hole_centre_local": [
+      0.0033,
+      0.0874,
+      0.0002
+    ],
+    "hole_inradius_m": 0.014785113255838856,
+    "hole_inradius_median_m": 0.01694903175581411,
+    "reach_m": 0.02313200461977851,
+    "grasp": "loop",
+    "pad_half_thickness_m": 0.003,
+    "grip_squeeze_m": 0.016,
+    "force_cap_n": 20.0,
+    "toy_height_m": 0.22072593300927407,
+    "hole_height_m": 0.19785359491255872,
+    "grip_z_m": 0.007,
+    "loop_z_m": 0.037929598167227865,
+    "seat_drop_m": 0.008785113255838856,
+    "rod_z_m": 0.2666387081683976,
+    "rod_free_y_m": 0.03,
+    "lift_m": 0.27585359491255873,
+    "slide_m": 0.07173801839412002,
+    "engagement_m": 0.041738018394120016,
+    "rod_radius_m": 0.006,
+    "seat_z_m": 0.2578535949125587,
+    "thread_z_m": 0.2628535949125587,
+    "thread_lift_m": 0.005,
+    "withdraw_z_m": 0.06,
+    "grip_centre_m": [
+      -0.1266613155167712,
+      0.0,
+      0.007
+    ],
+    "model_task_geometry": {
+      "grasp": "tail",
+      "reach_m": 0.021244557382969514,
+      "grip_squeeze_m": 0.016,
+      "force_cap_n": 20.0,
+      "hole_centre_local": [
+        0.0033,
+        0.0874,
+        0.0002
+      ],
+      "hole_inradius_m": 0.014785113255838856,
+      "rod_radius_m": 0.006,
+      "rod_z_m": 0.2666387081683976,
+      "rod_x_m": -0.1266613155167712,
+      "grip_centre_m": [
+        -0.1294911866025021,
+        -0.1728535949125587,
+        0.012
+      ],
+      "inner_particles": 94
+    },
+    "physics": "representations.mass_spring rod task scene with the transferred PhysTwin springs (run_phystwin_hang.transfer)",
+    "material_settings": {
+      "source": "/workspace/diagen/clawhauser-task/calibration-v4/phystwin/official/best_model.npz",
+      "checkpoint_sha256": "b9b37aa5920ef0b78dedf28ed132e6669c707ec3c2cd7af4b45284e69aa7a9bf",
+      "phystwin_revision": "81c718790a37e5e0102eb77af2c6edd34a9db25f",
+      "selected_epoch": 199,
+      "mean_calibration_mm": 1.2433272910366011,
+      "solver": "Newton-backed SolverMassSpring",
+      "particles": 1207,
+      "object_springs": 19269,
+      "removed_controller_springs": 8,
+      "rest_geometry": "source rest geometry with the checkpoint node identities and spring tangent stiffness",
+      "max_rest_length_change_percent": 20.694953593106714,
+      "mass_scale": 0.00010361682635608732,
+      "source_dashpot_damping": 53.863080799866005,
+      "stiffness_n_m_range": [
+        0.7276678085327148,
+        3021.364990234375
+      ],
+      "small_displacement_explicit_stability_bound": 0.25441706675716946,
+      "task_jaw_force_n": 20.0,
+      "render_triangles": 1305,
+      "embodiment": "Franka Panda + Franka hand (arm_gripper_panda.py)",
+      "model_fixes": "ms-panda/simpact-panda/ms_patch.py: per-part mass and nn contact radius; springs unchanged",
+      "part_mass": true,
+      "radius_mode": "nn",
+      "mass_kg_by_part": [
+        0.018280356380273588,
+        0.10477871491457336,
+        0.0020064351465407526
+      ],
+      "contact_radius_m_range": [
+        0.001500000013038516,
+        0.004999999888241291
+      ],
+      "verified_in_live_solver": true
+    },
+    "rod_free_end_world_m": [
+      0.4733386844832288,
+      0.03,
+      1.0166387081683976
+    ],
+    "rod_axis_world": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "rod_length_m": 0.12,
+    "rest_surface_z_world_m": 0.7549999998882413,
+    "weight_n": 1.2268926181900133,
+    "finger_force_tolerance": 0.5,
+    "target_kind": "ring threaded onto rod; rod-supported after release, clear of table",
+    "pose_interpolation": "TCP endpoints in world metres; pad midpoint follows a straight line while wrist rotates",
+    "arrangement": {
+      "control_hz": 60,
+      "substeps": 8,
+      "gravity": -9.81,
+      "use_cuda_graph": true,
+      "backends": [
+        [
+          "articulated",
+          {
+            "solver": "mujoco",
+            "params": [],
+            "substeps": 1
+          }
+        ],
+        [
+          "rigid",
+          {
+            "solver": "mujoco",
+            "params": [],
+            "substeps": 1
+          }
+        ],
+        [
+          "mass_spring",
+          {
+            "solver": "mass_spring",
+            "params": [
+              [
+                "collide_object_elas",
+                0.7
+              ],
+              [
+                "collide_object_fric",
+                0.3
+              ],
+              [
+                "collision_dist",
+                0.003
+              ],
+              [
+                "contact_mu",
+                0.9
+              ],
+              [
+                "drag",
+                3
+              ],
+              [
+                "inner_substeps",
+                150
+              ],
+              [
+                "rest_exclusion",
+                0.006
+              ],
+              [
+                "self_collision",
+                false
+              ]
+            ],
+            "substeps": 1
+          }
+        ],
+        [
+          "*",
+          {
+            "solver": "mujoco",
+            "params": [],
+            "substeps": 1
+          }
+        ]
+      ],
+      "coupling": {
+        "method": "proxy",
+        "params": [
+          [
+            "mass_scale",
+            1000.0
+          ]
+        ]
+      },
+      "collision": {
+        "soft_contact_margin": 0.004,
+        "full_surface_contact": false,
+        "force_sdf": false,
+        "rigid_gap": null,
+        "contact_ke": null,
+        "contact_kd": null,
+        "rigid_contact_max": 0,
+        "collide_every": 1,
+        "contact_matching": "disabled",
+        "broad_phase": "explicit"
+      },
+      "overrides": []
+    },
+    "max_aperture_m": 0.079,
+    "pad_size_tool_xyz_m": [
+      0.008,
+      0.016,
+      0.016
+    ],
+    "close_axis_tool": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "finger_effort_limit_n": 20.0,
+    "quaternion_order": "xyzw",
+    "action_frame": "world",
+    "width_convention": "total jaw opening in metres",
+    "surface_origin_world_m": [
+      0.6,
+      0.0,
+      0.75
+    ],
+    "common_initial_tcp_world_m": [
+      0.47,
+      0.0,
+      1.0
+    ],
+    "common_initial_quaternion_xyzw": [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "grip_centre_frame": "work_surface, nominal before initial settling",
+    "nominal_grip_centre_world_m": [
+      0.4733386844832288,
+      0.0,
+      0.757
+    ],
+    "tcp_for_pads_offset_world_m": [
+      0.0,
+      0.0,
+      0.0033
+    ],
+    "grasp_reference_note": "Choose a loop or tail pickup; final success still requires hanging by the loop. For a downward grasp add the selected nominal pad center, its matching settled_part_shifts_m and tcp_for_pads_offset_world_m. Moves and holds maintain the previous commanded jaw opening; only an explicit gripper_control changes it.",
+    "pad_midpoint_offset_tool_m": [
+      0.0,
+      0.0,
+      0.0033
+    ],
+    "grasp_candidates": {
+      "loop": {
+        "part_id": 2,
+        "nominal_pad_center_world_m": [
+          0.4733386844832288,
+          0.0,
+          0.757
+        ],
+        "outer_width_m": 0.04626400923955702
+      },
+      "tail": {
+        "part_id": 0,
+        "nominal_pad_center_world_m": [
+          0.47050881339749784,
+          -0.1728535949125587,
+          0.757
+        ],
+        "outer_width_m": 0.04248911476593903
+      }
+    },
+    "representation": "mass_spring",
+    "toy_contact_radius_m": 0.004999999888241291,
+    "success_gate": "Success is measured from particle positions with the same gates for every object representation: the toy's lowest point rose >=0.03 m; throughout the final 0.5 s the hole contour has |rod_axis_winding| >=0.5, minimum_hole_engagement_m >=0.010 and maximum_hole_engagement_m <= rod_length_m, and loop_center_world_m is within 0.010 m of the rod in x; the jaws are >=0.060 m open and finger_proximity_particles is 0; the whole toy is >=0.020 m above the table; the centroid drifts <=0.003 m at <=0.01 m/s; and the representation's own integrity check passes.",
+    "embodiment": "Franka Panda, 7-DOF arm with the Franka hand (RoboSimStudio panda, robosuite export)",
+    "arm_mount_world_m": [
+      0.09999999999999998,
+      -0.1,
+      0.75
+    ],
+    "arm_mount_quaternion_xyzw": [
+      0.0,
+      0.0,
+      0.08715574274765817,
+      0.9961946980917455
+    ],
+    "pad_extent_along_approach_from_tcp_m": [
+      -0.0044,
+      0.0116
+    ],
+    "finger_tip_below_tcp_m": 0.0093,
+    "hand_body_bottom_above_tcp_m": 0.031,
+    "hand_body_half_extent_along_jaw_and_across_m": [
+      0.102,
+      0.032
+    ]
+  },
+  "privileged_simulation_state": true,
+  "revisions": {
+    "controller": "29bc158433bce12f864e9eecdcf5661ab4712cf2",
+    "newton": "f46f596d089da8e762b847e69d3ee2f05f1b1360"
+  },
+  "controller_has_local_changes": true,
+  "plan": {
+    "description": "Use the tail grasp so the hand stays above and away from the rod while the ring is threaded. Earlier rollouts lifted and released the toy, but winding stayed near zero: the hole was below or beside the rod during insertion, and the toy fell to the table. Tail rollout 008 brought the hole close in x and placed its contour within the rod length, but its measured hole center was about 0.038 m below the rod. This plan raises and centers the hole before it crosses the free tip, inserts along +y, lowers to transfer weight to the rod, then releases and withdraws. The spring model remained within its integrity limits in the prior rollouts.",
+    "action_sequence": [
+      {
+        "type": "move",
+        "delta_x": -0.000717,
+        "delta_y": -0.178456,
+        "delta_z": -0.06,
+        "delta_roll": 0.0,
+        "delta_pitch": 0.0,
+        "delta_yaw": 0.0,
+        "reasoning": "Approach the settled tail pickup with open jaws."
+      },
+      {
+        "type": "move",
+        "delta_x": 0.0,
+        "delta_y": 0.0,
+        "delta_z": -0.1797,
+        "delta_roll": 0.0,
+        "delta_pitch": 0.0,
+        "delta_yaw": 0.0,
+        "reasoning": "Place the pads at the settled tail grasp height."
+      },
+      {
+        "type": "gripper_control",
+        "width": 0.0265,
+        "reasoning": "Grip the tail within the 20 N finger limit."
+      },
+      {
+        "type": "move",
+        "delta_x": 0.0,
+        "delta_y": 0.0,
+        "delta_z": 0.3697,
+        "delta_roll": 0.0,
+        "delta_pitch": 0.0,
+        "delta_yaw": 0.0,
+        "reasoning": "Lift well clear of the table and let the measured tail-grasp deformation develop before alignment."
+      },
+      {
+        "type": "move",
+        "delta_x": 0.0,
+        "delta_y": 0.0033,
+        "delta_z": -0.0033,
+        "delta_roll": -1.5708,
+        "delta_pitch": 0.0,
+        "delta_yaw": 0.0,
+        "reasoning": "Turn the hole plane toward the rod axis while compensating the rotated pad offset."
+      },
+      {
+        "type": "move",
+        "delta_x": -0.0056,
+        "delta_y": 0.075,
+        "delta_z": 0.0911,
+        "delta_roll": 0.0,
+        "delta_pitch": 0.0,
+        "delta_yaw": 0.0,
+        "reasoning": "Stage the hole outside the free tip. The raised TCP compensates for the approximately 0.16 m measured drop from the tail grip to the turned hole."
+      },
+      {
+        "type": "move",
+        "delta_x": 0.0,
+        "delta_y": 0.0,
+        "delta_z": 0.0,
+        "delta_roll": 0.0,
+        "delta_pitch": 0.0,
+        "delta_yaw": 0.0,
+        "reasoning": "Allow the ring to stop swinging before entry."
+      },
+      {
+        "type": "move",
+        "delta_x": 0.0,
+        "delta_y": 0.045,
+        "delta_z": 0.0,
+        "delta_roll": 0.0,
+        "delta_pitch": 0.0,
+        "delta_yaw": 0.0,
+        "reasoning": "Pass the leading portion of the hole contour over the rod tip at rod height."
+      },
+      {
+        "type": "move",
+        "delta_x": 0.0,
+        "delta_y": 0.04,
+        "delta_z": 0.0,
+        "delta_roll": 0.0,
+        "delta_pitch": 0.0,
+        "delta_yaw": 0.0,
+        "reasoning": "Move the entire inner contour inboard, targeting a hole center near y=0.075 m with margin from both rod ends."
+      },
+      {
+        "type": "move",
+        "delta_x": 0.0,
+        "delta_y": 0.0,
+        "delta_z": -0.008,
+        "delta_roll": 0.0,
+        "delta_pitch": 0.0,
+        "delta_yaw": 0.0,
+        "reasoning": "Lower the ring gently onto the rod to transfer the toy's weight before release."
+      },
+      {
+        "type": "move",
+        "delta_x": 0.0,
+        "delta_y": 0.0,
+        "delta_z": 0.0,
+        "delta_roll": 0.0,
+        "delta_pitch": 0.0,
+        "delta_yaw": 0.0,
+        "reasoning": "Hold for load transfer with the jaws closed."
+      },
+      {
+        "type": "gripper_control",
+        "width": 0.079,
+        "reasoning": "Release the tail with jaws above the required 0.060 m opening."
+      },
+      {
+        "type": "move",
+        "delta_x": 0.0,
+        "delta_y": -0.12,
+        "delta_z": 0.07,
+        "delta_roll": 0.0,
+        "delta_pitch": 0.0,
+        "delta_yaw": 0.0,
+        "reasoning": "Withdraw the open hand from the toy and rod without pulling along the inserted ring."
+      },
+      {
+        "type": "move",
+        "delta_x": 0.0,
+        "delta_y": 0.0,
+        "delta_z": 0.0,
+        "delta_roll": 0.0,
+        "delta_pitch": 0.0,
+        "delta_yaw": 0.0,
+        "reasoning": "Allow the released toy to settle while the hand remains clear."
+      },
+      {
+        "type": "move",
+        "delta_x": 0.0,
+        "delta_y": 0.0,
+        "delta_z": 0.0,
+        "delta_roll": 0.0,
+        "delta_pitch": 0.0,
+        "delta_yaw": 0.0,
+        "reasoning": "Continue settling with the jaws open and no finger contact."
+      }
+    ]
+  },
+  "executed_actions": [
+    {
+      "action_index": 0,
+      "delta": [
+        -0.000717,
+        -0.178456,
+        -0.06
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "width": null,
+      "duration": 3.1378981830111132,
+      "target_position_world_m": [
+        0.4692846677379608,
+        -0.17845579583731147,
+        0.9400001192092895
+      ],
+      "target_orientation_xyzw": [
+        7.009589301774494e-07,
+        0.9999999999996225,
+        -2.1230760146732857e-07,
+        4.6734720259480737e-07
+      ],
+      "commanded_total_opening_m": 0.08
+    },
+    {
+      "action_index": 1,
+      "delta": [
+        0.0,
+        0.0,
+        -0.1797
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "width": null,
+      "duration": 2.995,
+      "target_position_world_m": [
+        0.4692846677379608,
+        -0.17845579583731147,
+        0.7603001192092895
+      ],
+      "target_orientation_xyzw": [
+        7.009589301774495e-07,
+        0.9999999999996226,
+        -2.123076014673286e-07,
+        4.673472025948074e-07
+      ],
+      "commanded_total_opening_m": 0.08
+    },
+    {
+      "action_index": 2,
+      "delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "width": 0.0265,
+      "duration": 0.8,
+      "target_position_world_m": [
+        0.4692846677379608,
+        -0.17845579583731147,
+        0.7603001192092895
+      ],
+      "target_orientation_xyzw": [
+        7.009589301774495e-07,
+        0.9999999999996226,
+        -2.123076014673286e-07,
+        4.673472025948074e-07
+      ],
+      "commanded_total_opening_m": 0.0265
+    },
+    {
+      "action_index": 3,
+      "delta": [
+        0.0,
+        0.0,
+        0.3697
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "width": null,
+      "duration": 6.161666666666666,
+      "target_position_world_m": [
+        0.4692846677379608,
+        -0.17845579583731147,
+        1.1300001192092894
+      ],
+      "target_orientation_xyzw": [
+        7.009589301774495e-07,
+        0.9999999999996226,
+        -2.123076014673286e-07,
+        4.673472025948074e-07
+      ],
+      "commanded_total_opening_m": 0.0265
+    },
+    {
+      "action_index": 4,
+      "delta": [
+        0.0,
+        0.0033,
+        -0.0033
+      ],
+      "rotation": [
+        -1.5708,
+        0.0,
+        0.0
+      ],
+      "width": null,
+      "duration": 3.1416,
+      "target_position_world_m": [
+        0.4692846677379608,
+        -0.17515579583731147,
+        1.1267001192092894
+      ],
+      "target_orientation_xyzw": [
+        1.6518691948917482e-07,
+        0.707105332386549,
+        -0.7071082299830758,
+        8.261174923692049e-07
+      ],
+      "commanded_total_opening_m": 0.0265
+    },
+    {
+      "action_index": 5,
+      "delta": [
+        -0.0056,
+        0.075,
+        0.0911
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "width": null,
+      "duration": 1.9688949241191673,
+      "target_position_world_m": [
+        0.4636846677379608,
+        -0.10015579583731148,
+        1.2178001192092893
+      ],
+      "target_orientation_xyzw": [
+        1.6518691948917482e-07,
+        0.707105332386549,
+        -0.7071082299830758,
+        8.261174923692049e-07
+      ],
+      "commanded_total_opening_m": 0.0265
+    },
+    {
+      "action_index": 6,
+      "delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "width": null,
+      "duration": 0.8,
+      "target_position_world_m": [
+        0.4636846677379608,
+        -0.10015579583731148,
+        1.2178001192092893
+      ],
+      "target_orientation_xyzw": [
+        1.6518691948917482e-07,
+        0.707105332386549,
+        -0.7071082299830758,
+        8.261174923692049e-07
+      ],
+      "commanded_total_opening_m": 0.0265
+    },
+    {
+      "action_index": 7,
+      "delta": [
+        0.0,
+        0.045,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "width": null,
+      "duration": 0.8,
+      "target_position_world_m": [
+        0.4636846677379608,
+        -0.05515579583731148,
+        1.2178001192092893
+      ],
+      "target_orientation_xyzw": [
+        1.6518691948917482e-07,
+        0.707105332386549,
+        -0.7071082299830758,
+        8.261174923692049e-07
+      ],
+      "commanded_total_opening_m": 0.0265
+    },
+    {
+      "action_index": 8,
+      "delta": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "width": null,
+      "duration": 0.8,
+      "target_position_world_m": [
+        0.4636846677379608,
+        -0.015155795837311477,
+        1.2178001192092893
+      ],
+      "target_orientation_xyzw": [
+        1.6518691948917482e-07,
+        0.707105332386549,
+        -0.7071082299830758,
+        8.261174923692049e-07
+      ],
+      "commanded_total_opening_m": 0.0265
+    },
+    {
+      "action_index": 9,
+      "delta": [
+        0.0,
+        0.0,
+        -0.008
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "width": null,
+      "duration": 0.8,
+      "target_position_world_m": [
+        0.4636846677379608,
+        -0.015155795837311477,
+        1.2098001192092893
+      ],
+      "target_orientation_xyzw": [
+        1.6518691948917482e-07,
+        0.707105332386549,
+        -0.7071082299830758,
+        8.261174923692049e-07
+      ],
+      "commanded_total_opening_m": 0.0265
+    },
+    {
+      "action_index": 10,
+      "delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "width": null,
+      "duration": 0.8,
+      "target_position_world_m": [
+        0.4636846677379608,
+        -0.015155795837311477,
+        1.2098001192092893
+      ],
+      "target_orientation_xyzw": [
+        1.6518691948917482e-07,
+        0.707105332386549,
+        -0.7071082299830758,
+        8.261174923692049e-07
+      ],
+      "commanded_total_opening_m": 0.0265
+    },
+    {
+      "action_index": 11,
+      "delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "width": 0.079,
+      "duration": 0.8,
+      "target_position_world_m": [
+        0.4636846677379608,
+        -0.015155795837311477,
+        1.2098001192092893
+      ],
+      "target_orientation_xyzw": [
+        1.6518691948917482e-07,
+        0.707105332386549,
+        -0.7071082299830758,
+        8.261174923692049e-07
+      ],
+      "commanded_total_opening_m": 0.079
+    },
+    {
+      "action_index": 12,
+      "delta": [
+        0.0,
+        -0.12,
+        0.07
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "width": null,
+      "duration": 2.3154073315749675,
+      "target_position_world_m": [
+        0.4636846677379608,
+        -0.13515579583731147,
+        1.2798001192092894
+      ],
+      "target_orientation_xyzw": [
+        1.6518691948917482e-07,
+        0.707105332386549,
+        -0.7071082299830758,
+        8.261174923692049e-07
+      ],
+      "commanded_total_opening_m": 0.079
+    },
+    {
+      "action_index": 13,
+      "delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "width": null,
+      "duration": 0.8,
+      "target_position_world_m": [
+        0.4636846677379608,
+        -0.13515579583731147,
+        1.2798001192092894
+      ],
+      "target_orientation_xyzw": [
+        1.6518691948917482e-07,
+        0.707105332386549,
+        -0.7071082299830758,
+        8.261174923692049e-07
+      ],
+      "commanded_total_opening_m": 0.079
+    },
+    {
+      "action_index": 14,
+      "delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "width": null,
+      "duration": 0.8,
+      "target_position_world_m": [
+        0.4636846677379608,
+        -0.13515579583731147,
+        1.2798001192092894
+      ],
+      "target_orientation_xyzw": [
+        1.6518691948917482e-07,
+        0.707105332386549,
+        -0.7071082299830758,
+        8.261174923692049e-07
+      ],
+      "commanded_total_opening_m": 0.079
+    }
+  ],
+  "snapshots": [
+    {
+      "time_s": 1.0000000000000013,
+      "gripper": {
+        "position": [
+          0.4700016677379608,
+          2.041626885329606e-07,
+          1.0000001192092896
+        ],
+        "orientation": [
+          7.009628575360694e-07,
+          1.0000056028366089,
+          -2.1230879099221056e-07,
+          4.6734982106499956e-07
+        ],
+        "width": 0.07899999821186066,
+        "commanded_width": 0.079
+      },
+      "objects": {
+        "clawhauser_hang": {
+          "position": [
+            0.47054874897003174,
+            -0.10875483602285385,
+            0.7876193523406982
+          ],
+          "minimum_z": 0.7543166279792786,
+          "maximum_z": 0.8260571360588074,
+          "bounds_min": [
+            0.41461965441703796,
+            -0.20224766433238983,
+            0.7543166279792786
+          ],
+          "bounds_max": [
+            0.5247011780738831,
+            0.015459663234651089,
+            0.8260571360588074
+          ],
+          "loop_center_world_m": [
+            0.4695338308811188,
+            -0.019248902797698975,
+            0.8010796308517456
+          ],
+          "hole_center_world_m": [
+            0.4706851840019226,
+            -0.009366814978420734,
+            0.8024590015411377
+          ],
+          "hole_axis_world": [
+            0.03539465740323067,
+            0.10134569555521011,
+            -0.9942214488983154
+          ],
+          "settled_loop_shift_m": [
+            -0.0013207793235778809,
+            -0.007071894593536854,
+            0.0
+          ],
+          "settled_part_shifts_m": {
+            "loop": [
+              -0.0013207793235778809,
+              -0.007071894593536854,
+              0.0
+            ],
+            "tail": [
+              -0.0012263059616088867,
+              -0.0056013017892837524,
+              0.0
+            ]
+          }
+        }
+      },
+      "hanging": {
+        "rod_axis_winding": 1.7945838046452133e-18,
+        "minimum_hole_engagement_m": -0.06470257669687271,
+        "maximum_hole_engagement_m": -0.016228877678513526,
+        "loop_center_world_m": [
+          0.4695338308811188,
+          -0.019248902797698975,
+          0.8010796308517456
+        ],
+        "hole_center_world_m": [
+          0.4706851840019226,
+          -0.009366814978420734,
+          0.8024590015411377
+        ],
+        "hole_axis_world": [
+          0.03539465740323067,
+          0.10134569555521011,
+          -0.9942214488983154
+        ],
+        "rod_engagement_m": -0.03936681497842073,
+        "finger_proximity_particles": 0,
+        "rod_loop_proximity_particles": 0,
+        "spring_strain_max": 0.05385294814997521,
+        "spring_strain_p99": 0.007509737329916932
+      },
+      "mesh_quality": {
+        "representation": "mass_spring",
+        "inverted_tet_substeps_by_part": [],
+        "nonfinite_tet_substeps_by_part": [],
+        "spring_strain_max_so_far": 0.05385294814997521,
+        "spring_strain_p99_max_so_far": 0.007509737329916932,
+        "settled_strain_limit": 1.0,
+        "strain_p99_limit": 0.5
+      },
+      "label": "initial",
+      "waypoint_index": 0,
+      "action_index": null,
+      "screenshot": "/workspace/diagen/clawhauser-task/simpact-campaign-v5-ms-panda/trials/mass_spring/trial-4/confirmation/attempt_000/000_initial.png"
+    },
+    {
+      "time_s": 4.149999999999991,
+      "gripper": {
+        "position": [
+          0.4691864848136902,
+          -0.17663085460662842,
+          0.9405707120895386
+        ],
+        "orientation": [
+          0.0003338608075864613,
+          1.0000057220458984,
+          5.992802471155301e-05,
+          -0.00016681908164173365
+        ],
+        "width": 0.07899999821186066,
+        "commanded_width": 0.079
+      },
+      "objects": {
+        "clawhauser_hang": {
+          "position": [
+            0.47038501501083374,
+            -0.1086905300617218,
+            0.7874773740768433
+          ],
+          "minimum_z": 0.7543142437934875,
+          "maximum_z": 0.8260012269020081,
+          "bounds_min": [
+            0.41446855664253235,
+            -0.20217283070087433,
+            0.7543142437934875
+          ],
+          "bounds_max": [
+            0.5245375037193298,
+            0.015609960071742535,
+            0.8260012269020081
+          ],
+          "loop_center_world_m": [
+            0.4693658649921417,
+            -0.019112708047032356,
+            0.8003492951393127
+          ],
+          "hole_center_world_m": [
+            0.4704989194869995,
+            -0.009206394664943218,
+            0.80153888463974
+          ],
+          "hole_axis_world": [
+            0.045484382659196854,
+            0.07957424223423004,
+            -0.9957907199859619
+          ]
+        }
+      },
+      "hanging": {
+        "rod_axis_winding": 4.38292583057581e-18,
+        "minimum_hole_engagement_m": -0.06463149815797806,
+        "maximum_hole_engagement_m": -0.01592926375567913,
+        "loop_center_world_m": [
+          0.4693658649921417,
+          -0.019112708047032356,
+          0.8003492951393127
+        ],
+        "hole_center_world_m": [
+          0.4704989194869995,
+          -0.009206394664943218,
+          0.80153888463974
+        ],
+        "hole_axis_world": [
+          0.045484382659196854,
+          0.07957424223423004,
+          -0.9957907199859619
+        ],
+        "rod_engagement_m": -0.03920639466494322,
+        "finger_proximity_particles": 0,
+        "rod_loop_proximity_particles": 0,
+        "spring_strain_max": 0.050932286044065744,
+        "spring_strain_p99": 0.008218356371682906
+      },
+      "mesh_quality": {
+        "representation": "mass_spring",
+        "inverted_tet_substeps_by_part": [],
+        "nonfinite_tet_substeps_by_part": [],
+        "spring_strain_max_so_far": 0.06864608960477792,
+        "spring_strain_p99_max_so_far": 0.010020721995173707,
+        "settled_strain_limit": 1.0,
+        "strain_p99_limit": 0.5
+      },
+      "label": "waypoint",
+      "waypoint_index": 1,
+      "action_index": 0,
+      "screenshot": "/workspace/diagen/clawhauser-task/simpact-campaign-v5-ms-panda/trials/mass_spring/trial-4/confirmation/attempt_000/001_waypoint.png"
+    },
+    {
+      "time_s": 7.14999999999998,
+      "gripper": {
+        "position": [
+          0.46892932057380676,
+          -0.17887206375598907,
+          0.7621472477912903
+        ],
+        "orientation": [
+          0.00014224114420358092,
+          1.0000054836273193,
+          4.472610817174427e-05,
+          -0.0005352949374355376
+        ],
+        "width": 0.07900000566244125,
+        "commanded_width": 0.079
+      },
+      "objects": {
+        "clawhauser_hang": {
+          "position": [
+            0.4703826308250427,
+            -0.10868958383798599,
+            0.7874771952629089
+          ],
+          "minimum_z": 0.7543141841888428,
+          "maximum_z": 0.8260008096694946,
+          "bounds_min": [
+            0.4144665002822876,
+            -0.20217092335224152,
+            0.7543141841888428
+          ],
+          "bounds_max": [
+            0.524535059928894,
+            0.015611001290380955,
+            0.8260008096694946
+          ],
+          "loop_center_world_m": [
+            0.469368577003479,
+            -0.019111573696136475,
+            0.8003474473953247
+          ],
+          "hole_center_world_m": [
+            0.47050219774246216,
+            -0.009205298498272896,
+            0.8015371561050415
+          ],
+          "hole_axis_world": [
+            0.04552508518099785,
+            0.07953182607889175,
+            -0.9957922101020813
+          ]
+        }
+      },
+      "hanging": {
+        "rod_axis_winding": -4.313903376550994e-18,
+        "minimum_hole_engagement_m": -0.0646304252743721,
+        "maximum_hole_engagement_m": -0.015927995294332503,
+        "loop_center_world_m": [
+          0.469368577003479,
+          -0.019111573696136475,
+          0.8003474473953247
+        ],
+        "hole_center_world_m": [
+          0.47050219774246216,
+          -0.009205298498272896,
+          0.8015371561050415
+        ],
+        "hole_axis_world": [
+          0.04552508518099785,
+          0.07953182607889175,
+          -0.9957922101020813
+        ],
+        "rod_engagement_m": -0.039205298498272895,
+        "finger_proximity_particles": 0,
+        "rod_loop_proximity_particles": 0,
+        "spring_strain_max": 0.05087566016482303,
+        "spring_strain_p99": 0.008215298113861217
+      },
+      "mesh_quality": {
+        "representation": "mass_spring",
+        "inverted_tet_substeps_by_part": [],
+        "nonfinite_tet_substeps_by_part": [],
+        "spring_strain_max_so_far": 0.06864608960477792,
+        "spring_strain_p99_max_so_far": 0.010020721995173707,
+        "settled_strain_limit": 1.0,
+        "strain_p99_limit": 0.5
+      },
+      "label": "waypoint",
+      "waypoint_index": 2,
+      "action_index": 1,
+      "screenshot": "/workspace/diagen/clawhauser-task/simpact-campaign-v5-ms-panda/trials/mass_spring/trial-4/confirmation/attempt_000/002_waypoint.png"
+    },
+    {
+      "time_s": 7.949999999999977,
+      "gripper": {
+        "position": [
+          0.46922993659973145,
+          -0.17873211205005646,
+          0.7605561017990112
+        ],
+        "orientation": [
+          0.00024652379215694964,
+          1.0000057220458984,
+          -6.986851803958416e-05,
+          -7.223274587886408e-05
+        ],
+        "width": 0.026833566069602965,
+        "commanded_width": 0.026500000000000003
+      },
+      "objects": {
+        "clawhauser_hang": {
+          "position": [
+            0.4674493074417114,
+            -0.10739747434854507,
+            0.7875537872314453
+          ],
+          "minimum_z": 0.7542518377304077,
+          "maximum_z": 0.825188159942627,
+          "bounds_min": [
+            0.41094520688056946,
+            -0.2044537365436554,
+            0.7542518377304077
+          ],
+          "bounds_max": [
+            0.5205608010292053,
+            0.01723218895494938,
+            0.825188159942627
+          ],
+          "loop_center_world_m": [
+            0.46564996242523193,
+            -0.017521414905786514,
+            0.7983444333076477
+          ],
+          "hole_center_world_m": [
+            0.46687811613082886,
+            -0.007601839955896139,
+            0.799370527267456
+          ],
+          "hole_axis_world": [
+            0.12368040531873703,
+            0.051766522228717804,
+            -0.9909709095954895
+          ]
+        }
+      },
+      "hanging": {
+        "rod_axis_winding": 7.592469942729749e-19,
+        "minimum_hole_engagement_m": -0.06311383724212646,
+        "maximum_hole_engagement_m": -0.014189562499523162,
+        "loop_center_world_m": [
+          0.46564996242523193,
+          -0.017521414905786514,
+          0.7983444333076477
+        ],
+        "hole_center_world_m": [
+          0.46687811613082886,
+          -0.007601839955896139,
+          0.799370527267456
+        ],
+        "hole_axis_world": [
+          0.12368040531873703,
+          0.051766522228717804,
+          -0.9909709095954895
+        ],
+        "rod_engagement_m": -0.03760183995589614,
+        "finger_proximity_particles": 32,
+        "rod_loop_proximity_particles": 0,
+        "spring_strain_max": 0.628474632789936,
+        "spring_strain_p99": 0.18047725810184084
+      },
+      "mesh_quality": {
+        "representation": "mass_spring",
+        "inverted_tet_substeps_by_part": [],
+        "nonfinite_tet_substeps_by_part": [],
+        "spring_strain_max_so_far": 0.628474632789936,
+        "spring_strain_p99_max_so_far": 0.18047725810184084,
+        "settled_strain_limit": 1.0,
+        "strain_p99_limit": 0.5
+      },
+      "label": "waypoint",
+      "waypoint_index": 3,
+      "action_index": 2,
+      "screenshot": "/workspace/diagen/clawhauser-task/simpact-campaign-v5-ms-panda/trials/mass_spring/trial-4/confirmation/attempt_000/003_waypoint.png"
+    },
+    {
+      "time_s": 14.116666666666948,
+      "gripper": {
+        "position": [
+          0.46918439865112305,
+          -0.17846117913722992,
+          1.1284449100494385
+        ],
+        "orientation": [
+          1.5365909348474815e-05,
+          1.0000056028366089,
+          -1.3403814591583796e-05,
+          -0.00037414906546473503
+        ],
+        "width": 0.026817901223897933,
+        "commanded_width": 0.026500000000000003
+      },
+      "objects": {
+        "clawhauser_hang": {
+          "position": [
+            0.46000608801841736,
+            -0.10717475414276123,
+            1.1394307613372803
+          ],
+          "minimum_z": 1.1017929315567017,
+          "maximum_z": 1.1750893592834473,
+          "bounds_min": [
+            0.403681218624115,
+            -0.2043151557445526,
+            1.1017929315567017
+          ],
+          "bounds_max": [
+            0.5131608843803406,
+            0.01656462997198105,
+            1.1750893592834473
+          ],
+          "loop_center_world_m": [
+            0.4471947252750397,
+            -0.01831713877618313,
+            1.1276297569274902
+          ],
+          "hole_center_world_m": [
+            0.4470343589782715,
+            -0.008389674127101898,
+            1.1261217594146729
+          ],
+          "hole_axis_world": [
+            -0.1258469521999359,
+            0.1805957853794098,
+            0.9754730463027954
+          ]
+        }
+      },
+      "hanging": {
+        "rod_axis_winding": 2.208718528794109e-17,
+        "minimum_hole_engagement_m": -0.06412378579378128,
+        "maximum_hole_engagement_m": -0.014411839395761489,
+        "loop_center_world_m": [
+          0.4471947252750397,
+          -0.01831713877618313,
+          1.1276297569274902
+        ],
+        "hole_center_world_m": [
+          0.4470343589782715,
+          -0.008389674127101898,
+          1.1261217594146729
+        ],
+        "hole_axis_world": [
+          -0.1258469521999359,
+          0.1805957853794098,
+          0.9754730463027954
+        ],
+        "rod_engagement_m": -0.0383896741271019,
+        "finger_proximity_particles": 29,
+        "rod_loop_proximity_particles": 0,
+        "spring_strain_max": 0.6676804228137263,
+        "spring_strain_p99": 0.18301078351329192
+      },
+      "mesh_quality": {
+        "representation": "mass_spring",
+        "inverted_tet_substeps_by_part": [],
+        "nonfinite_tet_substeps_by_part": [],
+        "spring_strain_max_so_far": 0.6710282598913205,
+        "spring_strain_p99_max_so_far": 0.1834131727914871,
+        "settled_strain_limit": 1.0,
+        "strain_p99_limit": 0.5
+      },
+      "label": "waypoint",
+      "waypoint_index": 4,
+      "action_index": 3,
+      "screenshot": "/workspace/diagen/clawhauser-task/simpact-campaign-v5-ms-panda/trials/mass_spring/trial-4/confirmation/attempt_000/004_waypoint.png"
+    },
+    {
+      "time_s": 17.266666666666968,
+      "gripper": {
+        "position": [
+          0.5419192314147949,
+          -0.0891527459025383,
+          1.0576472282409668
+        ],
+        "orientation": [
+          -0.017058424651622772,
+          0.852994441986084,
+          -0.4757646918296814,
+          0.2139369249343872
+        ],
+        "width": 0.026759665623307227,
+        "commanded_width": 0.026500000000000003
+      },
+      "objects": {
+        "clawhauser_hang": {
+          "position": [
+            0.5324099063873291,
+            -0.04812062531709671,
+            0.9981729984283447
+          ],
+          "minimum_z": 0.880208432674408,
+          "maximum_z": 1.0864726305007935,
+          "bounds_min": [
+            0.4834509789943695,
+            -0.1000591441988945,
+            0.880208432674408
+          ],
+          "bounds_max": [
+            0.5801815986633301,
+            0.006399028934538364,
+            1.0864726305007935
+          ],
+          "loop_center_world_m": [
+            0.5272723436355591,
+            -0.016215123236179352,
+            0.9132996797561646
+          ],
+          "hole_center_world_m": [
+            0.5276938080787659,
+            -0.012014461681246758,
+            0.9041798114776611
+          ],
+          "hole_axis_world": [
+            -0.5609452724456787,
+            0.7716268301010132,
+            0.29988741874694824
+          ]
+        }
+      },
+      "hanging": {
+        "rod_axis_winding": -2.457199363283446e-17,
+        "minimum_hole_engagement_m": -0.05411271631717682,
+        "maximum_hole_engagement_m": -0.028207268072292208,
+        "loop_center_world_m": [
+          0.5272723436355591,
+          -0.016215123236179352,
+          0.9132996797561646
+        ],
+        "hole_center_world_m": [
+          0.5276938080787659,
+          -0.012014461681246758,
+          0.9041798114776611
+        ],
+        "hole_axis_world": [
+          -0.5609452724456787,
+          0.7716268301010132,
+          0.29988741874694824
+        ],
+        "rod_engagement_m": -0.042014461681246756,
+        "finger_proximity_particles": 72,
+        "rod_loop_proximity_particles": 0,
+        "spring_strain_max": 0.6324243483623677,
+        "spring_strain_p99": 0.15781760348309182
+      },
+      "mesh_quality": {
+        "representation": "mass_spring",
+        "inverted_tet_substeps_by_part": [],
+        "nonfinite_tet_substeps_by_part": [],
+        "spring_strain_max_so_far": 0.7383864629329834,
+        "spring_strain_p99_max_so_far": 0.1834131727914871,
+        "settled_strain_limit": 1.0,
+        "strain_p99_limit": 0.5
+      },
+      "label": "waypoint",
+      "waypoint_index": 5,
+      "action_index": 4,
+      "screenshot": "/workspace/diagen/clawhauser-task/simpact-campaign-v5-ms-panda/trials/mass_spring/trial-4/confirmation/attempt_000/005_waypoint.png"
+    },
+    {
+      "time_s": 19.25000000000019,
+      "gripper": {
+        "position": [
+          0.5312013030052185,
+          -0.044448353350162506,
+          1.1763103008270264
+        ],
+        "orientation": [
+          -0.03926673159003258,
+          0.8019262552261353,
+          -0.5671349763870239,
+          0.1836882084608078
+        ],
+        "width": 0.02675929309427738,
+        "commanded_width": 0.026500000000000003
+      },
+      "objects": {
+        "clawhauser_hang": {
+          "position": [
+            0.518161952495575,
+            -0.015202129259705544,
+            1.1105594635009766
+          ],
+          "minimum_z": 0.9871865510940552,
+          "maximum_z": 1.2045166492462158,
+          "bounds_min": [
+            0.46782612800598145,
+            -0.060728736221790314,
+            0.9871865510940552
+          ],
+          "bounds_max": [
+            0.565970242023468,
+            0.025913145393133163,
+            1.2045166492462158
+          ],
+          "loop_center_world_m": [
+            0.5076591968536377,
+            0.0004249585035722703,
+            1.021710991859436
+          ],
+          "hole_center_world_m": [
+            0.5075625777244568,
+            0.0028240520041435957,
+            1.0119516849517822
+          ],
+          "hole_axis_world": [
+            -0.5181831121444702,
+            0.8358932733535767,
+            0.1810213327407837
+          ]
+        }
+      },
+      "hanging": {
+        "rod_axis_winding": -3.975693351829396e-17,
+        "minimum_hole_engagement_m": -0.03847410596907139,
+        "maximum_hole_engagement_m": -0.014376178123056887,
+        "loop_center_world_m": [
+          0.5076591968536377,
+          0.0004249585035722703,
+          1.021710991859436
+        ],
+        "hole_center_world_m": [
+          0.5075625777244568,
+          0.0028240520041435957,
+          1.0119516849517822
+        ],
+        "hole_axis_world": [
+          -0.5181831121444702,
+          0.8358932733535767,
+          0.1810213327407837
+        ],
+        "rod_engagement_m": -0.027175947995856403,
+        "finger_proximity_particles": 63,
+        "rod_loop_proximity_particles": 0,
+        "spring_strain_max": 0.5825238666372647,
+        "spring_strain_p99": 0.16017109346325392
+      },
+      "mesh_quality": {
+        "representation": "mass_spring",
+        "inverted_tet_substeps_by_part": [],
+        "nonfinite_tet_substeps_by_part": [],
+        "spring_strain_max_so_far": 0.7383864629329834,
+        "spring_strain_p99_max_so_far": 0.1834131727914871,
+        "settled_strain_limit": 1.0,
+        "strain_p99_limit": 0.5
+      },
+      "label": "waypoint",
+      "waypoint_index": 6,
+      "action_index": 5,
+      "screenshot": "/workspace/diagen/clawhauser-task/simpact-campaign-v5-ms-panda/trials/mass_spring/trial-4/confirmation/attempt_000/006_waypoint.png"
+    },
+    {
+      "time_s": 20.050000000000143,
+      "gripper": {
+        "position": [
+          0.5256709456443787,
+          -0.04893717169761658,
+          1.1860119104385376
+        ],
+        "orientation": [
+          -0.049878157675266266,
+          0.7924526929855347,
+          -0.5871602296829224,
+          0.157432422041893
+        ],
+        "width": 0.026758872136473655,
+        "commanded_width": 0.026500000000000003
+      },
+      "objects": {
+        "clawhauser_hang": {
+          "position": [
+            0.5097631812095642,
+            -0.02212444320321083,
+            1.119731068611145
+          ],
+          "minimum_z": 0.9963873028755188,
+          "maximum_z": 1.214590072631836,
+          "bounds_min": [
+            0.4587301015853882,
+            -0.06696414202451706,
+            0.9963873028755188
+          ],
+          "bounds_max": [
+            0.5580674409866333,
+            0.018803056329488754,
+            1.214590072631836
+          ],
+          "loop_center_world_m": [
+            0.49512720108032227,
+            -0.00973588414490223,
+            1.0309489965438843
+          ],
+          "hole_center_world_m": [
+            0.4945751428604126,
+            -0.007667715661227703,
+            1.0211284160614014
+          ],
+          "hole_axis_world": [
+            -0.4967183470726013,
+            0.8492188453674316,
+            0.1791597306728363
+          ]
+        }
+      },
+      "hanging": {
+        "rod_axis_winding": 3.533949646070574e-17,
+        "minimum_hole_engagement_m": -0.0486875332146883,
+        "maximum_hole_engagement_m": -0.025112593751400708,
+        "loop_center_world_m": [
+          0.49512720108032227,
+          -0.00973588414490223,
+          1.0309489965438843
+        ],
+        "hole_center_world_m": [
+          0.4945751428604126,
+          -0.007667715661227703,
+          1.0211284160614014
+        ],
+        "hole_axis_world": [
+          -0.4967183470726013,
+          0.8492188453674316,
+          0.1791597306728363
+        ],
+        "rod_engagement_m": -0.0376677156612277,
+        "finger_proximity_particles": 58,
+        "rod_loop_proximity_particles": 0,
+        "spring_strain_max": 0.5819060322309413,
+        "spring_strain_p99": 0.15908580806889963
+      },
+      "mesh_quality": {
+        "representation": "mass_spring",
+        "inverted_tet_substeps_by_part": [],
+        "nonfinite_tet_substeps_by_part": [],
+        "spring_strain_max_so_far": 0.7383864629329834,
+        "spring_strain_p99_max_so_far": 0.1834131727914871,
+        "settled_strain_limit": 1.0,
+        "strain_p99_limit": 0.5
+      },
+      "label": "waypoint",
+      "waypoint_index": 7,
+      "action_index": 6,
+      "screenshot": "/workspace/diagen/clawhauser-task/simpact-campaign-v5-ms-panda/trials/mass_spring/trial-4/confirmation/attempt_000/007_waypoint.png"
+    },
+    {
+      "time_s": 20.850000000000097,
+      "gripper": {
+        "position": [
+          0.5195478200912476,
+          -0.01418142020702362,
+          1.1902894973754883
+        ],
+        "orientation": [
+          -0.059467192739248276,
+          0.7850252985954285,
+          -0.6027555465698242,
+          0.12998470664024353
+        ],
+        "width": 0.026759011834859847,
+        "commanded_width": 0.026500000000000003
+      },
+      "objects": {
+        "clawhauser_hang": {
+          "position": [
+            0.5007638335227966,
+            0.011059172451496124,
+            1.1240012645721436
+          ],
+          "minimum_z": 1.0012784004211426,
+          "maximum_z": 1.2194379568099976,
+          "bounds_min": [
+            0.44914868474006653,
+            -0.033053308725357056,
+            1.0012784004211426
+          ],
+          "bounds_max": [
+            0.5496782064437866,
+            0.051525846123695374,
+            1.2194379568099976
+          ],
+          "loop_center_world_m": [
+            0.4819210469722748,
+            0.02138284593820572,
+            1.0357506275177002
+          ],
+          "hole_center_world_m": [
+            0.4809366464614868,
+            0.023183459416031837,
+            1.0259116888046265
+          ],
+          "hole_axis_world": [
+            -0.4660627841949463,
+            0.8669461011886597,
+            0.17660680413246155
+          ]
+        }
+      },
+      "hanging": {
+        "rod_axis_winding": -1.0,
+        "minimum_hole_engagement_m": -0.017437655217945575,
+        "maximum_hole_engagement_m": 0.005315956920385362,
+        "loop_center_world_m": [
+          0.4819210469722748,
+          0.02138284593820572,
+          1.0357506275177002
+        ],
+        "hole_center_world_m": [
+          0.4809366464614868,
+          0.023183459416031837,
+          1.0259116888046265
+        ],
+        "hole_axis_world": [
+          -0.4660627841949463,
+          0.8669461011886597,
+          0.17660680413246155
+        ],
+        "rod_engagement_m": -0.006816540583968161,
+        "finger_proximity_particles": 52,
+        "rod_loop_proximity_particles": 0,
+        "spring_strain_max": 0.5881632235961038,
+        "spring_strain_p99": 0.1593115783943373
+      },
+      "mesh_quality": {
+        "representation": "mass_spring",
+        "inverted_tet_substeps_by_part": [],
+        "nonfinite_tet_substeps_by_part": [],
+        "spring_strain_max_so_far": 0.7383864629329834,
+        "spring_strain_p99_max_so_far": 0.1834131727914871,
+        "settled_strain_limit": 1.0,
+        "strain_p99_limit": 0.5
+      },
+      "label": "waypoint",
+      "waypoint_index": 8,
+      "action_index": 7,
+      "screenshot": "/workspace/diagen/clawhauser-task/simpact-campaign-v5-ms-panda/trials/mass_spring/trial-4/confirmation/attempt_000/008_waypoint.png"
+    },
+    {
+      "time_s": 21.650000000000052,
+      "gripper": {
+        "position": [
+          0.5126951932907104,
+          0.02234424650669098,
+          1.193679690361023
+        ],
+        "orientation": [
+          -0.06666726619005203,
+          0.7777656316757202,
+          -0.61601722240448,
+          0.10568789392709732
+        ],
+        "width": 0.026757562696933745,
+        "commanded_width": 0.026500000000000003
+      },
+      "objects": {
+        "clawhauser_hang": {
+          "position": [
+            0.49316710233688354,
+            0.041278496384620667,
+            1.1270968914031982
+          ],
+          "minimum_z": 1.0050822496414185,
+          "maximum_z": 1.2234337329864502,
+          "bounds_min": [
+            0.4404347836971283,
+            -0.0005607692874036729,
+            1.0050822496414185
+          ],
+          "bounds_max": [
+            0.5414109826087952,
+            0.08356143534183502,
+            1.2234337329864502
+          ],
+          "loop_center_world_m": [
+            0.4754895865917206,
+            0.03743849694728851,
+            1.0389927625656128
+          ],
+          "hole_center_world_m": [
+            0.4758685827255249,
+            0.035156477242708206,
+            1.0292409658432007
+          ],
+          "hole_axis_world": [
+            -0.4403448700904846,
+            0.8326243162155151,
+            -0.3359064757823944
+          ]
+        }
+      },
+      "hanging": {
+        "rod_axis_winding": -1.0,
+        "minimum_hole_engagement_m": -0.008712420910596846,
+        "maximum_hole_engagement_m": 0.018002790659666063,
+        "loop_center_world_m": [
+          0.4754895865917206,
+          0.03743849694728851,
+          1.0389927625656128
+        ],
+        "hole_center_world_m": [
+          0.4758685827255249,
+          0.035156477242708206,
+          1.0292409658432007
+        ],
+        "hole_axis_world": [
+          -0.4403448700904846,
+          0.8326243162155151,
+          -0.3359064757823944
+        ],
+        "rod_engagement_m": 0.005156477242708207,
+        "finger_proximity_particles": 50,
+        "rod_loop_proximity_particles": 3,
+        "spring_strain_max": 0.5969607394937494,
+        "spring_strain_p99": 0.1568722945486103
+      },
+      "mesh_quality": {
+        "representation": "mass_spring",
+        "inverted_tet_substeps_by_part": [],
+        "nonfinite_tet_substeps_by_part": [],
+        "spring_strain_max_so_far": 0.7383864629329834,
+        "spring_strain_p99_max_so_far": 0.1834131727914871,
+        "settled_strain_limit": 1.0,
+        "strain_p99_limit": 0.5
+      },
+      "label": "waypoint",
+      "waypoint_index": 9,
+      "action_index": 8,
+      "screenshot": "/workspace/diagen/clawhauser-task/simpact-campaign-v5-ms-panda/trials/mass_spring/trial-4/confirmation/attempt_000/009_waypoint.png"
+    },
+    {
+      "time_s": 22.450000000000006,
+      "gripper": {
+        "position": [
+          0.5048466920852661,
+          0.024362392723560333,
+          1.18684720993042
+        ],
+        "orientation": [
+          -0.06633684039115906,
+          0.7683468461036682,
+          -0.6303220987319946,
+          0.08915106952190399
+        ],
+        "width": 0.02675672450661659,
+        "commanded_width": 0.026500000000000003
+      },
+      "objects": {
+        "clawhauser_hang": {
+          "position": [
+            0.4842885732650757,
+            0.04564590007066727,
+            1.120017647743225
+          ],
+          "minimum_z": 0.9966368675231934,
+          "maximum_z": 1.2166804075241089,
+          "bounds_min": [
+            0.4309263527393341,
+            0.003244072198867798,
+            0.9966368675231934
+          ],
+          "bounds_max": [
+            0.5330846905708313,
+            0.08584173768758774,
+            1.2166804075241089
+          ],
+          "loop_center_world_m": [
+            0.46469762921333313,
+            0.04838012531399727,
+            1.0316812992095947
+          ],
+          "hole_center_world_m": [
+            0.46475884318351746,
+            0.04813551902770996,
+            1.0216680765151978
+          ],
+          "hole_axis_world": [
+            -0.27208197116851807,
+            0.9574581384658813,
+            -0.0961526483297348
+          ]
+        }
+      },
+      "hanging": {
+        "rod_axis_winding": -1.0,
+        "minimum_hole_engagement_m": 0.009916161447763444,
+        "maximum_hole_engagement_m": 0.02760757625102997,
+        "loop_center_world_m": [
+          0.46469762921333313,
+          0.04838012531399727,
+          1.0316812992095947
+        ],
+        "hole_center_world_m": [
+          0.46475884318351746,
+          0.04813551902770996,
+          1.0216680765151978
+        ],
+        "hole_axis_world": [
+          -0.27208197116851807,
+          0.9574581384658813,
+          -0.0961526483297348
+        ],
+        "rod_engagement_m": 0.018135519027709962,
+        "finger_proximity_particles": 47,
+        "rod_loop_proximity_particles": 13,
+        "spring_strain_max": 0.6078223766419798,
+        "spring_strain_p99": 0.15481647956261002
+      },
+      "mesh_quality": {
+        "representation": "mass_spring",
+        "inverted_tet_substeps_by_part": [],
+        "nonfinite_tet_substeps_by_part": [],
+        "spring_strain_max_so_far": 0.7383864629329834,
+        "spring_strain_p99_max_so_far": 0.1834131727914871,
+        "settled_strain_limit": 1.0,
+        "strain_p99_limit": 0.5
+      },
+      "label": "waypoint",
+      "waypoint_index": 10,
+      "action_index": 9,
+      "screenshot": "/workspace/diagen/clawhauser-task/simpact-campaign-v5-ms-panda/trials/mass_spring/trial-4/confirmation/attempt_000/010_waypoint.png"
+    },
+    {
+      "time_s": 23.24999999999996,
+      "gripper": {
+        "position": [
+          0.4979616701602936,
+          0.02121526002883911,
+          1.187881588935852
+        ],
+        "orientation": [
+          -0.061945099383592606,
+          0.7586656808853149,
+          -0.644019603729248,
+          0.07641641795635223
+        ],
+        "width": 0.026756042778491973,
+        "commanded_width": 0.026500000000000003
+      },
+      "objects": {
+        "clawhauser_hang": {
+          "position": [
+            0.4801316559314728,
+            0.042389389127492905,
+            1.1198116540908813
+          ],
+          "minimum_z": 0.9951563477516174,
+          "maximum_z": 1.2175973653793335,
+          "bounds_min": [
+            0.42595386505126953,
+            2.7938729090237757e-06,
+            0.9951563477516174
+          ],
+          "bounds_max": [
+            0.5288689136505127,
+            0.0813143253326416,
+            1.2175973653793335
+          ],
+          "loop_center_world_m": [
+            0.46428459882736206,
+            0.04654041677713394,
+            1.0303422212600708
+          ],
+          "hole_center_world_m": [
+            0.46464815735816956,
+            0.04697395861148834,
+            1.0202851295471191
+          ],
+          "hole_axis_world": [
+            -0.34261730313301086,
+            0.9389121532440186,
+            -0.03251665085554123
+          ]
+        }
+      },
+      "hanging": {
+        "rod_axis_winding": -1.0,
+        "minimum_hole_engagement_m": 0.008553792983293534,
+        "maximum_hole_engagement_m": 0.027182319462299348,
+        "loop_center_world_m": [
+          0.46428459882736206,
+          0.04654041677713394,
+          1.0303422212600708
+        ],
+        "hole_center_world_m": [
+          0.46464815735816956,
+          0.04697395861148834,
+          1.0202851295471191
+        ],
+        "hole_axis_world": [
+          -0.34261730313301086,
+          0.9389121532440186,
+          -0.03251665085554123
+        ],
+        "rod_engagement_m": 0.016973958611488343,
+        "finger_proximity_particles": 44,
+        "rod_loop_proximity_particles": 14,
+        "spring_strain_max": 0.6163735619510673,
+        "spring_strain_p99": 0.15462663857875175
+      },
+      "mesh_quality": {
+        "representation": "mass_spring",
+        "inverted_tet_substeps_by_part": [],
+        "nonfinite_tet_substeps_by_part": [],
+        "spring_strain_max_so_far": 0.7383864629329834,
+        "spring_strain_p99_max_so_far": 0.1834131727914871,
+        "settled_strain_limit": 1.0,
+        "strain_p99_limit": 0.5
+      },
+      "label": "waypoint",
+      "waypoint_index": 11,
+      "action_index": 10,
+      "screenshot": "/workspace/diagen/clawhauser-task/simpact-campaign-v5-ms-panda/trials/mass_spring/trial-4/confirmation/attempt_000/011_waypoint.png"
+    },
+    {
+      "time_s": 24.049999999999915,
+      "gripper": {
+        "position": [
+          0.49157971143722534,
+          0.017661921679973602,
+          1.191414475440979
+        ],
+        "orientation": [
+          -0.05528523772954941,
+          0.7493728399276733,
+          -0.6565679311752319,
+          0.06567928194999695
+        ],
+        "width": 0.07898697459697723,
+        "commanded_width": 0.079
+      },
+      "objects": {
+        "clawhauser_hang": {
+          "position": [
+            0.5328233242034912,
+            -0.012722549960017204,
+            1.058217167854309
+          ],
+          "minimum_z": 1.0015357732772827,
+          "maximum_z": 1.106382131576538,
+          "bounds_min": [
+            0.44816258549690247,
+            -0.09022324532270432,
+            1.0015357732772827
+          ],
+          "bounds_max": [
+            0.5929417610168457,
+            0.07533219456672668,
+            1.106382131576538
+          ],
+          "loop_center_world_m": [
+            0.4762020707130432,
+            0.05095173791050911,
+            1.028542160987854
+          ],
+          "hole_center_world_m": [
+            0.47114014625549316,
+            0.057688239961862564,
+            1.0230326652526855
+          ],
+          "hole_axis_world": [
+            0.2741268575191498,
+            0.772133469581604,
+            0.5732925534248352
+          ]
+        }
+      },
+      "hanging": {
+        "rod_axis_winding": -1.0000000000000002,
+        "minimum_hole_engagement_m": 0.00954855725169182,
+        "maximum_hole_engagement_m": 0.045332194566726686,
+        "loop_center_world_m": [
+          0.4762020707130432,
+          0.05095173791050911,
+          1.028542160987854
+        ],
+        "hole_center_world_m": [
+          0.47114014625549316,
+          0.057688239961862564,
+          1.0230326652526855
+        ],
+        "hole_axis_world": [
+          0.2741268575191498,
+          0.772133469581604,
+          0.5732925534248352
+        ],
+        "rod_engagement_m": 0.027688239961862565,
+        "finger_proximity_particles": 0,
+        "rod_loop_proximity_particles": 10,
+        "spring_strain_max": 0.06731592761959715,
+        "spring_strain_p99": 0.011970010236205827
+      },
+      "mesh_quality": {
+        "representation": "mass_spring",
+        "inverted_tet_substeps_by_part": [],
+        "nonfinite_tet_substeps_by_part": [],
+        "spring_strain_max_so_far": 0.7383864629329834,
+        "spring_strain_p99_max_so_far": 0.1834131727914871,
+        "settled_strain_limit": 1.0,
+        "strain_p99_limit": 0.5
+      },
+      "label": "waypoint",
+      "waypoint_index": 12,
+      "action_index": 11,
+      "screenshot": "/workspace/diagen/clawhauser-task/simpact-campaign-v5-ms-panda/trials/mass_spring/trial-4/confirmation/attempt_000/012_waypoint.png"
+    },
+    {
+      "time_s": 26.36666666666645,
+      "gripper": {
+        "position": [
+          0.48095935583114624,
+          -0.11571018397808075,
+          1.2730333805084229
+        ],
+        "orientation": [
+          -0.031496573239564896,
+          0.72245854139328,
+          -0.6896917819976807,
+          0.037389688193798065
+        ],
+        "width": 0.07900001311302185,
+        "commanded_width": 0.079
+      },
+      "objects": {
+        "clawhauser_hang": {
+          "position": [
+            0.4723207950592041,
+            0.03704244643449783,
+            0.8981228470802307
+          ],
+          "minimum_z": 0.8021466135978699,
+          "maximum_z": 1.0284440517425537,
+          "bounds_min": [
+            0.41834864020347595,
+            0.00010180747631238773,
+            0.8021466135978699
+          ],
+          "bounds_max": [
+            0.5274167656898499,
+            0.07315120846033096,
+            1.0284440517425537
+          ],
+          "loop_center_world_m": [
+            0.4766857326030731,
+            0.04118778929114342,
+            0.9902278184890747
+          ],
+          "hole_center_world_m": [
+            0.4764130711555481,
+            0.04173855483531952,
+            1.0008598566055298
+          ],
+          "hole_axis_world": [
+            -0.16114087402820587,
+            0.9855027198791504,
+            -0.05308545380830765
+          ]
+        }
+      },
+      "hanging": {
+        "rod_axis_winding": -1.0000000000000002,
+        "minimum_hole_engagement_m": 0.00460603952407837,
+        "maximum_hole_engagement_m": 0.01783826693892479,
+        "loop_center_world_m": [
+          0.4766857326030731,
+          0.04118778929114342,
+          0.9902278184890747
+        ],
+        "hole_center_world_m": [
+          0.4764130711555481,
+          0.04173855483531952,
+          1.0008598566055298
+        ],
+        "hole_axis_world": [
+          -0.16114087402820587,
+          0.9855027198791504,
+          -0.05308545380830765
+        ],
+        "rod_engagement_m": 0.01173855483531952,
+        "finger_proximity_particles": 0,
+        "rod_loop_proximity_particles": 23,
+        "spring_strain_max": 0.21809329775714348,
+        "spring_strain_p99": 0.028859258549649446
+      },
+      "mesh_quality": {
+        "representation": "mass_spring",
+        "inverted_tet_substeps_by_part": [],
+        "nonfinite_tet_substeps_by_part": [],
+        "spring_strain_max_so_far": 0.7383864629329834,
+        "spring_strain_p99_max_so_far": 0.1834131727914871,
+        "settled_strain_limit": 1.0,
+        "strain_p99_limit": 0.5
+      },
+      "label": "waypoint",
+      "waypoint_index": 13,
+      "action_index": 12,
+      "screenshot": "/workspace/diagen/clawhauser-task/simpact-campaign-v5-ms-panda/trials/mass_spring/trial-4/confirmation/attempt_000/013_waypoint.png"
+    },
+    {
+      "time_s": 27.166666666666405,
+      "gripper": {
+        "position": [
+          0.4746711850166321,
+          -0.11978750675916672,
+          1.276770830154419
+        ],
+        "orientation": [
+          -0.02248937264084816,
+          0.7164239883422852,
+          -0.6968285441398621,
+          0.02592938393354416
+        ],
+        "width": 0.07899999076128006,
+        "commanded_width": 0.079
+      },
+      "objects": {
+        "clawhauser_hang": {
+          "position": [
+            0.4701157212257385,
+            0.04003971442580223,
+            0.8980301022529602
+          ],
+          "minimum_z": 0.801779568195343,
+          "maximum_z": 1.028446912765503,
+          "bounds_min": [
+            0.41602227091789246,
+            0.0026311336550861597,
+            0.801779568195343
+          ],
+          "bounds_max": [
+            0.5251112580299377,
+            0.07546526193618774,
+            1.028446912765503
+          ],
+          "loop_center_world_m": [
+            0.47619912028312683,
+            0.04160906374454498,
+            0.9901281595230103
+          ],
+          "hole_center_world_m": [
+            0.47608622908592224,
+            0.041972819715738297,
+            1.000774621963501
+          ],
+          "hole_axis_world": [
+            -0.14748768508434296,
+            0.9884082674980164,
+            -0.03600618615746498
+          ]
+        }
+      },
+      "hanging": {
+        "rod_axis_winding": -1.0,
+        "minimum_hole_engagement_m": 0.004946046769618989,
+        "maximum_hole_engagement_m": 0.017788478434085847,
+        "loop_center_world_m": [
+          0.47619912028312683,
+          0.04160906374454498,
+          0.9901281595230103
+        ],
+        "hole_center_world_m": [
+          0.47608622908592224,
+          0.041972819715738297,
+          1.000774621963501
+        ],
+        "hole_axis_world": [
+          -0.14748768508434296,
+          0.9884082674980164,
+          -0.03600618615746498
+        ],
+        "rod_engagement_m": 0.011972819715738298,
+        "finger_proximity_particles": 0,
+        "rod_loop_proximity_particles": 23,
+        "spring_strain_max": 0.2196944727324851,
+        "spring_strain_p99": 0.028690080177143015
+      },
+      "mesh_quality": {
+        "representation": "mass_spring",
+        "inverted_tet_substeps_by_part": [],
+        "nonfinite_tet_substeps_by_part": [],
+        "spring_strain_max_so_far": 0.7383864629329834,
+        "spring_strain_p99_max_so_far": 0.1834131727914871,
+        "settled_strain_limit": 1.0,
+        "strain_p99_limit": 0.5
+      },
+      "label": "waypoint",
+      "waypoint_index": 14,
+      "action_index": 13,
+      "screenshot": "/workspace/diagen/clawhauser-task/simpact-campaign-v5-ms-panda/trials/mass_spring/trial-4/confirmation/attempt_000/014_waypoint.png"
+    },
+    {
+      "time_s": 27.96666666666636,
+      "gripper": {
+        "position": [
+          0.4697183668613434,
+          -0.12287835031747818,
+          1.278709888458252
+        ],
+        "orientation": [
+          -0.014524015597999096,
+          0.7119404077529907,
+          -0.7019097208976746,
+          0.016252294182777405
+        ],
+        "width": 0.07899998331069946,
+        "commanded_width": 0.079
+      },
+      "objects": {
+        "clawhauser_hang": {
+          "position": [
+            0.4696386754512787,
+            0.040924686938524246,
+            0.8980377316474915
+          ],
+          "minimum_z": 0.8017435073852539,
+          "maximum_z": 1.0284476280212402,
+          "bounds_min": [
+            0.41550785303115845,
+            0.0034545627422630787,
+            0.8017435073852539
+          ],
+          "bounds_max": [
+            0.5245938301086426,
+            0.07622603327035904,
+            1.0284476280212402
+          ],
+          "loop_center_world_m": [
+            0.47608062624931335,
+            0.04184935241937637,
+            0.990119218826294
+          ],
+          "hole_center_world_m": [
+            0.4760046899318695,
+            0.042130544781684875,
+            1.0007686614990234
+          ],
+          "hole_axis_world": [
+            -0.14576560258865356,
+            0.9889222383499146,
+            -0.028021370992064476
+          ]
+        }
+      },
+      "hanging": {
+        "rod_axis_winding": -1.0000000000000002,
+        "minimum_hole_engagement_m": 0.005075288265943528,
+        "maximum_hole_engagement_m": 0.017775406390428544,
+        "loop_center_world_m": [
+          0.47608062624931335,
+          0.04184935241937637,
+          0.990119218826294
+        ],
+        "hole_center_world_m": [
+          0.4760046899318695,
+          0.042130544781684875,
+          1.0007686614990234
+        ],
+        "hole_axis_world": [
+          -0.14576560258865356,
+          0.9889222383499146,
+          -0.028021370992064476
+        ],
+        "rod_engagement_m": 0.012130544781684877,
+        "finger_proximity_particles": 0,
+        "rod_loop_proximity_particles": 23,
+        "spring_strain_max": 0.21954510913981284,
+        "spring_strain_p99": 0.028653254201874
+      },
+      "mesh_quality": {
+        "representation": "mass_spring",
+        "inverted_tet_substeps_by_part": [],
+        "nonfinite_tet_substeps_by_part": [],
+        "spring_strain_max_so_far": 0.7383864629329834,
+        "spring_strain_p99_max_so_far": 0.1834131727914871,
+        "settled_strain_limit": 1.0,
+        "strain_p99_limit": 0.5
+      },
+      "label": "waypoint",
+      "waypoint_index": 15,
+      "action_index": 14,
+      "screenshot": "/workspace/diagen/clawhauser-task/simpact-campaign-v5-ms-panda/trials/mass_spring/trial-4/confirmation/attempt_000/015_waypoint.png"
+    },
+    {
+      "time_s": 29.966666666666246,
+      "gripper": {
+        "position": [
+          0.46421733498573303,
+          -0.13403233885765076,
+          1.2795674800872803
+        ],
+        "orientation": [
+          -0.0015856244135648012,
+          0.7073506712913513,
+          -0.7068681716918945,
+          0.001085798372514546
+        ],
+        "width": 0.07899999076128006,
+        "commanded_width": 0.079
+      },
+      "objects": {
+        "clawhauser_hang": {
+          "position": [
+            0.4696319103240967,
+            0.04119962453842163,
+            0.8980385065078735
+          ],
+          "minimum_z": 0.801742434501648,
+          "maximum_z": 1.028446912765503,
+          "bounds_min": [
+            0.41549646854400635,
+            0.0036871670745313168,
+            0.801742434501648
+          ],
+          "bounds_max": [
+            0.5245831608772278,
+            0.07643171399831772,
+            1.028446912765503
+          ],
+          "loop_center_world_m": [
+            0.47609052062034607,
+            0.041891999542713165,
+            0.9901219606399536
+          ],
+          "hole_center_world_m": [
+            0.476012259721756,
+            0.042157210409641266,
+            1.0007716417312622
+          ],
+          "hole_axis_world": [
+            -0.14516682922840118,
+            0.9890455007553101,
+            -0.026749515905976295
+          ]
+        }
+      },
+      "hanging": {
+        "rod_axis_winding": -1.0,
+        "minimum_hole_engagement_m": 0.0051007990539073955,
+        "maximum_hole_engagement_m": 0.017772400081157685,
+        "loop_center_world_m": [
+          0.47609052062034607,
+          0.041891999542713165,
+          0.9901219606399536
+        ],
+        "hole_center_world_m": [
+          0.476012259721756,
+          0.042157210409641266,
+          1.0007716417312622
+        ],
+        "hole_axis_world": [
+          -0.14516682922840118,
+          0.9890455007553101,
+          -0.026749515905976295
+        ],
+        "rod_engagement_m": 0.012157210409641267,
+        "finger_proximity_particles": 0,
+        "rod_loop_proximity_particles": 23,
+        "spring_strain_max": 0.21943257305074182,
+        "spring_strain_p99": 0.028679133832530446
+      },
+      "mesh_quality": {
+        "representation": "mass_spring",
+        "inverted_tet_substeps_by_part": [],
+        "nonfinite_tet_substeps_by_part": [],
+        "spring_strain_max_so_far": 0.7383864629329834,
+        "spring_strain_p99_max_so_far": 0.1834131727914871,
+        "settled_strain_limit": 1.0,
+        "strain_p99_limit": 0.5
+      },
+      "label": "final",
+      "waypoint_index": 16,
+      "action_index": null,
+      "screenshot": "/workspace/diagen/clawhauser-task/simpact-campaign-v5-ms-panda/trials/mass_spring/trial-4/confirmation/attempt_000/016_final.png"
+    }
+  ],
+  "outcome": {
+    "success": false,
+    "valid": true,
+    "lifted": true,
+    "placed": false,
+    "released": true,
+    "supported": true,
+    "settled": true,
+    "gate_definition": "unified_geometric_v1",
+    "representation": "mass_spring",
+    "lifted_m": 0.35312122106552124,
+    "minimum_final_absolute_winding": 0.9999999999999999,
+    "minimum_final_hole_engagement_m": 0.005096220672130586,
+    "maximum_final_hole_engagement_m": 0.01777320846915245,
+    "maximum_final_loop_x_offset_m": 0.0027518361371172695,
+    "minimum_final_jaw_width_m": 0.07899999076128006,
+    "maximum_final_finger_proximity_particles": 0,
+    "minimum_final_rod_loop_proximity_particles": 23,
+    "final_clearance_m": 0.046738858334720135,
+    "final_position_world_m": [
+      0.4696319103240967,
+      0.04119962453842163,
+      0.8980385065078735
+    ],
+    "final_drift_m": 3.719834583286386e-05,
+    "final_peak_speed_m_s": 0.00034269849127223476,
+    "model_validity": {
+      "check": "settled spring strain below the limit and 99th-percentile strain below its limit",
+      "settled_strain_max": 0.21951321022405423,
+      "strain_p99_max": 0.1834131727914871,
+      "representation": "mass_spring",
+      "inverted_tet_substeps_by_part": [],
+      "nonfinite_tet_substeps_by_part": [],
+      "spring_strain_max_so_far": 0.7383864629329834,
+      "spring_strain_p99_max_so_far": 0.1834131727914871,
+      "settled_strain_limit": 1.0,
+      "strain_p99_limit": 0.5
+    },
+    "mesh_quality": {
+      "representation": "mass_spring",
+      "inverted_tet_substeps_by_part": [],
+      "nonfinite_tet_substeps_by_part": [],
+      "spring_strain_max_so_far": 0.7383864629329834,
+      "spring_strain_p99_max_so_far": 0.1834131727914871,
+      "settled_strain_limit": 1.0,
+      "strain_p99_limit": 0.5
+    },
+    "reason": "placed"
+  },
+  "max_ik_position_error_m": 1.0016368510590547e-06,
+  "max_ik_orientation_error_rad": 1.7580844406788976e-06,
+  "timing": {
+    "build_seconds": 7.267068390967324,
+    "execution_with_readback_and_images_seconds": 181.71788328210823,
+    "wall_seconds": 202.13380584609695
+  },
+  "video": {
+    "path": "/workspace/diagen/clawhauser-task/simpact-campaign-v5-ms-panda/trials/mass_spring/trial-4/confirmation/attempt_000/replay.mp4",
+    "fps": 30,
+    "frames": 899
+  },
+  "source_rollout_path": "/workspace/diagen/clawhauser-task/simpact-campaign-v5-ms-panda/trials/mass_spring/trial-4/confirmation/attempt_000/rollout.json",
+  "verdict": {
+    "success": false,
+    "confidence": 0.99,
+    "reason": "[Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": true, \"lifted\": true, \"placed\": false, \"released\": true, \"supported\": true, \"settled\": true, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"mass_spring\", \"lifted_m\": 0.35312122106552124, \"minimum_final_absolute_winding\": 0.9999999999999999, \"minimum_final_hole_engagement_m\": 0.005096220672130586, \"maximum_final_hole_engagement_m\": 0.01777320846915245, \"maximum_final_loop_x_offset_m\": 0.0027518361371172695, \"minimum_final_jaw_width_m\": 0.07899999076128006, \"maximum_final_finger_proximity_particles\": 0, \"minimum_final_rod_loop_proximity_particles\": 23, \"final_clearance_m\": 0.046738858334720135, \"final_position_world_m\": [0.4696319103240967, 0.04119962453842163, 0.8980385065078735], \"final_drift_m\": 3.719834583286386e-05, \"final_peak_speed_m_s\": 0.00034269849127223476, \"model_validity\": {\"check\": \"settled spring strain below the limit and 99th-percentile strain below its limit\", \"settled_strain_max\": 0.21951321022405423, \"strain_p99_max\": 0.1834131727914871, \"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 0.7383864629329834, \"spring_strain_p99_max_so_far\": 0.1834131727914871, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"mesh_quality\": {\"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 0.7383864629329834, \"spring_strain_p99_max_so_far\": 0.1834131727914871, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"reason\": \"placed\"}] The released toy is stable, clear of the table, and supported by the rod, but the ring is not fully inboard: minimum inner-contour engagement during settling is 0.0051 m, below the required 0.010 m. The measured outcome fails the gate.",
+    "remaining": "Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": true, \"lifted\": true, \"placed\": false, \"released\": true, \"supported\": true, \"settled\": true, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"mass_spring\", \"lifted_m\": 0.35312122106552124, \"minimum_final_absolute_winding\": 0.9999999999999999, \"minimum_final_hole_engagement_m\": 0.005096220672130586, \"maximum_final_hole_engagement_m\": 0.01777320846915245, \"maximum_final_loop_x_offset_m\": 0.0027518361371172695, \"minimum_final_jaw_width_m\": 0.07899999076128006, \"maximum_final_finger_proximity_particles\": 0, \"minimum_final_rod_loop_proximity_particles\": 23, \"final_clearance_m\": 0.046738858334720135, \"final_position_world_m\": [0.4696319103240967, 0.04119962453842163, 0.8980385065078735], \"final_drift_m\": 3.719834583286386e-05, \"final_peak_speed_m_s\": 0.00034269849127223476, \"model_validity\": {\"check\": \"settled spring strain below the limit and 99th-percentile strain below its limit\", \"settled_strain_max\": 0.21951321022405423, \"strain_p99_max\": 0.1834131727914871, \"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 0.7383864629329834, \"spring_strain_p99_max_so_far\": 0.1834131727914871, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"mesh_quality\": {\"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 0.7383864629329834, \"spring_strain_p99_max_so_far\": 0.1834131727914871, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"reason\": \"placed\"}; Insert the ring farther along the rod before release so the entire inner contour remains at least 0.010 m past the free tip throughout settling; then release and withdraw."
+  }
+}

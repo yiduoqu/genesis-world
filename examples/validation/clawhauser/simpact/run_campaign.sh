@@ -14,11 +14,14 @@
 #   VLM_MODEL      Codex model [gpt-6-sol]
 #   WAIT_FOR_FITS  wait for the MODELS' fits' done markers in $T/logs/calibration-s1 [1]
 #   RETRY_ERRORS   rerun a trial whose planner record says error [1]
+#   FIRSTS         with PARALLEL=1, which chains to run here (e.g. "1" on one machine, "2" on another) [all]
+#   CAMPAIGN_DIR   directory holding worker.py, plan.py and prompts/ (e.g. ../ms_panda/simpact) [this directory]
 #
 # The directory layout under T is the one setup_hybrid_line.sh builds (and the calibration pod's).
 set -uo pipefail
 T=${T:-/workspace/diagen/clawhauser-task}
-here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+shared=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+here=${CAMPAIGN_DIR:-$shared}
 root=$T/simpact
 planner=$root/part-aware-sim-control
 out=${OUT:-$T/simpact-campaign}
@@ -52,7 +55,7 @@ fi
 
 if [[ ! -s $params ]]; then
     # shellcheck disable=SC2086
-    "$sim_py" "$here/select_parameters.py" --calibration "$T/calibration" --models $models \
+    "$sim_py" "$shared/select_parameters.py" --calibration "$T/calibration" --models $models \
         --observations "$T/recordings/calibration-1-tail-bend/observations" --out "$params" >> "$log" 2>&1 \
         || { say "parameter selection failed, see $log"; exit 2; }
 fi
@@ -111,7 +114,7 @@ chain() {
 
 if [[ ${PARALLEL:-1} == 1 ]]; then
     for model in $models; do
-        for first in $(seq 1 "$per_model"); do chain "$model" "$first" & done
+        for first in ${FIRSTS:-$(seq 1 "$per_model")}; do chain "$model" "$first" & done
     done
     wait
 else
@@ -119,6 +122,6 @@ else
         for model in $models; do trial "$model" "$n"; done
     done
 fi
-"$sim_py" "$here/summarize.py" --campaign "$out" >> "$log" 2>&1
+"$sim_py" "$shared/summarize.py" --campaign "$out" >> "$log" 2>&1
 say "done"
 touch "$out/campaign.done"

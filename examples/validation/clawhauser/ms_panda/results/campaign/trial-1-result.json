@@ -1,0 +1,624 @@
+{
+  "status": "failure",
+  "success": false,
+  "planning_success": false,
+  "confirmation_success": null,
+  "provider": "codex",
+  "model": "gpt-6-sol",
+  "simpact_revision": "692aab2bb92e4df324d28c76630d17b08e814287",
+  "instruction": "Pick up Clawhauser, thread its ring onto the rod, release and withdraw so it remains hanging.",
+  "requested_proposal_count": 10,
+  "actual_proposal_count": 10,
+  "max_refinement_iterations": 3,
+  "refinement_iterations": 3,
+  "planning_rollouts_attempted": 13,
+  "planning_rollouts_completed": 13,
+  "planning_rollouts_rejected": 0,
+  "confirmation_rollouts_attempted": 0,
+  "confirmation_rollouts_completed": 0,
+  "confirmation_rollouts_rejected": 0,
+  "invalid_proposals": [],
+  "attempts": [
+    {
+      "stage": "verify_candidate",
+      "kind": "candidate",
+      "index": 0,
+      "rollout_path": "/workspace/diagen/clawhauser-task/simpact-campaign-v5-ms-panda/trials/mass_spring/trial-1/rollouts/rollout_000.json",
+      "verdict": {
+        "success": false,
+        "confidence": 0.99,
+        "reason": "[Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": true, \"lifted\": true, \"placed\": false, \"released\": false, \"supported\": false, \"settled\": true, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"mass_spring\", \"lifted_m\": 0.06733542680740356, \"minimum_final_absolute_winding\": 4.141347241488954e-19, \"minimum_final_hole_engagement_m\": 0.10111978769302368, \"maximum_final_hole_engagement_m\": 0.13964375972747803, \"maximum_final_loop_x_offset_m\": 0.1703638047415601, \"minimum_final_jaw_width_m\": 0.0812373628616333, \"maximum_final_finger_proximity_particles\": 30, \"minimum_final_rod_loop_proximity_particles\": 0, \"final_clearance_m\": -0.0005185650661587715, \"final_position_world_m\": [0.3932531774044037, 0.1382606327533722, 0.7885857224464417], \"final_drift_m\": 0.00025293015226234976, \"final_peak_speed_m_s\": 0.0005774665821418185, \"model_validity\": {\"check\": \"settled spring strain below the limit and 99th-percentile strain below its limit\", \"settled_strain_max\": 0.12107736890681098, \"strain_p99_max\": 0.18425868959871475, \"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 0.7924533199949084, \"spring_strain_p99_max_so_far\": 0.18425868959871475, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"mesh_quality\": {\"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 0.7924533199949084, \"spring_strain_p99_max_so_far\": 0.18425868959871475, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"reason\": \"placed, released, supported\"}] The toy was lifted but did not hang. Final rod-axis winding was effectively zero, the ring was 0.170 m off the rod in x, and part of its inner contour extended beyond the 0.120 m rod. The toy rested on the table, with clearance below zero, and 30 particles remained near a finger. Spring integrity and settling passed, but threading, release, and support did not.",
+        "remaining": "Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": true, \"lifted\": true, \"placed\": false, \"released\": false, \"supported\": false, \"settled\": true, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"mass_spring\", \"lifted_m\": 0.06733542680740356, \"minimum_final_absolute_winding\": 4.141347241488954e-19, \"minimum_final_hole_engagement_m\": 0.10111978769302368, \"maximum_final_hole_engagement_m\": 0.13964375972747803, \"maximum_final_loop_x_offset_m\": 0.1703638047415601, \"minimum_final_jaw_width_m\": 0.0812373628616333, \"maximum_final_finger_proximity_particles\": 30, \"minimum_final_rod_loop_proximity_particles\": 0, \"final_clearance_m\": -0.0005185650661587715, \"final_position_world_m\": [0.3932531774044037, 0.1382606327533722, 0.7885857224464417], \"final_drift_m\": 0.00025293015226234976, \"final_peak_speed_m_s\": 0.0005774665821418185, \"model_validity\": {\"check\": \"settled spring strain below the limit and 99th-percentile strain below its limit\", \"settled_strain_max\": 0.12107736890681098, \"strain_p99_max\": 0.18425868959871475, \"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 0.7924533199949084, \"spring_strain_p99_max_so_far\": 0.18425868959871475, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"mesh_quality\": {\"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 0.7924533199949084, \"spring_strain_p99_max_so_far\": 0.18425868959871475, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"reason\": \"placed, released, supported\"}; Regrasp and lift the toy clear of the table; align the entire ring with the rod tip, thread it until the full inner contour is within the rod length, transfer the toy\u2019s weight to the rod, then open the jaws and withdraw without dragging the toy."
+      }
+    },
+    {
+      "stage": "verify_candidate",
+      "kind": "candidate",
+      "index": 1,
+      "rollout_path": "/workspace/diagen/clawhauser-task/simpact-campaign-v5-ms-panda/trials/mass_spring/trial-1/rollouts/rollout_001.json",
+      "verdict": {
+        "success": false,
+        "confidence": 0.99,
+        "reason": "[Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": false, \"released\": false, \"supported\": false, \"settled\": true, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"mass_spring\", \"lifted_m\": 0.06775563955307007, \"minimum_final_absolute_winding\": 0.0, \"minimum_final_hole_engagement_m\": 0.1507779222726822, \"maximum_final_hole_engagement_m\": 0.1983233106136322, \"maximum_final_loop_x_offset_m\": 0.02090447251385319, \"minimum_final_jaw_width_m\": 0.08034442567825317, \"maximum_final_finger_proximity_particles\": 62, \"minimum_final_rod_loop_proximity_particles\": 0, \"final_clearance_m\": 0.0013238145038485527, \"final_position_world_m\": [0.45276138186454773, 0.14426621794700623, 0.7936339378356934], \"final_drift_m\": 0.0008975061129049338, \"final_peak_speed_m_s\": 0.0037011780501859082, \"model_validity\": {\"check\": \"settled spring strain below the limit and 99th-percentile strain below its limit\", \"settled_strain_max\": 1.5965955718659632, \"strain_p99_max\": 0.4048427615834183, \"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 1.5965955718659632, \"spring_strain_p99_max_so_far\": 0.4048427615834183, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"mesh_quality\": {\"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 1.5965955718659632, \"spring_strain_p99_max_so_far\": 0.4048427615834183, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"reason\": \"valid, placed, released, supported\"}] The toy was lifted but never threaded or left hanging. Final rod-axis winding is 0; the ring\u2019s inner contour lies 0.151\u20130.198 m from the free tip, beyond the 0.120 m rod. The toy is only 0.0013 m above the table, 62 particles remain near a finger, and maximum spring strain 1.60 exceeds the 1.0 limit.",
+        "remaining": "Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": false, \"released\": false, \"supported\": false, \"settled\": true, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"mass_spring\", \"lifted_m\": 0.06775563955307007, \"minimum_final_absolute_winding\": 0.0, \"minimum_final_hole_engagement_m\": 0.1507779222726822, \"maximum_final_hole_engagement_m\": 0.1983233106136322, \"maximum_final_loop_x_offset_m\": 0.02090447251385319, \"minimum_final_jaw_width_m\": 0.08034442567825317, \"maximum_final_finger_proximity_particles\": 62, \"minimum_final_rod_loop_proximity_particles\": 0, \"final_clearance_m\": 0.0013238145038485527, \"final_position_world_m\": [0.45276138186454773, 0.14426621794700623, 0.7936339378356934], \"final_drift_m\": 0.0008975061129049338, \"final_peak_speed_m_s\": 0.0037011780501859082, \"model_validity\": {\"check\": \"settled spring strain below the limit and 99th-percentile strain below its limit\", \"settled_strain_max\": 1.5965955718659632, \"strain_p99_max\": 0.4048427615834183, \"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 1.5965955718659632, \"spring_strain_p99_max_so_far\": 0.4048427615834183, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"mesh_quality\": {\"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 1.5965955718659632, \"spring_strain_p99_max_so_far\": 0.4048427615834183, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"reason\": \"valid, placed, released, supported\"}; Regrasp securely, lift and orient the ring to the rod axis, guide the entire inner contour over the free tip and inboard along the rod, then lower to transfer the toy\u2019s weight. Open the jaws and withdraw without contacting the toy; verify threading, at least 0.020 m table clearance, zero finger proximity, and acceptable spring strain throughout settling."
+      }
+    },
+    {
+      "stage": "verify_candidate",
+      "kind": "candidate",
+      "index": 2,
+      "rollout_path": "/workspace/diagen/clawhauser-task/simpact-campaign-v5-ms-panda/trials/mass_spring/trial-1/rollouts/rollout_002.json",
+      "verdict": {
+        "success": false,
+        "confidence": 0.99,
+        "reason": "[Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": false, \"released\": false, \"supported\": false, \"settled\": true, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"mass_spring\", \"lifted_m\": 0.06742316484451294, \"minimum_final_absolute_winding\": 3.8825130388958944e-20, \"minimum_final_hole_engagement_m\": 0.16473905861377716, \"maximum_final_hole_engagement_m\": 0.21419967830181122, \"maximum_final_loop_x_offset_m\": 0.058220288201032755, \"minimum_final_jaw_width_m\": 0.08130037242174148, \"maximum_final_finger_proximity_particles\": 55, \"minimum_final_rod_loop_proximity_particles\": 0, \"final_clearance_m\": -0.003082101233303547, \"final_position_world_m\": [0.43927857279777527, 0.1426713615655899, 0.7817288041114807], \"final_drift_m\": 0.0001890472095457027, \"final_peak_speed_m_s\": 0.0005265038062048258, \"model_validity\": {\"check\": \"settled spring strain below the limit and 99th-percentile strain below its limit\", \"settled_strain_max\": 2.486219617043736, \"strain_p99_max\": 0.4145972478296612, \"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 2.486219617043736, \"spring_strain_p99_max_so_far\": 0.4145972478296612, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"mesh_quality\": {\"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 2.486219617043736, \"spring_strain_p99_max_so_far\": 0.4145972478296612, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"reason\": \"valid, placed, released, supported\"}] The toy was lifted but never threaded or hung. Final winding is approximately zero, the ring center is 0.058 m off the rod in x, and the inner contour extends 0.214 m from the rod tip, beyond its 0.120 m length. The toy rests at the table, remains near the fingers, and spring strain exceeds its limit.",
+        "remaining": "Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": false, \"released\": false, \"supported\": false, \"settled\": true, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"mass_spring\", \"lifted_m\": 0.06742316484451294, \"minimum_final_absolute_winding\": 3.8825130388958944e-20, \"minimum_final_hole_engagement_m\": 0.16473905861377716, \"maximum_final_hole_engagement_m\": 0.21419967830181122, \"maximum_final_loop_x_offset_m\": 0.058220288201032755, \"minimum_final_jaw_width_m\": 0.08130037242174148, \"maximum_final_finger_proximity_particles\": 55, \"minimum_final_rod_loop_proximity_particles\": 0, \"final_clearance_m\": -0.003082101233303547, \"final_position_world_m\": [0.43927857279777527, 0.1426713615655899, 0.7817288041114807], \"final_drift_m\": 0.0001890472095457027, \"final_peak_speed_m_s\": 0.0005265038062048258, \"model_validity\": {\"check\": \"settled spring strain below the limit and 99th-percentile strain below its limit\", \"settled_strain_max\": 2.486219617043736, \"strain_p99_max\": 0.4145972478296612, \"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 2.486219617043736, \"spring_strain_p99_max_so_far\": 0.4145972478296612, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"mesh_quality\": {\"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 2.486219617043736, \"spring_strain_p99_max_so_far\": 0.4145972478296612, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"reason\": \"valid, placed, released, supported\"}; Regrasp and orient the ring at the rod tip, align it with the rod axis, advance the entire inner contour onto the rod, then release and withdraw while keeping the toy clear of the table and avoiding excess spring strain."
+      }
+    },
+    {
+      "stage": "verify_candidate",
+      "kind": "candidate",
+      "index": 3,
+      "rollout_path": "/workspace/diagen/clawhauser-task/simpact-campaign-v5-ms-panda/trials/mass_spring/trial-1/rollouts/rollout_003.json",
+      "verdict": {
+        "success": false,
+        "confidence": 0.99,
+        "reason": "[Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": true, \"lifted\": true, \"placed\": false, \"released\": false, \"supported\": false, \"settled\": false, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"mass_spring\", \"lifted_m\": 0.06733870506286621, \"minimum_final_absolute_winding\": 6.90224540248159e-20, \"minimum_final_hole_engagement_m\": 0.3700197052955627, \"maximum_final_hole_engagement_m\": 0.42458045601844785, \"maximum_final_loop_x_offset_m\": 0.022962263270078775, \"minimum_final_jaw_width_m\": 0.079020971596241, \"maximum_final_finger_proximity_particles\": 7, \"minimum_final_rod_loop_proximity_particles\": 0, \"final_clearance_m\": -0.00303602684289217, \"final_position_world_m\": [0.4307939112186432, 0.3616389036178589, 0.8330830335617065], \"final_drift_m\": 0.01472319697733704, \"final_peak_speed_m_s\": 0.03778859368640028, \"model_validity\": {\"check\": \"settled spring strain below the limit and 99th-percentile strain below its limit\", \"settled_strain_max\": 0.4650335030038264, \"strain_p99_max\": 0.18532150069911826, \"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 0.7946243996364204, \"spring_strain_p99_max_so_far\": 0.18532150069911826, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"mesh_quality\": {\"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 0.7946243996364204, \"spring_strain_p99_max_so_far\": 0.18532150069911826, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"reason\": \"placed, released, supported, settled\"}] The toy was lifted but never threaded or left hanging. Final absolute rod winding is effectively zero; the ring's inner contour lies 0.370\u20130.425 m past the rod tip, beyond the 0.12 m rod length. The toy touches the table, remains near the fingers, and is still moving. Spring integrity passes.",
+        "remaining": "Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": true, \"lifted\": true, \"placed\": false, \"released\": false, \"supported\": false, \"settled\": false, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"mass_spring\", \"lifted_m\": 0.06733870506286621, \"minimum_final_absolute_winding\": 6.90224540248159e-20, \"minimum_final_hole_engagement_m\": 0.3700197052955627, \"maximum_final_hole_engagement_m\": 0.42458045601844785, \"maximum_final_loop_x_offset_m\": 0.022962263270078775, \"minimum_final_jaw_width_m\": 0.079020971596241, \"maximum_final_finger_proximity_particles\": 7, \"minimum_final_rod_loop_proximity_particles\": 0, \"final_clearance_m\": -0.00303602684289217, \"final_position_world_m\": [0.4307939112186432, 0.3616389036178589, 0.8330830335617065], \"final_drift_m\": 0.01472319697733704, \"final_peak_speed_m_s\": 0.03778859368640028, \"model_validity\": {\"check\": \"settled spring strain below the limit and 99th-percentile strain below its limit\", \"settled_strain_max\": 0.4650335030038264, \"strain_p99_max\": 0.18532150069911826, \"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 0.7946243996364204, \"spring_strain_p99_max_so_far\": 0.18532150069911826, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"mesh_quality\": {\"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 0.7946243996364204, \"spring_strain_p99_max_so_far\": 0.18532150069911826, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"reason\": \"placed, released, supported, settled\"}; Regrasp securely, align the ring with the rod tip, insert the entire inner contour within the rod length while maintaining rod-axis winding, then lower to transfer the toy's weight to the rod. Open the jaws, withdraw clear of the toy, and allow it to settle fully above the table."
+      }
+    },
+    {
+      "stage": "verify_candidate",
+      "kind": "candidate",
+      "index": 4,
+      "rollout_path": "/workspace/diagen/clawhauser-task/simpact-campaign-v5-ms-panda/trials/mass_spring/trial-1/rollouts/rollout_004.json",
+      "verdict": {
+        "success": false,
+        "confidence": 0.99,
+        "reason": "[Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": true, \"lifted\": true, \"placed\": false, \"released\": true, \"supported\": false, \"settled\": true, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"mass_spring\", \"lifted_m\": 0.06738179922103882, \"minimum_final_absolute_winding\": 1.380449080496318e-19, \"minimum_final_hole_engagement_m\": -0.0373933657258749, \"maximum_final_hole_engagement_m\": 0.0043386419117450725, \"maximum_final_loop_x_offset_m\": 0.14947821800297367, \"minimum_final_jaw_width_m\": 0.08082251453399658, \"maximum_final_finger_proximity_particles\": 0, \"minimum_final_rod_loop_proximity_particles\": 0, \"final_clearance_m\": -0.0005118297412991524, \"final_position_world_m\": [0.37449339032173157, 0.09731560945510864, 0.7902492880821228], \"final_drift_m\": 0.0005951998017779392, \"final_peak_speed_m_s\": 0.0016889816780924702, \"model_validity\": {\"check\": \"settled spring strain below the limit and 99th-percentile strain below its limit\", \"settled_strain_max\": 0.25246768500572847, \"strain_p99_max\": 0.18548198579235967, \"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 0.7930533698347219, \"spring_strain_p99_max_so_far\": 0.18548198579235967, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"mesh_quality\": {\"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 0.7930533698347219, \"spring_strain_p99_max_so_far\": 0.18548198579235967, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"reason\": \"placed, supported\"}] The toy was lifted and released, but its ring never threaded onto the rod. Final absolute winding is effectively zero, minimum inner-contour engagement is -0.0374 m, and the loop is 0.1495 m off the rod in x. The toy rests on the table with -0.0005 m clearance. The mass-spring integrity check passes, but the hanging goal fails.",
+        "remaining": "Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": true, \"lifted\": true, \"placed\": false, \"released\": true, \"supported\": false, \"settled\": true, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"mass_spring\", \"lifted_m\": 0.06738179922103882, \"minimum_final_absolute_winding\": 1.380449080496318e-19, \"minimum_final_hole_engagement_m\": -0.0373933657258749, \"maximum_final_hole_engagement_m\": 0.0043386419117450725, \"maximum_final_loop_x_offset_m\": 0.14947821800297367, \"minimum_final_jaw_width_m\": 0.08082251453399658, \"maximum_final_finger_proximity_particles\": 0, \"minimum_final_rod_loop_proximity_particles\": 0, \"final_clearance_m\": -0.0005118297412991524, \"final_position_world_m\": [0.37449339032173157, 0.09731560945510864, 0.7902492880821228], \"final_drift_m\": 0.0005951998017779392, \"final_peak_speed_m_s\": 0.0016889816780924702, \"model_validity\": {\"check\": \"settled spring strain below the limit and 99th-percentile strain below its limit\", \"settled_strain_max\": 0.25246768500572847, \"strain_p99_max\": 0.18548198579235967, \"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 0.7930533698347219, \"spring_strain_p99_max_so_far\": 0.18548198579235967, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"mesh_quality\": {\"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 0.7930533698347219, \"spring_strain_p99_max_so_far\": 0.18548198579235967, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"reason\": \"placed, supported\"}; Regrasp and lift the toy clear of the table, align the ring with the rod tip in x and height, insert until the entire inner contour is at least 0.010 m inboard, then transfer its weight to the rod before opening the jaws and withdrawing. Verify winding, clearance, and stability through the settling window."
+      }
+    },
+    {
+      "stage": "verify_candidate",
+      "kind": "candidate",
+      "index": 5,
+      "rollout_path": "/workspace/diagen/clawhauser-task/simpact-campaign-v5-ms-panda/trials/mass_spring/trial-1/rollouts/rollout_005.json",
+      "verdict": {
+        "success": false,
+        "confidence": 0.99,
+        "reason": "[Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": true, \"lifted\": true, \"placed\": false, \"released\": false, \"supported\": false, \"settled\": true, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"mass_spring\", \"lifted_m\": 0.06571221351623535, \"minimum_final_absolute_winding\": 6.902245402481591e-19, \"minimum_final_hole_engagement_m\": 0.14559128999710083, \"maximum_final_hole_engagement_m\": 0.18556375920772553, \"maximum_final_loop_x_offset_m\": 0.15918334428852665, \"minimum_final_jaw_width_m\": 0.08127557688951492, \"maximum_final_finger_proximity_particles\": 26, \"minimum_final_rod_loop_proximity_particles\": 0, \"final_clearance_m\": -0.0016849087551236153, \"final_position_world_m\": [0.3985469937324524, 0.15536196529865265, 0.7880957126617432], \"final_drift_m\": 0.0002175899360791951, \"final_peak_speed_m_s\": 0.008635461054564014, \"model_validity\": {\"check\": \"settled spring strain below the limit and 99th-percentile strain below its limit\", \"settled_strain_max\": 0.2514682629355718, \"strain_p99_max\": 0.1980004244645489, \"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 1.0031372001034118, \"spring_strain_p99_max_so_far\": 0.1980004244645489, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"mesh_quality\": {\"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 1.0031372001034118, \"spring_strain_p99_max_so_far\": 0.1980004244645489, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"reason\": \"placed, released, supported\"}] The toy was lifted but ended on the table, not hanging. Final rod-axis winding is effectively zero; the ring is 0.159 m off the rod in x, and its inner contour lies 0.146\u20130.186 m from the free end, beyond the 0.120 m rod. Clearance is negative and 26 toy particles remain near the fingers. The measured outcome also reports no release or rod support.",
+        "remaining": "Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": true, \"lifted\": true, \"placed\": false, \"released\": false, \"supported\": false, \"settled\": true, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"mass_spring\", \"lifted_m\": 0.06571221351623535, \"minimum_final_absolute_winding\": 6.902245402481591e-19, \"minimum_final_hole_engagement_m\": 0.14559128999710083, \"maximum_final_hole_engagement_m\": 0.18556375920772553, \"maximum_final_loop_x_offset_m\": 0.15918334428852665, \"minimum_final_jaw_width_m\": 0.08127557688951492, \"maximum_final_finger_proximity_particles\": 26, \"minimum_final_rod_loop_proximity_particles\": 0, \"final_clearance_m\": -0.0016849087551236153, \"final_position_world_m\": [0.3985469937324524, 0.15536196529865265, 0.7880957126617432], \"final_drift_m\": 0.0002175899360791951, \"final_peak_speed_m_s\": 0.008635461054564014, \"model_validity\": {\"check\": \"settled spring strain below the limit and 99th-percentile strain below its limit\", \"settled_strain_max\": 0.2514682629355718, \"strain_p99_max\": 0.1980004244645489, \"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 1.0031372001034118, \"spring_strain_p99_max_so_far\": 0.1980004244645489, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"mesh_quality\": {\"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 1.0031372001034118, \"spring_strain_p99_max_so_far\": 0.1980004244645489, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"reason\": \"placed, released, supported\"}; Regrasp and lift the toy, align the ring with the rod axis, thread the entire inner contour over the free tip within the rod length, then transfer its weight to the rod. Open the jaws and withdraw until finger proximity is zero, and verify the whole toy remains at least 0.020 m above the table throughout settling."
+      }
+    },
+    {
+      "stage": "verify_candidate",
+      "kind": "candidate",
+      "index": 6,
+      "rollout_path": "/workspace/diagen/clawhauser-task/simpact-campaign-v5-ms-panda/trials/mass_spring/trial-1/rollouts/rollout_006.json",
+      "verdict": {
+        "success": false,
+        "confidence": 0.99,
+        "reason": "[Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": true, \"lifted\": true, \"placed\": false, \"released\": false, \"supported\": true, \"settled\": false, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"mass_spring\", \"lifted_m\": 0.06737524271011353, \"minimum_final_absolute_winding\": 1.380449080496318e-19, \"minimum_final_hole_engagement_m\": 0.34000679969787595, \"maximum_final_hole_engagement_m\": 0.391961635351181, \"maximum_final_loop_x_offset_m\": 0.004013171835600016, \"minimum_final_jaw_width_m\": 0.07902667129039764, \"maximum_final_finger_proximity_particles\": 9, \"minimum_final_rod_loop_proximity_particles\": 0, \"final_clearance_m\": 0.030315513722598553, \"final_position_world_m\": [0.442645400762558, 0.30080440640449524, 0.8397849798202515], \"final_drift_m\": 0.017760177748304157, \"final_peak_speed_m_s\": 0.04145658056157114, \"model_validity\": {\"check\": \"settled spring strain below the limit and 99th-percentile strain below its limit\", \"settled_strain_max\": 0.35286794670619825, \"strain_p99_max\": 0.2048936637429304, \"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 0.792313141037708, \"spring_strain_p99_max_so_far\": 0.2048936637429304, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"mesh_quality\": {\"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 0.792313141037708, \"spring_strain_p99_max_so_far\": 0.2048936637429304, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"reason\": \"placed, released, settled\"}] The toy was lifted but never threaded onto the rod. Final absolute winding is effectively zero, and inner-contour engagement is 0.340\u20130.392 m, beyond the 0.120 m rod. Despite open jaws, particles remain near the fingers; the toy also drifts 0.0178 m at up to 0.0415 m/s during settling. Spring integrity passes, but the toy is not released into a stable ring-supported hang.",
+        "remaining": "Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": true, \"lifted\": true, \"placed\": false, \"released\": false, \"supported\": true, \"settled\": false, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"mass_spring\", \"lifted_m\": 0.06737524271011353, \"minimum_final_absolute_winding\": 1.380449080496318e-19, \"minimum_final_hole_engagement_m\": 0.34000679969787595, \"maximum_final_hole_engagement_m\": 0.391961635351181, \"maximum_final_loop_x_offset_m\": 0.004013171835600016, \"minimum_final_jaw_width_m\": 0.07902667129039764, \"maximum_final_finger_proximity_particles\": 9, \"minimum_final_rod_loop_proximity_particles\": 0, \"final_clearance_m\": 0.030315513722598553, \"final_position_world_m\": [0.442645400762558, 0.30080440640449524, 0.8397849798202515], \"final_drift_m\": 0.017760177748304157, \"final_peak_speed_m_s\": 0.04145658056157114, \"model_validity\": {\"check\": \"settled spring strain below the limit and 99th-percentile strain below its limit\", \"settled_strain_max\": 0.35286794670619825, \"strain_p99_max\": 0.2048936637429304, \"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 0.792313141037708, \"spring_strain_p99_max_so_far\": 0.2048936637429304, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"mesh_quality\": {\"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 0.792313141037708, \"spring_strain_p99_max_so_far\": 0.2048936637429304, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"reason\": \"placed, released, settled\"}; Regrasp and align the ring with the rod\u2019s free tip, thread its full inner contour 0.010\u20130.120 m along the rod while maintaining winding of at least 0.5, then transfer the toy\u2019s weight to the rod, open and withdraw the fingers until proximity is zero, and allow it to settle stably clear of the table."
+      }
+    },
+    {
+      "stage": "verify_candidate",
+      "kind": "candidate",
+      "index": 7,
+      "rollout_path": "/workspace/diagen/clawhauser-task/simpact-campaign-v5-ms-panda/trials/mass_spring/trial-1/rollouts/rollout_007.json",
+      "verdict": {
+        "success": false,
+        "confidence": 0.99,
+        "reason": "[Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": true, \"lifted\": true, \"placed\": false, \"released\": false, \"supported\": false, \"settled\": false, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"mass_spring\", \"lifted_m\": 0.0672757625579834, \"minimum_final_absolute_winding\": 3.9687911064269143e-19, \"minimum_final_hole_engagement_m\": 0.13348478198051453, \"maximum_final_hole_engagement_m\": 0.1851498943567276, \"maximum_final_loop_x_offset_m\": 0.026648661537824747, \"minimum_final_jaw_width_m\": 0.08088687264919281, \"maximum_final_finger_proximity_particles\": 5, \"minimum_final_rod_loop_proximity_particles\": 0, \"final_clearance_m\": 0.0009641600772738457, \"final_position_world_m\": [0.4672960937023163, 0.10358437150716782, 0.7972152233123779], \"final_drift_m\": 0.003776949685829513, \"final_peak_speed_m_s\": 0.15452314761642935, \"model_validity\": {\"check\": \"settled spring strain below the limit and 99th-percentile strain below its limit\", \"settled_strain_max\": 0.6198434564893539, \"strain_p99_max\": 0.3210828824811399, \"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 0.9243055447388997, \"spring_strain_p99_max_so_far\": 0.3210828824811399, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"mesh_quality\": {\"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 0.9243055447388997, \"spring_strain_p99_max_so_far\": 0.3210828824811399, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"reason\": \"placed, released, supported, settled\"}] The toy was lifted but did not hang. Final rod-axis winding is effectively zero, the inner contour extends beyond the 0.12 m rod, and the loop is too far from the rod in x. The body rests near the table, remains close to a finger, and is still moving. Spring integrity passed.",
+        "remaining": "Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": true, \"lifted\": true, \"placed\": false, \"released\": false, \"supported\": false, \"settled\": false, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"mass_spring\", \"lifted_m\": 0.0672757625579834, \"minimum_final_absolute_winding\": 3.9687911064269143e-19, \"minimum_final_hole_engagement_m\": 0.13348478198051453, \"maximum_final_hole_engagement_m\": 0.1851498943567276, \"maximum_final_loop_x_offset_m\": 0.026648661537824747, \"minimum_final_jaw_width_m\": 0.08088687264919281, \"maximum_final_finger_proximity_particles\": 5, \"minimum_final_rod_loop_proximity_particles\": 0, \"final_clearance_m\": 0.0009641600772738457, \"final_position_world_m\": [0.4672960937023163, 0.10358437150716782, 0.7972152233123779], \"final_drift_m\": 0.003776949685829513, \"final_peak_speed_m_s\": 0.15452314761642935, \"model_validity\": {\"check\": \"settled spring strain below the limit and 99th-percentile strain below its limit\", \"settled_strain_max\": 0.6198434564893539, \"strain_p99_max\": 0.3210828824811399, \"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 0.9243055447388997, \"spring_strain_p99_max_so_far\": 0.3210828824811399, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"mesh_quality\": {\"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 0.9243055447388997, \"spring_strain_p99_max_so_far\": 0.3210828824811399, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"reason\": \"placed, released, supported, settled\"}; Regrasp and align the ring with the rod tip, thread the entire inner contour within the rod length, then transfer the toy\u2019s weight to the rod. Open and withdraw the jaws clear of the toy, leaving at least 0.020 m table clearance and allowing it to settle."
+      }
+    },
+    {
+      "stage": "verify_candidate",
+      "kind": "candidate",
+      "index": 8,
+      "rollout_path": "/workspace/diagen/clawhauser-task/simpact-campaign-v5-ms-panda/trials/mass_spring/trial-1/rollouts/rollout_008.json",
+      "verdict": {
+        "success": false,
+        "confidence": 0.99,
+        "reason": "[Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": true, \"lifted\": true, \"placed\": false, \"released\": true, \"supported\": false, \"settled\": true, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"mass_spring\", \"lifted_m\": 0.10051685571670532, \"minimum_final_absolute_winding\": 1.7255613506203977e-19, \"minimum_final_hole_engagement_m\": 0.10248598575592041, \"maximum_final_hole_engagement_m\": 0.11793893694877625, \"maximum_final_loop_x_offset_m\": 0.013176718310655477, \"minimum_final_jaw_width_m\": 0.07899997586011887, \"maximum_final_finger_proximity_particles\": 0, \"minimum_final_rod_loop_proximity_particles\": 0, \"final_clearance_m\": -0.0025304006412625313, \"final_position_world_m\": [0.4543554186820984, 0.06850326061248779, 0.7914104461669922], \"final_drift_m\": 1.2510099466682317e-06, \"final_peak_speed_m_s\": 4.423612431354648e-05, \"model_validity\": {\"check\": \"settled spring strain below the limit and 99th-percentile strain below its limit\", \"settled_strain_max\": 0.21181973390522035, \"strain_p99_max\": 0.11345482705557805, \"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 0.49042900156708147, \"spring_strain_p99_max_so_far\": 0.11345482705557805, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"mesh_quality\": {\"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 0.49042900156708147, \"spring_strain_p99_max_so_far\": 0.11345482705557805, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"reason\": \"placed, supported\"}] The toy was lifted and released, but it settled on the table rather than hanging. Final absolute rod-axis winding is effectively zero, the loop is 0.0132 m off the rod in x, and whole-toy clearance is \u22120.0025 m. No rod-loop proximity was measured. Spring integrity and settling passed.",
+        "remaining": "Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": true, \"lifted\": true, \"placed\": false, \"released\": true, \"supported\": false, \"settled\": true, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"mass_spring\", \"lifted_m\": 0.10051685571670532, \"minimum_final_absolute_winding\": 1.7255613506203977e-19, \"minimum_final_hole_engagement_m\": 0.10248598575592041, \"maximum_final_hole_engagement_m\": 0.11793893694877625, \"maximum_final_loop_x_offset_m\": 0.013176718310655477, \"minimum_final_jaw_width_m\": 0.07899997586011887, \"maximum_final_finger_proximity_particles\": 0, \"minimum_final_rod_loop_proximity_particles\": 0, \"final_clearance_m\": -0.0025304006412625313, \"final_position_world_m\": [0.4543554186820984, 0.06850326061248779, 0.7914104461669922], \"final_drift_m\": 1.2510099466682317e-06, \"final_peak_speed_m_s\": 4.423612431354648e-05, \"model_validity\": {\"check\": \"settled spring strain below the limit and 99th-percentile strain below its limit\", \"settled_strain_max\": 0.21181973390522035, \"strain_p99_max\": 0.11345482705557805, \"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 0.49042900156708147, \"spring_strain_p99_max_so_far\": 0.11345482705557805, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"mesh_quality\": {\"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 0.49042900156708147, \"spring_strain_p99_max_so_far\": 0.11345482705557805, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"reason\": \"placed, supported\"}; Regrasp and align the ring with the rod tip, move the entire inner contour onto the rod until measured winding reaches at least 0.5 and engagement remains in range, then transfer the toy\u2019s weight to the rod before opening the jaws and withdrawing. Verify at least 0.020 m table clearance throughout final settling."
+      }
+    },
+    {
+      "stage": "verify_candidate",
+      "kind": "candidate",
+      "index": 9,
+      "rollout_path": "/workspace/diagen/clawhauser-task/simpact-campaign-v5-ms-panda/trials/mass_spring/trial-1/rollouts/rollout_009.json",
+      "verdict": {
+        "success": false,
+        "confidence": 0.99,
+        "reason": "[Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": true, \"lifted\": true, \"placed\": false, \"released\": true, \"supported\": false, \"settled\": true, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"mass_spring\", \"lifted_m\": 0.09937214851379395, \"minimum_final_absolute_winding\": 1.9843955532134572e-19, \"minimum_final_hole_engagement_m\": 0.10113343715667725, \"maximum_final_hole_engagement_m\": 0.11836215972900391, \"maximum_final_loop_x_offset_m\": 0.01880458887034786, \"minimum_final_jaw_width_m\": 0.07899995350837707, \"maximum_final_finger_proximity_particles\": 0, \"minimum_final_rod_loop_proximity_particles\": 0, \"final_clearance_m\": -0.002514784224331379, \"final_position_world_m\": [0.45623764395713806, 0.06942914426326752, 0.7911842465400696], \"final_drift_m\": 9.195658577316528e-07, \"final_peak_speed_m_s\": 2.85017576145458e-05, \"model_validity\": {\"check\": \"settled spring strain below the limit and 99th-percentile strain below its limit\", \"settled_strain_max\": 0.21316824345543095, \"strain_p99_max\": 0.11892652376076505, \"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 0.508439771844718, \"spring_strain_p99_max_so_far\": 0.11892652376076505, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"mesh_quality\": {\"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 0.508439771844718, \"spring_strain_p99_max_so_far\": 0.11892652376076505, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"reason\": \"placed, supported\"}] The toy was lifted and released, but its ring did not thread onto the rod. Final absolute winding is effectively zero, the loop is 0.0188 m off the rod axis in x, and the toy rests on the table with \u22120.0025 m clearance. The measured outcome confirms it is unsupported by the rod. Spring integrity and settling passed.",
+        "remaining": "Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": true, \"lifted\": true, \"placed\": false, \"released\": true, \"supported\": false, \"settled\": true, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"mass_spring\", \"lifted_m\": 0.09937214851379395, \"minimum_final_absolute_winding\": 1.9843955532134572e-19, \"minimum_final_hole_engagement_m\": 0.10113343715667725, \"maximum_final_hole_engagement_m\": 0.11836215972900391, \"maximum_final_loop_x_offset_m\": 0.01880458887034786, \"minimum_final_jaw_width_m\": 0.07899995350837707, \"maximum_final_finger_proximity_particles\": 0, \"minimum_final_rod_loop_proximity_particles\": 0, \"final_clearance_m\": -0.002514784224331379, \"final_position_world_m\": [0.45623764395713806, 0.06942914426326752, 0.7911842465400696], \"final_drift_m\": 9.195658577316528e-07, \"final_peak_speed_m_s\": 2.85017576145458e-05, \"model_validity\": {\"check\": \"settled spring strain below the limit and 99th-percentile strain below its limit\", \"settled_strain_max\": 0.21316824345543095, \"strain_p99_max\": 0.11892652376076505, \"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 0.508439771844718, \"spring_strain_p99_max_so_far\": 0.11892652376076505, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"mesh_quality\": {\"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 0.508439771844718, \"spring_strain_p99_max_so_far\": 0.11892652376076505, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"reason\": \"placed, supported\"}; Regrasp the loop or tail, align the entire ring with the rod\u2019s free tip, insert until the inner contour is fully inboard and winding reaches at least 0.5 in magnitude, then transfer the toy\u2019s weight to the rod before opening the jaws and withdrawing. Verify at least 0.020 m table clearance throughout final settling."
+      }
+    },
+    {
+      "stage": "verify_refined",
+      "kind": "refined",
+      "index": 10,
+      "rollout_path": "/workspace/diagen/clawhauser-task/simpact-campaign-v5-ms-panda/trials/mass_spring/trial-1/rollouts/rollout_010.json",
+      "verdict": {
+        "success": false,
+        "confidence": 0.99,
+        "reason": "[Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": true, \"lifted\": true, \"placed\": false, \"released\": true, \"supported\": false, \"settled\": true, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"mass_spring\", \"lifted_m\": 0.1435164213180542, \"minimum_final_absolute_winding\": 5.521796321985272e-19, \"minimum_final_hole_engagement_m\": 0.08932603269815445, \"maximum_final_hole_engagement_m\": 0.12812304615974426, \"maximum_final_loop_x_offset_m\": 0.09481852356976139, \"minimum_final_jaw_width_m\": 0.07899999076128006, \"maximum_final_finger_proximity_particles\": 0, \"minimum_final_rod_loop_proximity_particles\": 0, \"final_clearance_m\": -0.0006985710933804512, \"final_position_world_m\": [0.44728636741638184, 0.07231832295656204, 0.7874006032943726], \"final_drift_m\": 1.5359765386647212e-07, \"final_peak_speed_m_s\": 3.6863436927955404e-06, \"model_validity\": {\"check\": \"settled spring strain below the limit and 99th-percentile strain below its limit\", \"settled_strain_max\": 0.5574183186602639, \"strain_p99_max\": 0.12077679123227607, \"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 0.5954507278087959, \"spring_strain_p99_max_so_far\": 0.12077679123227607, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"mesh_quality\": {\"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 0.5954507278087959, \"spring_strain_p99_max_so_far\": 0.12077679123227607, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"reason\": \"placed, supported\"}] The toy was lifted and released, but its ring never threaded onto the rod: final absolute winding is effectively zero, the contour extends beyond the 0.12 m rod (maximum engagement 0.128 m), and the loop is 0.095 m off the rod axis. The toy settled on the table with clearance \u22120.0007 m. The mass-spring integrity check passes.",
+        "remaining": "Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": true, \"lifted\": true, \"placed\": false, \"released\": true, \"supported\": false, \"settled\": true, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"mass_spring\", \"lifted_m\": 0.1435164213180542, \"minimum_final_absolute_winding\": 5.521796321985272e-19, \"minimum_final_hole_engagement_m\": 0.08932603269815445, \"maximum_final_hole_engagement_m\": 0.12812304615974426, \"maximum_final_loop_x_offset_m\": 0.09481852356976139, \"minimum_final_jaw_width_m\": 0.07899999076128006, \"maximum_final_finger_proximity_particles\": 0, \"minimum_final_rod_loop_proximity_particles\": 0, \"final_clearance_m\": -0.0006985710933804512, \"final_position_world_m\": [0.44728636741638184, 0.07231832295656204, 0.7874006032943726], \"final_drift_m\": 1.5359765386647212e-07, \"final_peak_speed_m_s\": 3.6863436927955404e-06, \"model_validity\": {\"check\": \"settled spring strain below the limit and 99th-percentile strain below its limit\", \"settled_strain_max\": 0.5574183186602639, \"strain_p99_max\": 0.12077679123227607, \"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 0.5954507278087959, \"spring_strain_p99_max_so_far\": 0.12077679123227607, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"mesh_quality\": {\"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 0.5954507278087959, \"spring_strain_p99_max_so_far\": 0.12077679123227607, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"reason\": \"placed, supported\"}; Regrasp and align the ring with the rod axis, pass the entire inner contour over the free tip until it is inboard of the rod, then lower to transfer the toy\u2019s weight to the rod. Release and withdraw only after the whole toy is clear of the table and the ring remains threaded through settling."
+      }
+    },
+    {
+      "stage": "verify_refined",
+      "kind": "refined",
+      "index": 11,
+      "rollout_path": "/workspace/diagen/clawhauser-task/simpact-campaign-v5-ms-panda/trials/mass_spring/trial-1/rollouts/rollout_011.json",
+      "verdict": {
+        "success": false,
+        "confidence": 0.99,
+        "reason": "[Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": true, \"lifted\": true, \"placed\": false, \"released\": true, \"supported\": false, \"settled\": true, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"mass_spring\", \"lifted_m\": 0.2428688406944275, \"minimum_final_absolute_winding\": 2.760898160992636e-19, \"minimum_final_hole_engagement_m\": 0.06410347044467926, \"maximum_final_hole_engagement_m\": 0.10427530229091644, \"maximum_final_loop_x_offset_m\": 0.11822723452633488, \"minimum_final_jaw_width_m\": 0.07899999821186066, \"maximum_final_finger_proximity_particles\": 0, \"minimum_final_rod_loop_proximity_particles\": 0, \"final_clearance_m\": -0.0007396386936306953, \"final_position_world_m\": [0.441896915435791, 0.08578415215015411, 0.787494957447052], \"final_drift_m\": 0.00011505874878768113, \"final_peak_speed_m_s\": 0.002556290485112126, \"model_validity\": {\"check\": \"settled spring strain below the limit and 99th-percentile strain below its limit\", \"settled_strain_max\": 0.05465795624000691, \"strain_p99_max\": 0.23996464247974728, \"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 0.9939866952014746, \"spring_strain_p99_max_so_far\": 0.23996464247974728, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"mesh_quality\": {\"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 0.9939866952014746, \"spring_strain_p99_max_so_far\": 0.23996464247974728, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"reason\": \"placed, supported\"}] The toy was lifted and released, but its ring never threaded onto the rod: final absolute winding is effectively zero, the loop is 0.118 m off the rod axis, and rod\u2013loop proximity is zero. The body settled on the table with clearance below zero. The jaws are open and spring integrity passes, but the toy is not rod supported.",
+        "remaining": "Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": true, \"lifted\": true, \"placed\": false, \"released\": true, \"supported\": false, \"settled\": true, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"mass_spring\", \"lifted_m\": 0.2428688406944275, \"minimum_final_absolute_winding\": 2.760898160992636e-19, \"minimum_final_hole_engagement_m\": 0.06410347044467926, \"maximum_final_hole_engagement_m\": 0.10427530229091644, \"maximum_final_loop_x_offset_m\": 0.11822723452633488, \"minimum_final_jaw_width_m\": 0.07899999821186066, \"maximum_final_finger_proximity_particles\": 0, \"minimum_final_rod_loop_proximity_particles\": 0, \"final_clearance_m\": -0.0007396386936306953, \"final_position_world_m\": [0.441896915435791, 0.08578415215015411, 0.787494957447052], \"final_drift_m\": 0.00011505874878768113, \"final_peak_speed_m_s\": 0.002556290485112126, \"model_validity\": {\"check\": \"settled spring strain below the limit and 99th-percentile strain below its limit\", \"settled_strain_max\": 0.05465795624000691, \"strain_p99_max\": 0.23996464247974728, \"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 0.9939866952014746, \"spring_strain_p99_max_so_far\": 0.23996464247974728, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"mesh_quality\": {\"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 0.9939866952014746, \"spring_strain_p99_max_so_far\": 0.23996464247974728, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"reason\": \"placed, supported\"}; Regrasp and align the ring with the rod axis, pass the entire inner contour over the free tip, then lower to transfer the toy\u2019s weight to the rod. Confirm winding \u22650.5 and whole-toy clearance \u22650.020 m before releasing and withdrawing."
+      }
+    },
+    {
+      "stage": "verify_refined",
+      "kind": "refined",
+      "index": 12,
+      "rollout_path": "/workspace/diagen/clawhauser-task/simpact-campaign-v5-ms-panda/trials/mass_spring/trial-1/rollouts/rollout_012.json",
+      "verdict": {
+        "success": false,
+        "confidence": 0.99,
+        "reason": "[Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": false, \"released\": false, \"supported\": true, \"settled\": true, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"mass_spring\", \"lifted_m\": 0.1056026816368103, \"minimum_final_absolute_winding\": 0.9999999999999999, \"minimum_final_hole_engagement_m\": 0.002274395227432252, \"maximum_final_hole_engagement_m\": 0.04103393226861954, \"maximum_final_loop_x_offset_m\": 0.034385302619279745, \"minimum_final_jaw_width_m\": 0.08020058476924896, \"maximum_final_finger_proximity_particles\": 12, \"minimum_final_rod_loop_proximity_particles\": 34, \"final_clearance_m\": 0.07297032605856657, \"final_position_world_m\": [0.561230480670929, 0.011532663367688656, 0.9152763485908508], \"final_drift_m\": 0.0001654645336682248, \"final_peak_speed_m_s\": 0.000773811621241378, \"model_validity\": {\"check\": \"settled spring strain below the limit and 99th-percentile strain below its limit\", \"settled_strain_max\": 4.07907420468274, \"strain_p99_max\": 1.0586423099322653, \"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 4.491512360148342, \"spring_strain_p99_max_so_far\": 1.0586423099322653, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"mesh_quality\": {\"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 4.491512360148342, \"spring_strain_p99_max_so_far\": 1.0586423099322653, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"reason\": \"valid, placed, released\"}] The toy was lifted and briefly threaded, but the final result is neither cleanly released nor valid. During settling, the ring\u2019s minimum inner-contour engagement is 0.0023 m (required 0.010 m), its x offset reaches 0.0344 m (allowed 0.010 m), and 12 toy particles remain near a finger. Mass-spring strain also exceeds both integrity limits. The open jaws and visual overlap do not override these measurements.",
+        "remaining": "Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": false, \"released\": false, \"supported\": true, \"settled\": true, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"mass_spring\", \"lifted_m\": 0.1056026816368103, \"minimum_final_absolute_winding\": 0.9999999999999999, \"minimum_final_hole_engagement_m\": 0.002274395227432252, \"maximum_final_hole_engagement_m\": 0.04103393226861954, \"maximum_final_loop_x_offset_m\": 0.034385302619279745, \"minimum_final_jaw_width_m\": 0.08020058476924896, \"maximum_final_finger_proximity_particles\": 12, \"minimum_final_rod_loop_proximity_particles\": 34, \"final_clearance_m\": 0.07297032605856657, \"final_position_world_m\": [0.561230480670929, 0.011532663367688656, 0.9152763485908508], \"final_drift_m\": 0.0001654645336682248, \"final_peak_speed_m_s\": 0.000773811621241378, \"model_validity\": {\"check\": \"settled spring strain below the limit and 99th-percentile strain below its limit\", \"settled_strain_max\": 4.07907420468274, \"strain_p99_max\": 1.0586423099322653, \"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 4.491512360148342, \"spring_strain_p99_max_so_far\": 1.0586423099322653, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"mesh_quality\": {\"representation\": \"mass_spring\", \"inverted_tet_substeps_by_part\": [], \"nonfinite_tet_substeps_by_part\": [], \"spring_strain_max_so_far\": 4.491512360148342, \"spring_strain_p99_max_so_far\": 1.0586423099322653, \"settled_strain_limit\": 1.0, \"strain_p99_limit\": 0.5}, \"reason\": \"valid, placed, released\"}; Reposition the ring over the rod and insert it farther so the entire inner contour stays at least 0.010 m past the free tip. Transfer the load to the rod, then withdraw the open gripper without dragging the toy; avoid the motion that overstretched the springs."
+      }
+    }
+  ],
+  "privileged_initial_state": true,
+  "task": {
+    "name": "clawhauser_hang",
+    "cube_start": [
+      -0.13,
+      0.0
+    ],
+    "target_xy": [
+      0.02,
+      0.0
+    ],
+    "target_half": [
+      0.06,
+      0.1
+    ],
+    "cube_half": 0.02,
+    "minimum_lift": 0.03,
+    "settle_seconds": 2.0,
+    "initial_settle_seconds": 1.0,
+    "settle_window_seconds": 0.5,
+    "max_settled_speed": 0.01,
+    "max_settled_drift": 0.003,
+    "surface_tolerance": 0.002,
+    "max_table_penetration": 0.005,
+    "max_ik_error": 0.002,
+    "max_ik_orientation_error": 0.08726646259971647,
+    "minimum_hang_clearance": 0.02,
+    "minimum_rod_support_fraction": 0.9,
+    "minimum_rod_engagement": 0.01,
+    "max_contact_penetration": 0.0005
+  },
+  "planner_profile": "clawhauser_hang",
+  "geometry": {
+    "gripper": "arm",
+    "hole_centre_local": [
+      0.0033,
+      0.0874,
+      0.0002
+    ],
+    "hole_inradius_m": 0.014785113255838856,
+    "hole_inradius_median_m": 0.01694903175581411,
+    "reach_m": 0.02313200461977851,
+    "grasp": "loop",
+    "pad_half_thickness_m": 0.003,
+    "grip_squeeze_m": 0.016,
+    "force_cap_n": 20.0,
+    "toy_height_m": 0.22072593300927407,
+    "hole_height_m": 0.19785359491255872,
+    "grip_z_m": 0.007,
+    "loop_z_m": 0.037929598167227865,
+    "seat_drop_m": 0.008785113255838856,
+    "rod_z_m": 0.2666387081683976,
+    "rod_free_y_m": 0.03,
+    "lift_m": 0.27585359491255873,
+    "slide_m": 0.07173801839412002,
+    "engagement_m": 0.041738018394120016,
+    "rod_radius_m": 0.006,
+    "seat_z_m": 0.2578535949125587,
+    "thread_z_m": 0.2628535949125587,
+    "thread_lift_m": 0.005,
+    "withdraw_z_m": 0.06,
+    "grip_centre_m": [
+      -0.1266613155167712,
+      0.0,
+      0.007
+    ],
+    "model_task_geometry": {
+      "grasp": "tail",
+      "reach_m": 0.021244557382969514,
+      "grip_squeeze_m": 0.016,
+      "force_cap_n": 20.0,
+      "hole_centre_local": [
+        0.0033,
+        0.0874,
+        0.0002
+      ],
+      "hole_inradius_m": 0.014785113255838856,
+      "rod_radius_m": 0.006,
+      "rod_z_m": 0.2666387081683976,
+      "rod_x_m": -0.1266613155167712,
+      "grip_centre_m": [
+        -0.1294911866025021,
+        -0.1728535949125587,
+        0.012
+      ],
+      "inner_particles": 94
+    },
+    "physics": "representations.mass_spring rod task scene with the transferred PhysTwin springs (run_phystwin_hang.transfer)",
+    "material_settings": {
+      "source": "/workspace/diagen/clawhauser-task/calibration-v4/phystwin/official/best_model.npz",
+      "checkpoint_sha256": "b9b37aa5920ef0b78dedf28ed132e6669c707ec3c2cd7af4b45284e69aa7a9bf",
+      "phystwin_revision": "81c718790a37e5e0102eb77af2c6edd34a9db25f",
+      "selected_epoch": 199,
+      "mean_calibration_mm": 1.2433272910366011,
+      "solver": "Newton-backed SolverMassSpring",
+      "particles": 1207,
+      "object_springs": 19269,
+      "removed_controller_springs": 8,
+      "rest_geometry": "source rest geometry with the checkpoint node identities and spring tangent stiffness",
+      "max_rest_length_change_percent": 20.694953593106714,
+      "mass_scale": 0.00010361682635608732,
+      "source_dashpot_damping": 53.863080799866005,
+      "stiffness_n_m_range": [
+        0.7276678085327148,
+        3021.364990234375
+      ],
+      "small_displacement_explicit_stability_bound": 0.25441706675716946,
+      "task_jaw_force_n": 20.0,
+      "render_triangles": 1305,
+      "embodiment": "Franka Panda + Franka hand (arm_gripper_panda.py)",
+      "model_fixes": "ms-panda/simpact-panda/ms_patch.py: per-part mass and nn contact radius; springs unchanged",
+      "part_mass": true,
+      "radius_mode": "nn",
+      "mass_kg_by_part": [
+        0.018280356380273588,
+        0.10477871491457336,
+        0.0020064351465407526
+      ],
+      "contact_radius_m_range": [
+        0.001500000013038516,
+        0.004999999888241291
+      ],
+      "verified_in_live_solver": true
+    },
+    "rod_free_end_world_m": [
+      0.4733386844832288,
+      0.03,
+      1.0166387081683976
+    ],
+    "rod_axis_world": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "rod_length_m": 0.12,
+    "rest_surface_z_world_m": 0.7549999998882413,
+    "weight_n": 1.2268926181900133,
+    "finger_force_tolerance": 0.5,
+    "target_kind": "ring threaded onto rod; rod-supported after release, clear of table",
+    "pose_interpolation": "TCP endpoints in world metres; pad midpoint follows a straight line while wrist rotates",
+    "arrangement": {
+      "control_hz": 60,
+      "substeps": 8,
+      "gravity": -9.81,
+      "use_cuda_graph": true,
+      "backends": [
+        [
+          "articulated",
+          {
+            "solver": "mujoco",
+            "params": [],
+            "substeps": 1
+          }
+        ],
+        [
+          "rigid",
+          {
+            "solver": "mujoco",
+            "params": [],
+            "substeps": 1
+          }
+        ],
+        [
+          "mass_spring",
+          {
+            "solver": "mass_spring",
+            "params": [
+              [
+                "collide_object_elas",
+                0.7
+              ],
+              [
+                "collide_object_fric",
+                0.3
+              ],
+              [
+                "collision_dist",
+                0.003
+              ],
+              [
+                "contact_mu",
+                0.9
+              ],
+              [
+                "drag",
+                3
+              ],
+              [
+                "inner_substeps",
+                150
+              ],
+              [
+                "rest_exclusion",
+                0.006
+              ],
+              [
+                "self_collision",
+                false
+              ]
+            ],
+            "substeps": 1
+          }
+        ],
+        [
+          "*",
+          {
+            "solver": "mujoco",
+            "params": [],
+            "substeps": 1
+          }
+        ]
+      ],
+      "coupling": {
+        "method": "proxy",
+        "params": [
+          [
+            "mass_scale",
+            1000.0
+          ]
+        ]
+      },
+      "collision": {
+        "soft_contact_margin": 0.004,
+        "full_surface_contact": false,
+        "force_sdf": false,
+        "rigid_gap": null,
+        "contact_ke": null,
+        "contact_kd": null,
+        "rigid_contact_max": 0,
+        "collide_every": 1,
+        "contact_matching": "disabled",
+        "broad_phase": "explicit"
+      },
+      "overrides": []
+    },
+    "max_aperture_m": 0.079,
+    "pad_size_tool_xyz_m": [
+      0.008,
+      0.016,
+      0.016
+    ],
+    "close_axis_tool": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "finger_effort_limit_n": 20.0,
+    "quaternion_order": "xyzw",
+    "action_frame": "world",
+    "width_convention": "total jaw opening in metres",
+    "surface_origin_world_m": [
+      0.6,
+      0.0,
+      0.75
+    ],
+    "common_initial_tcp_world_m": [
+      0.47,
+      0.0,
+      1.0
+    ],
+    "common_initial_quaternion_xyzw": [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "grip_centre_frame": "work_surface, nominal before initial settling",
+    "nominal_grip_centre_world_m": [
+      0.4733386844832288,
+      0.0,
+      0.757
+    ],
+    "tcp_for_pads_offset_world_m": [
+      0.0,
+      0.0,
+      0.0033
+    ],
+    "grasp_reference_note": "Choose a loop or tail pickup; final success still requires hanging by the loop. For a downward grasp add the selected nominal pad center, its matching settled_part_shifts_m and tcp_for_pads_offset_world_m. Moves and holds maintain the previous commanded jaw opening; only an explicit gripper_control changes it.",
+    "pad_midpoint_offset_tool_m": [
+      0.0,
+      0.0,
+      0.0033
+    ],
+    "grasp_candidates": {
+      "loop": {
+        "part_id": 2,
+        "nominal_pad_center_world_m": [
+          0.4733386844832288,
+          0.0,
+          0.757
+        ],
+        "outer_width_m": 0.04626400923955702
+      },
+      "tail": {
+        "part_id": 0,
+        "nominal_pad_center_world_m": [
+          0.47050881339749784,
+          -0.1728535949125587,
+          0.757
+        ],
+        "outer_width_m": 0.04248911476593903
+      }
+    },
+    "representation": "mass_spring",
+    "toy_contact_radius_m": 0.004999999888241291,
+    "success_gate": "Success is measured from particle positions with the same gates for every object representation: the toy's lowest point rose >=0.03 m; throughout the final 0.5 s the hole contour has |rod_axis_winding| >=0.5, minimum_hole_engagement_m >=0.010 and maximum_hole_engagement_m <= rod_length_m, and loop_center_world_m is within 0.010 m of the rod in x; the jaws are >=0.060 m open and finger_proximity_particles is 0; the whole toy is >=0.020 m above the table; the centroid drifts <=0.003 m at <=0.01 m/s; and the representation's own integrity check passes.",
+    "embodiment": "Franka Panda, 7-DOF arm with the Franka hand (RoboSimStudio panda, robosuite export)",
+    "arm_mount_world_m": [
+      0.09999999999999998,
+      -0.1,
+      0.75
+    ],
+    "arm_mount_quaternion_xyzw": [
+      0.0,
+      0.0,
+      0.08715574274765817,
+      0.9961946980917455
+    ],
+    "pad_extent_along_approach_from_tcp_m": [
+      -0.0044,
+      0.0116
+    ],
+    "finger_tip_below_tcp_m": 0.0093,
+    "hand_body_bottom_above_tcp_m": 0.031,
+    "hand_body_half_extent_along_jaw_and_across_m": [
+      0.102,
+      0.032
+    ]
+  },
+  "revisions": {
+    "controller": "29bc158433bce12f864e9eecdcf5661ab4712cf2",
+    "newton": "f46f596d089da8e762b847e69d3ee2f05f1b1360",
+    "simpact": "692aab2bb92e4df324d28c76630d17b08e814287"
+  },
+  "initial_state": {
+    "time_s": 1.0000000000000013,
+    "gripper": {
+      "position": [
+        0.4700016677379608,
+        2.041626885329606e-07,
+        1.0000001192092896
+      ],
+      "orientation": [
+        7.009628575360694e-07,
+        1.0000056028366089,
+        -2.1230879099221056e-07,
+        4.6734982106499956e-07
+      ],
+      "width": 0.07899999821186066,
+      "commanded_width": 0.079
+    },
+    "objects": {
+      "clawhauser_hang": {
+        "position": [
+          0.47054797410964966,
+          -0.10875631868839264,
+          0.7876196503639221
+        ],
+        "minimum_z": 0.7543163299560547,
+        "maximum_z": 0.8260574340820312,
+        "bounds_min": [
+          0.4146188795566559,
+          -0.20224931836128235,
+          0.7543163299560547
+        ],
+        "bounds_max": [
+          0.5247005820274353,
+          0.015457731671631336,
+          0.8260574340820312
+        ],
+        "loop_center_world_m": [
+          0.46953073143959045,
+          -0.01925084926187992,
+          0.8010814189910889
+        ],
+        "hole_center_world_m": [
+          0.47068169713020325,
+          -0.009368738159537315,
+          0.8024606108665466
+        ],
+        "hole_axis_world": [
+          0.03537331894040108,
+          0.10134658962488174,
+          -0.994222104549408
+        ],
+        "settled_loop_shift_m": [
+          -0.0013238787651062012,
+          -0.0070738410577178,
+          0.0
+        ],
+        "settled_part_shifts_m": {
+          "loop": [
+            -0.0013238787651062012,
+            -0.0070738410577178,
+            0.0
+          ],
+          "tail": [
+            -0.001225501298904419,
+            -0.005602627992630005,
+            0.0
+          ]
+        }
+      }
+    },
+    "hanging": {
+      "rod_axis_winding": -1.1837350865255927e-17,
+      "minimum_hole_engagement_m": -0.06470449894666672,
+      "maximum_hole_engagement_m": -0.016230687238276004,
+      "loop_center_world_m": [
+        0.46953073143959045,
+        -0.01925084926187992,
+        0.8010814189910889
+      ],
+      "hole_center_world_m": [
+        0.47068169713020325,
+        -0.009368738159537315,
+        0.8024606108665466
+      ],
+      "hole_axis_world": [
+        0.03537331894040108,
+        0.10134658962488174,
+        -0.994222104549408
+      ],
+      "rod_engagement_m": -0.039368738159537314,
+      "finger_proximity_particles": 0,
+      "rod_loop_proximity_particles": 0,
+      "spring_strain_max": 0.05384773717949276,
+      "spring_strain_p99": 0.007509343876790667
+    },
+    "mesh_quality": {
+      "representation": "mass_spring",
+      "inverted_tet_substeps_by_part": [],
+      "nonfinite_tet_substeps_by_part": [],
+      "spring_strain_max_so_far": 0.05384773717949276,
+      "spring_strain_p99_max_so_far": 0.007509343876790667,
+      "settled_strain_limit": 1.0,
+      "strain_p99_limit": 0.5
+    },
+    "label": "initial",
+    "waypoint_index": 0,
+    "action_index": null,
+    "screenshot": "/workspace/diagen/clawhauser-task/simpact-campaign-v5-ms-panda/observations/mass_spring/000_initial.png"
+  },
+  "selected_plan_path": "/workspace/diagen/clawhauser-task/simpact-campaign-v5-ms-panda/trials/mass_spring/trial-1/selected_plan.json",
+  "wall_time_s": 3883.0428082928993
+}

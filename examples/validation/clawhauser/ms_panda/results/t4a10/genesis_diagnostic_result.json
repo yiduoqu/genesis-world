@@ -1,0 +1,96 @@
+{
+  "completed_ticks": 1798,
+  "requested_ticks": 1798,
+  "wall_s": 7877.339471161133,
+  "outcome": {
+    "success": false,
+    "valid": false,
+    "lifted": true,
+    "placed": false,
+    "released": true,
+    "supported": false,
+    "settled": true,
+    "gate_definition": "unified_geometric_v1 on Genesis FEM vertices",
+    "representation": "genesis_full_fem_ground_truth",
+    "lifted_m": 0.2610344314469817,
+    "minimum_final_absolute_winding": 0.0,
+    "minimum_final_hole_engagement_m": -0.03621878082318589,
+    "maximum_final_hole_engagement_m": 0.0026172055106127856,
+    "maximum_final_loop_x_offset_m": 0.013124335635536055,
+    "minimum_final_jaw_width_m": 0.07899999821186066,
+    "maximum_final_finger_contacts": 0,
+    "final_clearance_m": -0.00012491393921887362,
+    "final_position_world_m": [
+      0.5365151150037188,
+      -0.05603643597212854,
+      0.7843500969954721
+    ],
+    "final_drift_m": 7.472230678611265e-07,
+    "final_peak_speed_m_s": 1.6636255211059363e-06,
+    "model_validity": {
+      "valid": false,
+      "min_j": -1.66894660098664,
+      "first_failure": {
+        "k": 552,
+        "j": 7,
+        "contacts": 78,
+        "min_j": -0.004284665923916788,
+        "finite": true,
+        "sap_converged": true,
+        "overflow": false,
+        "unexpected_link": false
+      },
+      "invalid_substeps": 474
+    },
+    "reason": "valid, placed, supported"
+  },
+  "newton_outcome": {
+    "success": true,
+    "valid": true,
+    "lifted": true,
+    "placed": true,
+    "released": true,
+    "supported": true,
+    "settled": true,
+    "gate_definition": "unified_geometric_v1",
+    "representation": "mass_spring",
+    "lifted_m": 0.3528190851211548,
+    "minimum_final_absolute_winding": 0.9999999999999999,
+    "minimum_final_hole_engagement_m": 0.022336845546960832,
+    "maximum_final_hole_engagement_m": 0.032136180698871614,
+    "maximum_final_loop_x_offset_m": 0.0008781343262804775,
+    "minimum_final_jaw_width_m": 0.07899999821186066,
+    "maximum_final_finger_proximity_particles": 0,
+    "minimum_final_rod_loop_proximity_particles": 21,
+    "final_clearance_m": 0.046443755738437176,
+    "final_position_world_m": [
+      0.473791241645813,
+      0.05730282887816429,
+      0.8972805142402649
+    ],
+    "final_drift_m": 4.5741148312114835e-05,
+    "final_peak_speed_m_s": 0.0004144888700647397,
+    "model_validity": {
+      "check": "settled spring strain below the limit and 99th-percentile strain below its limit",
+      "settled_strain_max": 0.21138170118230393,
+      "strain_p99_max": 0.1832933488045631,
+      "representation": "mass_spring",
+      "inverted_tet_substeps_by_part": [],
+      "nonfinite_tet_substeps_by_part": [],
+      "spring_strain_max_so_far": 0.7349468524723595,
+      "spring_strain_p99_max_so_far": 0.1832933488045631,
+      "settled_strain_limit": 1.0,
+      "strain_p99_limit": 0.5
+    },
+    "mesh_quality": {
+      "representation": "mass_spring",
+      "inverted_tet_substeps_by_part": [],
+      "nonfinite_tet_substeps_by_part": [],
+      "spring_strain_max_so_far": 0.7349468524723595,
+      "spring_strain_p99_max_so_far": 0.1832933488045631,
+      "settled_strain_limit": 1.0,
+      "strain_p99_limit": 0.5
+    },
+    "reason": "all measured hanging gates passed"
+  }
+}

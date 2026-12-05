@@ -1,0 +1,15 @@
+{
+  "schema": "clawhauser-simpact-parameters-v1",
+  "created": "2026-12-04T04:00:37Z",
+  "mass_spring": {
+    "fit_dir": "/workspace/diagen/clawhauser-task/calibration-v4/phystwin/official",
+    "prepared": "/workspace/diagen/clawhauser-task/calibration-v4/v2/contact-data",
+    "observations": "/workspace/diagen/clawhauser-task/recordings-v4/calibration-2-tail-swing/observations",
+    "receipt_sha256": "84dd7efc9e0e6667cdbdd6200b6e024916fbe401ed6ba4c80457074ad5104d76",
+    "checkpoint_sha256": "b9b37aa5920ef0b78dedf28ed132e6669c707ec3c2cd7af4b45284e69aa7a9bf",
+    "selected_epoch": 199,
+    "mean_calibration_mm": 1.2433272910366011,
+    "model_fixes": "ms_patch.py: per-part mass in GT proportions (total unchanged) + nn contact radius; springs/damping/drag as fitted; grip 20 N as hybrid"
+  },
+  "embodiment": "Franka Panda + Franka hand (ms-panda/simpact-panda/arm_gripper_panda.py, copy of hybrid-v5/simpact-panda)"
+}
