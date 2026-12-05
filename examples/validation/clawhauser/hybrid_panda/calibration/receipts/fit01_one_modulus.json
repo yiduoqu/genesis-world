@@ -1,0 +1,797 @@
+{
+  "attempts": [
+    {
+      "model": "hybrid",
+      "value": 500000,
+      "device": "cuda:0",
+      "contact": {
+        "calibration-2-tail-swing": {
+          "window_s": [
+            6.35,
+            9.35
+          ],
+          "median_per_pad_n": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              10.37405776977539,
+              24.480085372924805
+            ]
+          ],
+          "minimum_per_pad_n": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              7.510092258453369,
+              12.904258728027344
+            ]
+          ],
+          "all_pads_loaded_fraction": 0.0
+        },
+        "calibration-4-tail-lift": {
+          "window_s": [
+            6.35,
+            9.35
+          ],
+          "median_per_pad_n": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              8.338949203491211,
+              20.051015853881836
+            ]
+          ],
+          "minimum_per_pad_n": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              6.610299587249756,
+              10.742195129394531
+            ]
+          ],
+          "all_pads_loaded_fraction": 0.0
+        },
+        "calibration-3-tail-squeeze": {
+          "window_s": [
+            6.35,
+            9.6
+          ],
+          "median_per_pad_n": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              14.4752779006958,
+              76.08258819580078
+            ]
+          ],
+          "minimum_per_pad_n": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              12.635735511779785
+            ]
+          ],
+          "all_pads_loaded_fraction": 0.0
+        }
+      },
+      "input_sha256": {
+        "calibration/backend.py": "ef70d97d7ac227159127182a9685b1b24317069284771772814915dec150164a",
+        "calibration/replay_model.py": "65e95515dae3a4525b642b63863c57a1262cc62aeb66052bd23c572438885a49",
+        "calibration/fit_campaign.py": "bb8337253d997a3e4c26230c8fd6a16ebc1921b0177b7d7e00411ce455ddcd12",
+        "calibration/rgb_probes.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "usb-hub-calibration/backend.py": "de98026f52e2573452b5c3d16d98499e781e3b511cb382c92c1e2c51cba8c459",
+        "usb-hub-calibration/replay_model.py": "5808cd7525dfe8537cc3a9d4b24400190c5d1c113d8f411beb6d20b4678b13cb",
+        "usb-hub-calibration/replay_kernels.py": "c5a571f29e4b19b500ec1e76c8e1b2865fd2acae94389fe8587d74d09ca873df",
+        "usb-hub-calibration/surface_contact.py": "edcc7e85a24b61e4cbcbb64e51a32ccb21c42644108a92d27a4b8e3c95eb6d01"
+      },
+      "status": "ok",
+      "runtime_s": 4735.772603801917,
+      "landmarks": {
+        "calibration-2-tail-swing": {
+          "mean_mm": 18.792565862549843,
+          "parts_mm": {
+            "loop": 31.123056308409506,
+            "body": 12.255570530759686,
+            "tail": 12.999070748480339
+          },
+          "p95_mm": 39.403068155818346
+        },
+        "calibration-4-tail-lift": {
+          "mean_mm": 27.25313548151364,
+          "parts_mm": {
+            "loop": 41.08727074806939,
+            "body": 22.47243033755293,
+            "tail": 18.199705358918603
+          },
+          "p95_mm": 56.59421433749703
+        },
+        "calibration-3-tail-squeeze": {
+          "mean_mm": 23.299647106707646,
+          "parts_mm": {
+            "loop": 30.2863626492754,
+            "body": 16.434796522841538,
+            "tail": 23.177782148006
+          },
+          "p95_mm": 70.48192661424869
+        }
+      },
+      "mean_mm": 23.115116150257045,
+      "target_met": false
+    },
+    {
+      "model": "hybrid",
+      "value": 50000.0,
+      "device": "cuda:0",
+      "contact": {
+        "calibration-2-tail-swing": {
+          "window_s": [
+            6.35,
+            9.35
+          ],
+          "median_per_pad_n": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.12152266502380371
+            ]
+          ],
+          "minimum_per_pad_n": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "all_pads_loaded_fraction": 0.0
+        },
+        "calibration-4-tail-lift": {
+          "window_s": [
+            6.35,
+            9.35
+          ],
+          "median_per_pad_n": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1.1451160907745361,
+              1.3384130001068115
+            ]
+          ],
+          "minimum_per_pad_n": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.8944100141525269,
+              0.9834629893302917
+            ]
+          ],
+          "all_pads_loaded_fraction": 0.0
+        },
+        "calibration-3-tail-squeeze": {
+          "window_s": [
+            6.35,
+            9.6
+          ],
+          "median_per_pad_n": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              3.5474953651428223,
+              3.937952995300293
+            ]
+          ],
+          "minimum_per_pad_n": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.3800087571144104,
+              1.3073807954788208
+            ]
+          ],
+          "all_pads_loaded_fraction": 0.0
+        }
+      },
+      "input_sha256": {
+        "calibration/backend.py": "ef70d97d7ac227159127182a9685b1b24317069284771772814915dec150164a",
+        "calibration/replay_model.py": "65e95515dae3a4525b642b63863c57a1262cc62aeb66052bd23c572438885a49",
+        "calibration/fit_campaign.py": "bb8337253d997a3e4c26230c8fd6a16ebc1921b0177b7d7e00411ce455ddcd12",
+        "calibration/rgb_probes.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "usb-hub-calibration/backend.py": "de98026f52e2573452b5c3d16d98499e781e3b511cb382c92c1e2c51cba8c459",
+        "usb-hub-calibration/replay_model.py": "5808cd7525dfe8537cc3a9d4b24400190c5d1c113d8f411beb6d20b4678b13cb",
+        "usb-hub-calibration/replay_kernels.py": "c5a571f29e4b19b500ec1e76c8e1b2865fd2acae94389fe8587d74d09ca873df",
+        "usb-hub-calibration/surface_contact.py": "edcc7e85a24b61e4cbcbb64e51a32ccb21c42644108a92d27a4b8e3c95eb6d01"
+      },
+      "status": "ok",
+      "runtime_s": 1880.417826224817,
+      "landmarks": {
+        "calibration-2-tail-swing": {
+          "mean_mm": 17.374232758398758,
+          "parts_mm": {
+            "loop": 29.431603375562954,
+            "body": 9.56551199699383,
+            "tail": 13.125582902639492
+          },
+          "p95_mm": 36.75709536868102
+        },
+        "calibration-4-tail-lift": {
+          "mean_mm": 24.848825846107324,
+          "parts_mm": {
+            "loop": 38.06483113640461,
+            "body": 18.127022086174684,
+            "tail": 18.354624315742683
+          },
+          "p95_mm": 51.04261701711594
+        },
+        "calibration-3-tail-squeeze": {
+          "mean_mm": 12.000818898574996,
+          "parts_mm": {
+            "loop": 28.548977916304633,
+            "body": 3.556416748196427,
+            "tail": 3.8970620312239284
+          },
+          "p95_mm": 32.740486350525025
+        }
+      },
+      "mean_mm": 18.07462583436036,
+      "target_met": false
+    },
+    {
+      "model": "hybrid",
+      "value": 5000000,
+      "device": "cuda:0",
+      "contact": {
+        "calibration-2-tail-swing": {
+          "window_s": [
+            6.35,
+            9.35
+          ],
+          "median_per_pad_n": [
+            [
+              0.0,
+              14.989120483398438
+            ],
+            [
+              0.0,
+              34.205875396728516
+            ]
+          ],
+          "minimum_per_pad_n": [
+            [
+              0.0,
+              8.305350303649902
+            ],
+            [
+              0.0,
+              32.92253875732422
+            ]
+          ],
+          "all_pads_loaded_fraction": 0.0
+        },
+        "calibration-4-tail-lift": {
+          "window_s": [
+            6.35,
+            9.35
+          ],
+          "median_per_pad_n": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              34.67426681518555
+            ]
+          ],
+          "minimum_per_pad_n": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              31.328594207763672
+            ]
+          ],
+          "all_pads_loaded_fraction": 0.0
+        },
+        "calibration-3-tail-squeeze": {
+          "window_s": [
+            6.35,
+            9.6
+          ],
+          "median_per_pad_n": [
+            [
+              0.0,
+              8.79702377319336
+            ],
+            [
+              0.0,
+              36.52317810058594
+            ]
+          ],
+          "minimum_per_pad_n": [
+            [
+              0.0,
+              8.203117370605469
+            ],
+            [
+              0.0,
+              35.225440979003906
+            ]
+          ],
+          "all_pads_loaded_fraction": 0.0
+        }
+      },
+      "input_sha256": {
+        "calibration/backend.py": "ef70d97d7ac227159127182a9685b1b24317069284771772814915dec150164a",
+        "calibration/replay_model.py": "65e95515dae3a4525b642b63863c57a1262cc62aeb66052bd23c572438885a49",
+        "calibration/fit_campaign.py": "bb8337253d997a3e4c26230c8fd6a16ebc1921b0177b7d7e00411ce455ddcd12",
+        "calibration/rgb_probes.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "usb-hub-calibration/backend.py": "de98026f52e2573452b5c3d16d98499e781e3b511cb382c92c1e2c51cba8c459",
+        "usb-hub-calibration/replay_model.py": "5808cd7525dfe8537cc3a9d4b24400190c5d1c113d8f411beb6d20b4678b13cb",
+        "usb-hub-calibration/replay_kernels.py": "c5a571f29e4b19b500ec1e76c8e1b2865fd2acae94389fe8587d74d09ca873df",
+        "usb-hub-calibration/surface_contact.py": "edcc7e85a24b61e4cbcbb64e51a32ccb21c42644108a92d27a4b8e3c95eb6d01"
+      },
+      "status": "ok",
+      "runtime_s": 2141.6892471450847,
+      "landmarks": {
+        "calibration-2-tail-swing": {
+          "mean_mm": 31.975656296933664,
+          "parts_mm": {
+            "loop": 31.15913403068848,
+            "body": 25.2844343989188,
+            "tail": 39.48340046119371
+          },
+          "p95_mm": 87.55732543677114
+        },
+        "calibration-4-tail-lift": {
+          "mean_mm": 43.388381568473775,
+          "parts_mm": {
+            "loop": 41.8260033442363,
+            "body": 36.174033160880164,
+            "tail": 52.16510820030486
+          },
+          "p95_mm": 127.23746960824536
+        },
+        "calibration-3-tail-squeeze": {
+          "mean_mm": 24.81548901306896,
+          "parts_mm": {
+            "loop": 25.702146845908597,
+            "body": 19.516944857010305,
+            "tail": 29.22737533628797
+          },
+          "p95_mm": 59.71535790171767
+        }
+      },
+      "mean_mm": 33.3931756261588,
+      "target_met": false
+    },
+    {
+      "model": "hybrid",
+      "value": 158113.88300841895,
+      "device": "cuda:0",
+      "contact": {
+        "calibration-2-tail-swing": {
+          "window_s": [
+            6.35,
+            9.35
+          ],
+          "median_per_pad_n": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              3.810936689376831,
+              10.442885398864746
+            ]
+          ],
+          "minimum_per_pad_n": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              2.796029806137085,
+              4.7494001388549805
+            ]
+          ],
+          "all_pads_loaded_fraction": 0.0
+        },
+        "calibration-4-tail-lift": {
+          "window_s": [
+            6.35,
+            9.35
+          ],
+          "median_per_pad_n": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              3.507709503173828,
+              5.779471397399902
+            ]
+          ],
+          "minimum_per_pad_n": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              2.6255030632019043,
+              4.135827541351318
+            ]
+          ],
+          "all_pads_loaded_fraction": 0.0
+        },
+        "calibration-3-tail-squeeze": {
+          "window_s": [
+            6.35,
+            9.6
+          ],
+          "median_per_pad_n": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              9.005426406860352,
+              19.219371795654297
+            ]
+          ],
+          "minimum_per_pad_n": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              7.12115478515625
+            ]
+          ],
+          "all_pads_loaded_fraction": 0.0
+        }
+      },
+      "input_sha256": {
+        "calibration/backend.py": "ef70d97d7ac227159127182a9685b1b24317069284771772814915dec150164a",
+        "calibration/replay_model.py": "65e95515dae3a4525b642b63863c57a1262cc62aeb66052bd23c572438885a49",
+        "calibration/fit_campaign.py": "bb8337253d997a3e4c26230c8fd6a16ebc1921b0177b7d7e00411ce455ddcd12",
+        "calibration/rgb_probes.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "usb-hub-calibration/backend.py": "de98026f52e2573452b5c3d16d98499e781e3b511cb382c92c1e2c51cba8c459",
+        "usb-hub-calibration/replay_model.py": "5808cd7525dfe8537cc3a9d4b24400190c5d1c113d8f411beb6d20b4678b13cb",
+        "usb-hub-calibration/replay_kernels.py": "c5a571f29e4b19b500ec1e76c8e1b2865fd2acae94389fe8587d74d09ca873df",
+        "usb-hub-calibration/surface_contact.py": "edcc7e85a24b61e4cbcbb64e51a32ccb21c42644108a92d27a4b8e3c95eb6d01"
+      },
+      "status": "ok",
+      "runtime_s": 4265.276523994049,
+      "landmarks": {
+        "calibration-2-tail-swing": {
+          "mean_mm": 21.00083988669155,
+          "parts_mm": {
+            "loop": 32.523301436722846,
+            "body": 14.531664546237575,
+            "tail": 15.947553677114236
+          },
+          "p95_mm": 45.73340479393447
+        },
+        "calibration-4-tail-lift": {
+          "mean_mm": 28.645147942199298,
+          "parts_mm": {
+            "loop": 42.52962476602945,
+            "body": 24.085392966747158,
+            "tail": 19.320426093821283
+          },
+          "p95_mm": 56.74914924581603
+        },
+        "calibration-3-tail-squeeze": {
+          "mean_mm": 16.624039116478396,
+          "parts_mm": {
+            "loop": 29.040395005563088,
+            "body": 8.21356232937614,
+            "tail": 12.618160014495963
+          },
+          "p95_mm": 41.45301675233167
+        }
+      },
+      "mean_mm": 22.090008981789747,
+      "target_met": false
+    },
+    {
+      "model": "hybrid",
+      "value": 15811.388300841896,
+      "device": "cuda:0",
+      "contact": {
+        "calibration-2-tail-swing": {
+          "window_s": [
+            6.35,
+            9.35
+          ],
+          "median_per_pad_n": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.07862970232963562
+            ]
+          ],
+          "minimum_per_pad_n": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "all_pads_loaded_fraction": 0.0
+        },
+        "calibration-4-tail-lift": {
+          "window_s": [
+            6.35,
+            9.35
+          ],
+          "median_per_pad_n": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "minimum_per_pad_n": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "all_pads_loaded_fraction": 0.0
+        },
+        "calibration-3-tail-squeeze": {
+          "window_s": [
+            6.35,
+            9.6
+          ],
+          "median_per_pad_n": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1.4059679508209229,
+              1.4747411012649536
+            ]
+          ],
+          "minimum_per_pad_n": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.032366152852773666,
+              0.053603969514369965
+            ]
+          ],
+          "all_pads_loaded_fraction": 0.0
+        }
+      },
+      "input_sha256": {
+        "calibration/backend.py": "ef70d97d7ac227159127182a9685b1b24317069284771772814915dec150164a",
+        "calibration/replay_model.py": "65e95515dae3a4525b642b63863c57a1262cc62aeb66052bd23c572438885a49",
+        "calibration/fit_campaign.py": "bb8337253d997a3e4c26230c8fd6a16ebc1921b0177b7d7e00411ce455ddcd12",
+        "calibration/rgb_probes.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "usb-hub-calibration/backend.py": "de98026f52e2573452b5c3d16d98499e781e3b511cb382c92c1e2c51cba8c459",
+        "usb-hub-calibration/replay_model.py": "5808cd7525dfe8537cc3a9d4b24400190c5d1c113d8f411beb6d20b4678b13cb",
+        "usb-hub-calibration/replay_kernels.py": "c5a571f29e4b19b500ec1e76c8e1b2865fd2acae94389fe8587d74d09ca873df",
+        "usb-hub-calibration/surface_contact.py": "edcc7e85a24b61e4cbcbb64e51a32ccb21c42644108a92d27a4b8e3c95eb6d01"
+      },
+      "status": "ok",
+      "runtime_s": 3839.0098846009932,
+      "landmarks": {
+        "calibration-2-tail-swing": {
+          "mean_mm": 22.846705892166536,
+          "parts_mm": {
+            "loop": 37.60257894110992,
+            "body": 12.760244356498202,
+            "tail": 18.17729437889149
+          },
+          "p95_mm": 44.06146489161738
+        },
+        "calibration-4-tail-lift": {
+          "mean_mm": 23.26413457773117,
+          "parts_mm": {
+            "loop": 37.91258468650771,
+            "body": 12.524798113976447,
+            "tail": 19.35502093270935
+          },
+          "p95_mm": 57.95645014009185
+        },
+        "calibration-3-tail-squeeze": {
+          "mean_mm": 16.99917345910018,
+          "parts_mm": {
+            "loop": 38.18537145686508,
+            "body": 7.75576632192285,
+            "tail": 5.056382598512616
+          },
+          "p95_mm": 40.169825070004315
+        }
+      },
+      "mean_mm": 21.036671309665962,
+      "target_met": false
+    }
+  ],
+  "winner": {
+    "model": "hybrid",
+    "value": 50000.0,
+    "device": "cuda:0",
+    "contact": {
+      "calibration-2-tail-swing": {
+        "window_s": [
+          6.35,
+          9.35
+        ],
+        "median_per_pad_n": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.12152266502380371
+          ]
+        ],
+        "minimum_per_pad_n": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "all_pads_loaded_fraction": 0.0
+      },
+      "calibration-4-tail-lift": {
+        "window_s": [
+          6.35,
+          9.35
+        ],
+        "median_per_pad_n": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.1451160907745361,
+            1.3384130001068115
+          ]
+        ],
+        "minimum_per_pad_n": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.8944100141525269,
+            0.9834629893302917
+          ]
+        ],
+        "all_pads_loaded_fraction": 0.0
+      },
+      "calibration-3-tail-squeeze": {
+        "window_s": [
+          6.35,
+          9.6
+        ],
+        "median_per_pad_n": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            3.5474953651428223,
+            3.937952995300293
+          ]
+        ],
+        "minimum_per_pad_n": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.3800087571144104,
+            1.3073807954788208
+          ]
+        ],
+        "all_pads_loaded_fraction": 0.0
+      }
+    },
+    "input_sha256": {
+      "calibration/backend.py": "ef70d97d7ac227159127182a9685b1b24317069284771772814915dec150164a",
+      "calibration/replay_model.py": "65e95515dae3a4525b642b63863c57a1262cc62aeb66052bd23c572438885a49",
+      "calibration/fit_campaign.py": "bb8337253d997a3e4c26230c8fd6a16ebc1921b0177b7d7e00411ce455ddcd12",
+      "calibration/rgb_probes.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "usb-hub-calibration/backend.py": "de98026f52e2573452b5c3d16d98499e781e3b511cb382c92c1e2c51cba8c459",
+      "usb-hub-calibration/replay_model.py": "5808cd7525dfe8537cc3a9d4b24400190c5d1c113d8f411beb6d20b4678b13cb",
+      "usb-hub-calibration/replay_kernels.py": "c5a571f29e4b19b500ec1e76c8e1b2865fd2acae94389fe8587d74d09ca873df",
+      "usb-hub-calibration/surface_contact.py": "edcc7e85a24b61e4cbcbb64e51a32ccb21c42644108a92d27a4b8e3c95eb6d01"
+    },
+    "status": "ok",
+    "runtime_s": 1880.417826224817,
+    "landmarks": {
+      "calibration-2-tail-swing": {
+        "mean_mm": 17.374232758398758,
+        "parts_mm": {
+          "loop": 29.431603375562954,
+          "body": 9.56551199699383,
+          "tail": 13.125582902639492
+        },
+        "p95_mm": 36.75709536868102
+      },
+      "calibration-4-tail-lift": {
+        "mean_mm": 24.848825846107324,
+        "parts_mm": {
+          "loop": 38.06483113640461,
+          "body": 18.127022086174684,
+          "tail": 18.354624315742683
+        },
+        "p95_mm": 51.04261701711594
+      },
+      "calibration-3-tail-squeeze": {
+        "mean_mm": 12.000818898574996,
+        "parts_mm": {
+          "loop": 28.548977916304633,
+          "body": 3.556416748196427,
+          "tail": 3.8970620312239284
+        },
+        "p95_mm": 32.740486350525025
+      }
+    },
+    "mean_mm": 18.07462583436036,
+    "target_met": false
+  },
+  "target_mm": 5,
+  "heldout_used": false,
+  "landmark_sources": {
+    "calibration-2-tail-swing": "66047215e68aff82336e0ffeb79c6174b0731376491af3afa59a3b2da62fe417",
+    "calibration-4-tail-lift": "8e032aa541d768edcbcde627b96a4859d90bf61fe25dc136d0ce09e4706983df",
+    "calibration-3-tail-squeeze": "28442bdf4a6d02fcdf5957d902fabd006f2b8a0ff139d6de1e0ea312f00eeb2e"
+  }
+}

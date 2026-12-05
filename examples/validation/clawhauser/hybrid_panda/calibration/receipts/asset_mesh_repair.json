@@ -1,0 +1,18 @@
+{
+  "original_mesh_sha256": "df3d1505d96d36fbfa76291e7ab94269a30500ba5e4b87516d0bf8f57f0c6458",
+  "repaired_mesh_sha256": "2cffc5594672ed2845199452b3c46a403fe42472d2b8a5a8642859207bd67224",
+  "removed_tets": [
+    {
+      "index": 4856,
+      "part": 1,
+      "rest_volume_m3": 1.5631070040759973e-10,
+      "mass_kg": 4.460336967748872e-08
+    }
+  ],
+  "tets_before_after": [
+    6850,
+    6849
+  ],
+  "vertices_unchanged": true,
+  "reason": "Small surface tet at the body-loop neck that inverts (J down to -0.047) while the toy hangs by its loop; the only tet of 6,850 to invert in the SIMPACT Panda rollouts (probe_inversion.py)."
+}

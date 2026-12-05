@@ -1,0 +1,40 @@
+{
+  "predictions": [
+    {
+      "part_index": 0,
+      "part_name": "tail",
+      "part_color_rgb": [
+        141,
+        211,
+        199
+      ],
+      "youngs_modulus_pa": 50000.0,
+      "poisson_ratio": 0.4,
+      "density_kg_m3": 285.3507121468962
+    },
+    {
+      "part_index": 1,
+      "part_name": "body",
+      "part_color_rgb": [
+        255,
+        255,
+        179
+      ],
+      "youngs_modulus_pa": 158113.883,
+      "poisson_ratio": 0.4,
+      "density_kg_m3": 285.3507121468962
+    },
+    {
+      "part_index": 2,
+      "part_name": "loop_and_clasp",
+      "part_color_rgb": [
+        190,
+        186,
+        218
+      ],
+      "youngs_modulus_pa": 100000000.0,
+      "poisson_ratio": 0.32,
+      "density_kg_m3": 1198.4729910169642
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "attempts": [
+    {
+      "model": "hybrid",
+      "status": "ok",
+      "value": 50000.0,
+      "body_e_pa": 158113.883,
+      "landmarks": {
+        "calibration-2-tail-swing": {
+          "mean_mm": 16.790929234887365,
+          "parts_mm": {
+            "loop": 26.5292524415073,
+            "body": 9.434977380871267,
+            "tail": 14.408557882283526
+          },
+          "p95_mm": 37.17937763814626
+        },
+        "calibration-4-tail-lift": {
+          "mean_mm": 23.513019514647603,
+          "parts_mm": {
+            "loop": 36.50389814265298,
+            "body": 17.25284046504326,
+            "tail": 16.782319936246566
+          },
+          "p95_mm": 48.56430884127435
+        },
+        "calibration-3-tail-squeeze": {
+          "mean_mm": 10.760475688310935,
+          "parts_mm": {
+            "loop": 25.625375608103496,
+            "body": 2.7349161736500216,
+            "tail": 3.921135283179289
+          },
+          "p95_mm": 30.7740541671799
+        }
+      },
+      "mean_mm": 17.021474812615303,
+      "target_met": false
+    }
+  ],
+  "winner": {
+    "model": "hybrid",
+    "status": "ok",
+    "value": 50000.0,
+    "body_e_pa": 158113.883,
+    "landmarks": {
+      "calibration-2-tail-swing": {
+        "mean_mm": 16.790929234887365,
+        "parts_mm": {
+          "loop": 26.5292524415073,
+          "body": 9.434977380871267,
+          "tail": 14.408557882283526
+        },
+        "p95_mm": 37.17937763814626
+      },
+      "calibration-4-tail-lift": {
+        "mean_mm": 23.513019514647603,
+        "parts_mm": {
+          "loop": 36.50389814265298,
+          "body": 17.25284046504326,
+          "tail": 16.782319936246566
+        },
+        "p95_mm": 48.56430884127435
+      },
+      "calibration-3-tail-squeeze": {
+        "mean_mm": 10.760475688310935,
+        "parts_mm": {
+          "loop": 25.625375608103496,
+          "body": 2.7349161736500216,
+          "tail": 3.921135283179289
+        },
+        "p95_mm": 30.7740541671799
+      }
+    },
+    "mean_mm": 17.021474812615303,
+    "target_met": false
+  },
+  "source": "calibration/fit2d/result2d.json",
+  "note": "two-modulus fit; value = tail E, body_e_pa = body E"
+}

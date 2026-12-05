@@ -1,0 +1,415 @@
+{
+  "description": "Use the loop grasp and the route from rollout 002, which threaded the entire ring contour and recorded no inverted elements. The tail grasps in rollouts 005\u2013009 lost the ring and ended on the table. Rollout 002 failed at final settling: drift was 0.0362 m and peak speed was 0.2165 m/s. Preserve its measured hole alignment and insertion, then keep the open hand withdrawn while the suspended toy settles longer.",
+  "action_sequence": [
+    {
+      "type": "move",
+      "delta_x": 0.00248,
+      "delta_y": -0.01028,
+      "delta_z": -0.17,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Approach above the settled loop pickup."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": -0.0697,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Place the open pads at the loop grasp height."
+    },
+    {
+      "type": "gripper_control",
+      "width": 0.016,
+      "reasoning": "Grasp the loop; this pickup held in rollout 002."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.27,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Lift the toy clear of the table before turning."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": -0.0026,
+      "delta_z": 0.0013,
+      "delta_roll": -0.91,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Turn about the pad midpoint so the measured hole axis points along the rod axis."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.00155,
+      "delta_y": 0.0277,
+      "delta_z": -0.0219,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Bring the hole, rather than the toy centroid, to the rod free tip."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.035,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Begin passing the whole inner contour over the tip."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.04,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Advance to the engagement depth that remained threaded after release in rollout 002."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": -0.008,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Lower the loop gently toward rod support before release."
+    },
+    {
+      "type": "gripper_control",
+      "width": 0.079,
+      "reasoning": "Release the ring with the jaws fully open."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Allow the released loop to take the load before withdrawal."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": -0.055,
+      "delta_z": 0.085,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Withdraw the open hand from the hanging ring."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Settle with the hand clear."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Continue settling."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Continue settling."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Continue settling."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Continue settling."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Continue settling."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Continue settling."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Continue settling."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Continue settling."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Continue settling."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Continue settling."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Continue settling."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Continue settling."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Continue settling."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Continue settling."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Continue settling."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Continue settling."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Continue settling."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Continue settling."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Continue settling."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Continue settling."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Continue settling."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Continue settling."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Continue settling."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Continue settling."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Continue settling."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Continue settling."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Continue settling."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Continue settling."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Continue settling through the final measurement window."
+    }
+  ]
+}

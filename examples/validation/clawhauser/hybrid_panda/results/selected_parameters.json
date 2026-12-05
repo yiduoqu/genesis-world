@@ -1,0 +1,44 @@
+{
+  "created_utc": "2026-12-04T05:12:39Z",
+  "hybrid": {
+    "fit_dir": "/workspace/diagen/clawhauser-task/hybrid-v5/calibration/winner-t50k-b158k-meshfix",
+    "receipt_sha256": "e3621df63bac174bb78b8b6259695c7d804515f1f68f724e5f33a6f56b8ec183",
+    "asset_dir": "/workspace/diagen/clawhauser-task/hybrid-v5/calibration/winner-t50k-b158k-meshfix/search/hybrid/50000/asset",
+    "asset_sha256": {
+      "final_mesh.mesh": "2cffc5594672ed2845199452b3c46a403fe42472d2b8a5a8642859207bd67224",
+      "heterogeneous_params.npz": "c8642ded1ca9812f77dd3c025bcc40df2af766bedd03d791c73198996d43ef80",
+      "inferred_params.json": "b61e357341c474912cbafe3e34a5fe88d74820d0289451bd9be79d79a155b3d4",
+      "mesh_repair.json": "ca4594464fa8d8cbab2e6dcd43d669cff423559bd1c7a232665c538b1d4be0d7",
+      "model.json": "86231b651446a50af8e91c680d7cfbf41c55c1533afdc1daa2b172e7a0c20787"
+    },
+    "plush_young_pa": 50000.0,
+    "mean_calibration_mm": 17.021474812615303,
+    "tried_young_pa": [
+      50000.0
+    ],
+    "tail_young_pa": 50000.0,
+    "body_young_pa": 158113.883,
+    "selection": "two-modulus grid (fit2d.py) over tail/body in {50k, 158k, 500k}: best mean 17.02 mm; the one-modulus fit_newton search (fit01) best was 50k at 18.07 mm. Recordings v4, clips calibration-2-tail-swing, calibration-4-tail-lift, calibration-3-tail-squeeze.",
+    "grid_receipt": "/workspace/diagen/clawhauser-task/hybrid-v5/calibration/fit2d/result2d.json",
+    "one_modulus_receipt": "/workspace/diagen/clawhauser-task/hybrid-v5/calibration/newton/fit01/result.json",
+    "mesh_repair": {
+      "original_mesh_sha256": "df3d1505d96d36fbfa76291e7ab94269a30500ba5e4b87516d0bf8f57f0c6458",
+      "repaired_mesh_sha256": "2cffc5594672ed2845199452b3c46a403fe42472d2b8a5a8642859207bd67224",
+      "removed_tets": [
+        {
+          "index": 4856,
+          "part": 1,
+          "rest_volume_m3": 1.5631070040759973e-10,
+          "mass_kg": 4.460336967748872e-08
+        }
+      ],
+      "tets_before_after": [
+        6850,
+        6849
+      ],
+      "vertices_unchanged": true,
+      "reason": "Small surface tet at the body-loop neck that inverts (J down to -0.047) while the toy hangs by its loop; the only tet of 6,850 to invert in the SIMPACT Panda rollouts (probe_inversion.py)."
+    }
+  },
+  "embodiment": "Franka Panda + Franka hand (hybrid-v5/simpact-panda/arm_gripper_panda.py)"
+}

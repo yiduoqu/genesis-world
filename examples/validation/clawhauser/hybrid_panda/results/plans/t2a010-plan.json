@@ -1,0 +1,495 @@
+{
+  "description": "Use the loop pickup and insertion route that achieved winding 1.0, full contour engagement above 0.052 m, rod support, table clearance, and intact mesh in rollout 009. Earlier tail pickups failed to thread and caused mesh inversion. Rollout 009 failed only the settling gate: drift was 0.0104 m and peak speed was 0.0424 m/s. After release and withdrawal, hold the open hand clear for another 32 seconds so the suspended toy can settle.",
+  "action_sequence": [
+    {
+      "type": "move",
+      "delta_x": 0.00248,
+      "delta_y": -0.01028,
+      "delta_z": -0.18,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Approach the settled loop pickup with open jaws."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": -0.0597,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Lower the pads to the loop grasp height."
+    },
+    {
+      "type": "gripper_control",
+      "width": 0.0303,
+      "reasoning": "Grip the loop using the pickup that preserved mesh integrity in rollout 009."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.27,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Lift the toy clear of the table."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": -0.00261,
+      "delta_z": -0.00532,
+      "delta_roll": 2.23,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Pivot the pads to orient the measured hole axis toward the rod axis."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0309,
+      "delta_z": -0.0014,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Bring the hole to the rod free tip while retaining the grasp."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.075,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Advance the entire inner contour inboard along the rod."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": -0.0088,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Seat the ring and transfer the toy's weight to the rod."
+    },
+    {
+      "type": "gripper_control",
+      "width": 0.079,
+      "reasoning": "Release with the ring threaded and supported."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": -0.08,
+      "delta_z": 0.085,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Withdraw the open fingers from the hanging toy and rod."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Settle clear of the toy."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Settle clear of the toy."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Settle clear of the toy."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Settle clear of the toy."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Settle clear of the toy."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Settle clear of the toy."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Settle clear of the toy."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Settle clear of the toy."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Settle clear of the toy."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Settle clear of the toy."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Settle clear of the toy."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Settle clear of the toy."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Settle clear of the toy."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Settle clear of the toy."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Settle clear of the toy."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Settle clear of the toy."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Settle clear of the toy."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Settle clear of the toy."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Settle clear of the toy."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Settle clear of the toy."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Settle clear of the toy."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Settle clear of the toy."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Settle clear of the toy."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Settle clear of the toy."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Settle clear of the toy."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Settle clear of the toy."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Settle clear of the toy."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Settle clear of the toy."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Settle clear of the toy."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Settle clear of the toy."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Settle clear of the toy."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Settle clear of the toy."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Settle clear of the toy."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Settle clear of the toy."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Settle clear of the toy."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Settle clear of the toy."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Settle clear of the toy."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Settle clear of the toy."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Settle clear of the toy."
+    },
+    {
+      "type": "move",
+      "delta_x": 0.0,
+      "delta_y": 0.0,
+      "delta_z": 0.0,
+      "delta_roll": 0.0,
+      "delta_pitch": 0.0,
+      "delta_yaw": 0.0,
+      "reasoning": "Settle clear of the toy."
+    }
+  ]
+}

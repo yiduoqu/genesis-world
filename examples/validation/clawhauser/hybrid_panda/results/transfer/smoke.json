@@ -1,0 +1,136 @@
+{
+  "completed_ticks": 150,
+  "requested_ticks": 150,
+  "wall_s": 375.4739129829686,
+  "outcome": {
+    "success": false,
+    "valid": true,
+    "reason": "stopped early",
+    "model_validity": {
+      "valid": true,
+      "min_j": 0.7980037182193463,
+      "first_failure": null
+    }
+  },
+  "newton_outcome": {
+    "success": false,
+    "valid": true,
+    "lifted": false,
+    "placed": false,
+    "released": false,
+    "supported": false,
+    "settled": true,
+    "gate_definition": "unified_geometric_v1",
+    "representation": "hybrid",
+    "lifted_m": 1.1742115020751953e-05,
+    "minimum_final_absolute_winding": 0.0,
+    "minimum_final_hole_engagement_m": -0.05923264726996422,
+    "maximum_final_hole_engagement_m": -0.024795792270451783,
+    "maximum_final_loop_x_offset_m": 0.004188647909818766,
+    "minimum_final_jaw_width_m": 0.049350964069366454,
+    "maximum_final_finger_proximity_particles": 25,
+    "minimum_final_rod_loop_proximity_particles": 0,
+    "final_clearance_m": -0.0005394606590271023,
+    "final_position_world_m": [
+      0.4690869450569153,
+      -0.0951913595199585,
+      0.7805188894271851
+    ],
+    "final_drift_m": 2.324688604053593e-06,
+    "final_peak_speed_m_s": 4.012620146105149e-05,
+    "model_validity": {
+      "check": "no inverted or nonfinite tet substeps and positive minimum Jacobian",
+      "part_ids": [
+        0,
+        1,
+        2
+      ],
+      "minimum_J_by_part": [
+        0.9645339846611023,
+        0.6022757291793823,
+        0.6455311179161072
+      ],
+      "inverted_tet_substeps_by_part": [
+        0,
+        0,
+        0
+      ],
+      "nonfinite_tet_substeps_by_part": [
+        0,
+        0,
+        0
+      ]
+    },
+    "mesh_quality": {
+      "part_ids": [
+        0,
+        1,
+        2
+      ],
+      "minimum_J_by_part": [
+        0.9645339846611023,
+        0.6022757291793823,
+        0.6455311179161072
+      ],
+      "inverted_tet_substeps_by_part": [
+        0,
+        0,
+        0
+      ],
+      "nonfinite_tet_substeps_by_part": [
+        0,
+        0,
+        0
+      ]
+    },
+    "reason": "lifted, placed, released, supported",
+    "native_hybrid_outcome": {
+      "success": false,
+      "valid": false,
+      "lifted": false,
+      "placed": false,
+      "released": false,
+      "supported": false,
+      "settled": true,
+      "lifted_m": 1.1742115020751953e-05,
+      "rod_loop_support_n": 0.0,
+      "rod_loop_support_fraction": 0.0,
+      "minimum_final_engagement_m": -0.042554761953651904,
+      "minimum_final_hole_engagement_m": -0.05923264726996422,
+      "minimum_final_absolute_winding": 0.0,
+      "final_clearance_m": -0.0005394606590271023,
+      "final_position_world_m": [
+        0.4690869450569153,
+        -0.0951913595199585,
+        0.7805188894271851
+      ],
+      "final_drift_m": 2.324688604053593e-06,
+      "final_peak_speed_m_s": 4.012620146105149e-05,
+      "mesh_quality": {
+        "part_ids": [
+          0,
+          1,
+          2
+        ],
+        "minimum_J_by_part": [
+          0.9645339846611023,
+          0.6022757291793823,
+          0.6455311179161072
+        ],
+        "inverted_tet_substeps_by_part": [
+          0,
+          0,
+          0
+        ],
+        "nonfinite_tet_substeps_by_part": [
+          0,
+          0,
+          0
+        ]
+      },
+      "max_contact_penetration_m": 0.0005767620168626308,
+      "max_finger_squeeze_n": 18.42846684348345,
+      "reason": "valid, lifted, placed, released, supported"
+    }
+  }
+}

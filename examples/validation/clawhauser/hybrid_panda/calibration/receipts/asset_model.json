@@ -1,0 +1,93 @@
+{
+  "model": "hybrid",
+  "format_version": 3,
+  "planning_revision": "e0b809192aea5a838a11253d4a2b4441fc19d764",
+  "newton_base_revision": "204ef05c176aafb9b6d65d97f46808d506c40360",
+  "newton_revision": "2e4019ed0d3a670b76a863aadf822195aee338e5",
+  "solver": {
+    "name": "SolverVBDChebyshev",
+    "control_hz": 60,
+    "physics_substeps": 20,
+    "iterations": 160,
+    "chebyshev_rho": 0.95,
+    "chebyshev_gamma": 1.0,
+    "chebyshev_start": 0,
+    "chebyshev_restart": false
+  },
+  "replay_contact": "surface",
+  "value": 50000.0,
+  "parameter": "tail_E_pa (body_E_pa separate)",
+  "part_names": [
+    "tail",
+    "body",
+    "loop_and_clasp"
+  ],
+  "nominal_density_kg_m3": [
+    250.0,
+    250.0,
+    1050.0
+  ],
+  "total_mass_kg": 0.11993452615995145,
+  "normalized_density_kg_m3": [
+    285.3507121468962,
+    285.3507121468962,
+    1198.4729910169642
+  ],
+  "region_mass_kg": [
+    0.01667435412874804,
+    0.09557349216826658,
+    0.007686679862936834
+  ],
+  "volume_center_of_mass_m": [
+    0.0005316525023703989,
+    -0.011526364022985474,
+    -0.0003149991359942042
+  ],
+  "center_of_mass_m": [
+    0.0005316525023703989,
+    -0.011526364022985474,
+    -0.0003149991359942042
+  ],
+  "source_mesh_sha256": "df3d1505d96d36fbfa76291e7ab94269a30500ba5e4b87516d0bf8f57f0c6458",
+  "shared_pad_contact": {
+    "method": "original_surface_quadrature",
+    "sample_spacing_m": 0.0014,
+    "pressure_slope_pa_per_m": 1000000000.0,
+    "normal_dashpot_pa_s_per_m": 100000.0,
+    "friction_coefficient": 0.725,
+    "friction_regularization_m_s": 0.001,
+    "contact_padding_m": 0.0,
+    "surface_search_distance_m": 0.0025,
+    "initialization": "generic 2 MPa elastic modulus and 200 Pa s viscosity over 2 mm; fixed before calibration",
+    "reaction": "simulated compressive impulse per control interval divided by interval duration"
+  },
+  "visual_mesh": "appearance/visual_mesh.glb",
+  "groups": [
+    [
+      2
+    ]
+  ],
+  "poisson_ratio": [
+    0.4,
+    0.4,
+    0.32
+  ],
+  "damping_pa_s": 1500.0,
+  "attach_stiffness_n_m": 10000.0,
+  "attach_damping_n_s_m": 100.0,
+  "hard_skin_stiffness_fraction": 0.001,
+  "particle_radius_m": 0.0001,
+  "variant": {
+    "tail_e": 50000.0,
+    "body_e": 158113.883,
+    "loop_density_ratio": null,
+    "attach_stiffness": null,
+    "attach_damping": null,
+    "loop_e": null,
+    "no_rigid": false,
+    "iterations": null,
+    "substeps": null
+  },
+  "tail_e_pa": 50000.0,
+  "body_e_pa": 158113.883
+}

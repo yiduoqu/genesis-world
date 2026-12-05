@@ -1,0 +1,816 @@
+{
+  "status": "failure",
+  "success": false,
+  "planning_success": false,
+  "confirmation_success": null,
+  "provider": "codex",
+  "model": "gpt-6-sol",
+  "simpact_revision": "692aab2bb92e4df324d28c76630d17b08e814287",
+  "instruction": "Pick up Clawhauser, thread its ring onto the rod, release and withdraw so it remains hanging.",
+  "requested_proposal_count": 10,
+  "actual_proposal_count": 10,
+  "max_refinement_iterations": 3,
+  "refinement_iterations": 3,
+  "planning_rollouts_attempted": 13,
+  "planning_rollouts_completed": 13,
+  "planning_rollouts_rejected": 0,
+  "confirmation_rollouts_attempted": 0,
+  "confirmation_rollouts_completed": 0,
+  "confirmation_rollouts_rejected": 0,
+  "invalid_proposals": [],
+  "attempts": [
+    {
+      "stage": "verify_candidate",
+      "kind": "candidate",
+      "index": 0,
+      "rollout_path": "/workspace/diagen/clawhauser-task/simpact-campaign-v5-hybrid-panda/trials/hybrid/trial-4/rollouts/rollout_000.json",
+      "verdict": {
+        "success": false,
+        "confidence": 0.99,
+        "reason": "[Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": true, \"released\": true, \"supported\": true, \"settled\": true, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"hybrid\", \"lifted_m\": 0.234011709690094, \"minimum_final_absolute_winding\": 1.0, \"minimum_final_hole_engagement_m\": 0.01559554159641266, \"maximum_final_hole_engagement_m\": 0.04669123262166977, \"maximum_final_loop_x_offset_m\": 0.0042714089590893956, \"minimum_final_jaw_width_m\": 0.07905455136299133, \"maximum_final_finger_proximity_particles\": 0, \"minimum_final_rod_loop_proximity_particles\": 6, \"final_clearance_m\": 0.14403738689422607, \"final_position_world_m\": [0.4713003635406494, 0.0112285315990448, 0.9865677356719971], \"final_drift_m\": 7.29744755807256e-05, \"final_peak_speed_m_s\": 0.001203457643548331, \"model_validity\": {\"check\": \"no inverted or nonfinite tet substeps and positive minimum Jacobian\", \"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.8756449222564697, -0.37662869691848755, 0.654802680015564], \"inverted_tet_substeps_by_part\": [0, 2146, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"mesh_quality\": {\"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.8756449222564697, -0.37662869691848755, 0.654802680015564], \"inverted_tet_substeps_by_part\": [0, 2146, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"reason\": \"valid\", \"native_hybrid_outcome\": {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": true, \"released\": true, \"supported\": false, \"settled\": true, \"lifted_m\": 0.234011709690094, \"rod_loop_support_n\": -0.9965030474047507, \"rod_loop_support_fraction\": -0.8469651574218278, \"minimum_final_engagement_m\": 0.03026076525449753, \"minimum_final_hole_engagement_m\": 0.01559554159641266, \"minimum_final_absolute_winding\": 1.0, \"final_clearance_m\": 0.14403738689422607, \"final_position_world_m\": [0.4713003635406494, 0.0112285315990448, 0.9865677356719971], \"final_drift_m\": 7.29744755807256e-05, \"final_peak_speed_m_s\": 0.001203457643548331, \"mesh_quality\": {\"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.8756449222564697, -0.37662869691848755, 0.654802680015564], \"inverted_tet_substeps_by_part\": [0, 2146, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"max_contact_penetration_m\": 0.0005770605057477951, \"max_finger_squeeze_n\": 19.017764987672333, \"reason\": \"valid, supported\"}}] The released toy is threaded on the rod, clears the table, and settles, but the hybrid model is damaged: part 1 reached a minimum Jacobian of -0.377 and accumulated 2,146 inverted-tet substeps. The measured outcome is invalid.",
+        "remaining": "Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": true, \"released\": true, \"supported\": true, \"settled\": true, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"hybrid\", \"lifted_m\": 0.234011709690094, \"minimum_final_absolute_winding\": 1.0, \"minimum_final_hole_engagement_m\": 0.01559554159641266, \"maximum_final_hole_engagement_m\": 0.04669123262166977, \"maximum_final_loop_x_offset_m\": 0.0042714089590893956, \"minimum_final_jaw_width_m\": 0.07905455136299133, \"maximum_final_finger_proximity_particles\": 0, \"minimum_final_rod_loop_proximity_particles\": 6, \"final_clearance_m\": 0.14403738689422607, \"final_position_world_m\": [0.4713003635406494, 0.0112285315990448, 0.9865677356719971], \"final_drift_m\": 7.29744755807256e-05, \"final_peak_speed_m_s\": 0.001203457643548331, \"model_validity\": {\"check\": \"no inverted or nonfinite tet substeps and positive minimum Jacobian\", \"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.8756449222564697, -0.37662869691848755, 0.654802680015564], \"inverted_tet_substeps_by_part\": [0, 2146, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"mesh_quality\": {\"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.8756449222564697, -0.37662869691848755, 0.654802680015564], \"inverted_tet_substeps_by_part\": [0, 2146, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"reason\": \"valid\", \"native_hybrid_outcome\": {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": true, \"released\": true, \"supported\": false, \"settled\": true, \"lifted_m\": 0.234011709690094, \"rod_loop_support_n\": -0.9965030474047507, \"rod_loop_support_fraction\": -0.8469651574218278, \"minimum_final_engagement_m\": 0.03026076525449753, \"minimum_final_hole_engagement_m\": 0.01559554159641266, \"minimum_final_absolute_winding\": 1.0, \"final_clearance_m\": 0.14403738689422607, \"final_position_world_m\": [0.4713003635406494, 0.0112285315990448, 0.9865677356719971], \"final_drift_m\": 7.29744755807256e-05, \"final_peak_speed_m_s\": 0.001203457643548331, \"mesh_quality\": {\"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.8756449222564697, -0.37662869691848755, 0.654802680015564], \"inverted_tet_substeps_by_part\": [0, 2146, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"max_contact_penetration_m\": 0.0005770605057477951, \"max_finger_squeeze_n\": 19.017764987672333, \"reason\": \"valid, supported\"}}; Refine the insertion and load transfer to avoid inverting the material near the ring, then repeat the rollout and confirm the integrity check passes throughout."
+      }
+    },
+    {
+      "stage": "verify_candidate",
+      "kind": "candidate",
+      "index": 1,
+      "rollout_path": "/workspace/diagen/clawhauser-task/simpact-campaign-v5-hybrid-panda/trials/hybrid/trial-4/rollouts/rollout_001.json",
+      "verdict": {
+        "success": false,
+        "confidence": 0.99,
+        "reason": "[Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": true, \"released\": true, \"supported\": true, \"settled\": false, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"hybrid\", \"lifted_m\": 0.23201704025268555, \"minimum_final_absolute_winding\": 1.0, \"minimum_final_hole_engagement_m\": 0.025854331701993943, \"maximum_final_hole_engagement_m\": 0.05473161607980728, \"maximum_final_loop_x_offset_m\": 0.0021735816758288173, \"minimum_final_jaw_width_m\": 0.07905364239215851, \"maximum_final_finger_proximity_particles\": 0, \"minimum_final_rod_loop_proximity_particles\": 10, \"final_clearance_m\": 0.0544265718460083, \"final_position_world_m\": [0.47113290429115295, 0.09811747074127197, 0.922592043876648], \"final_drift_m\": 0.054836599227248074, \"final_peak_speed_m_s\": 0.22263653840036196, \"model_validity\": {\"check\": \"no inverted or nonfinite tet substeps and positive minimum Jacobian\", \"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.864992082118988, -1.2806689739227295, 0.6522861123085022], \"inverted_tet_substeps_by_part\": [0, 836, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"mesh_quality\": {\"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.864992082118988, -1.2806689739227295, 0.6522861123085022], \"inverted_tet_substeps_by_part\": [0, 836, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"reason\": \"valid, settled\", \"native_hybrid_outcome\": {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": true, \"released\": true, \"supported\": true, \"settled\": false, \"lifted_m\": 0.23201704025268555, \"rod_loop_support_n\": 1.47221238382401, \"rod_loop_support_fraction\": 1.25128828925438, \"minimum_final_engagement_m\": 0.03655269116163254, \"minimum_final_hole_engagement_m\": 0.025854331701993943, \"minimum_final_absolute_winding\": 1.0, \"final_clearance_m\": 0.0544265718460083, \"final_position_world_m\": [0.47113290429115295, 0.09811747074127197, 0.922592043876648], \"final_drift_m\": 0.054836599227248074, \"final_peak_speed_m_s\": 0.22263653840036196, \"mesh_quality\": {\"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.864992082118988, -1.2806689739227295, 0.6522861123085022], \"inverted_tet_substeps_by_part\": [0, 836, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"max_contact_penetration_m\": 0.0005772090516984463, \"max_finger_squeeze_n\": 18.886208347178002, \"reason\": \"valid, settled\"}}] The ring is threaded and the toy is released above the table, but the hybrid model has 836 inverted tetrahedron substeps (minimum Jacobian \u22121.28). It also fails to settle: final drift is 0.0548 m and peak speed is 0.223 m/s, exceeding the 0.003 m and 0.01 m/s limits. The measured outcome is invalid.",
+        "remaining": "Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": true, \"released\": true, \"supported\": true, \"settled\": false, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"hybrid\", \"lifted_m\": 0.23201704025268555, \"minimum_final_absolute_winding\": 1.0, \"minimum_final_hole_engagement_m\": 0.025854331701993943, \"maximum_final_hole_engagement_m\": 0.05473161607980728, \"maximum_final_loop_x_offset_m\": 0.0021735816758288173, \"minimum_final_jaw_width_m\": 0.07905364239215851, \"maximum_final_finger_proximity_particles\": 0, \"minimum_final_rod_loop_proximity_particles\": 10, \"final_clearance_m\": 0.0544265718460083, \"final_position_world_m\": [0.47113290429115295, 0.09811747074127197, 0.922592043876648], \"final_drift_m\": 0.054836599227248074, \"final_peak_speed_m_s\": 0.22263653840036196, \"model_validity\": {\"check\": \"no inverted or nonfinite tet substeps and positive minimum Jacobian\", \"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.864992082118988, -1.2806689739227295, 0.6522861123085022], \"inverted_tet_substeps_by_part\": [0, 836, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"mesh_quality\": {\"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.864992082118988, -1.2806689739227295, 0.6522861123085022], \"inverted_tet_substeps_by_part\": [0, 836, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"reason\": \"valid, settled\", \"native_hybrid_outcome\": {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": true, \"released\": true, \"supported\": true, \"settled\": false, \"lifted_m\": 0.23201704025268555, \"rod_loop_support_n\": 1.47221238382401, \"rod_loop_support_fraction\": 1.25128828925438, \"minimum_final_engagement_m\": 0.03655269116163254, \"minimum_final_hole_engagement_m\": 0.025854331701993943, \"minimum_final_absolute_winding\": 1.0, \"final_clearance_m\": 0.0544265718460083, \"final_position_world_m\": [0.47113290429115295, 0.09811747074127197, 0.922592043876648], \"final_drift_m\": 0.054836599227248074, \"final_peak_speed_m_s\": 0.22263653840036196, \"mesh_quality\": {\"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.864992082118988, -1.2806689739227295, 0.6522861123085022], \"inverted_tet_substeps_by_part\": [0, 836, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"max_contact_penetration_m\": 0.0005772090516984463, \"max_finger_squeeze_n\": 18.886208347178002, \"reason\": \"valid, settled\"}}; Refine insertion, load transfer, and release to prevent mesh inversion and swinging; verify the ring remains engaged and the toy settles within the drift and speed limits."
+      }
+    },
+    {
+      "stage": "verify_candidate",
+      "kind": "candidate",
+      "index": 2,
+      "rollout_path": "/workspace/diagen/clawhauser-task/simpact-campaign-v5-hybrid-panda/trials/hybrid/trial-4/rollouts/rollout_002.json",
+      "verdict": {
+        "success": false,
+        "confidence": 0.99,
+        "reason": "[Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": true, \"released\": true, \"supported\": true, \"settled\": true, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"hybrid\", \"lifted_m\": 0.2453596591949463, \"minimum_final_absolute_winding\": 1.0, \"minimum_final_hole_engagement_m\": 0.02076369643211365, \"maximum_final_hole_engagement_m\": 0.05142799139022827, \"maximum_final_loop_x_offset_m\": 0.008563181801496622, \"minimum_final_jaw_width_m\": 0.07905327731370926, \"maximum_final_finger_proximity_particles\": 0, \"minimum_final_rod_loop_proximity_particles\": 9, \"final_clearance_m\": 0.12882371854782104, \"final_position_world_m\": [0.46357426047325134, 0.021530115976929665, 0.9770957827568054], \"final_drift_m\": 0.0004390988888326956, \"final_peak_speed_m_s\": 0.0023662665112769146, \"model_validity\": {\"check\": \"no inverted or nonfinite tet substeps and positive minimum Jacobian\", \"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.8765608072280884, -1.696320652961731, 0.6530461311340332], \"inverted_tet_substeps_by_part\": [0, 5292, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"mesh_quality\": {\"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.8765608072280884, -1.696320652961731, 0.6530461311340332], \"inverted_tet_substeps_by_part\": [0, 5292, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"reason\": \"valid\", \"native_hybrid_outcome\": {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": true, \"released\": true, \"supported\": false, \"settled\": true, \"lifted_m\": 0.2453596591949463, \"rod_loop_support_n\": 0.047739448085907965, \"rod_loop_support_fraction\": 0.04057553990287923, \"minimum_final_engagement_m\": 0.03489977240562439, \"minimum_final_hole_engagement_m\": 0.02076369643211365, \"minimum_final_absolute_winding\": 1.0, \"final_clearance_m\": 0.12882371854782104, \"final_position_world_m\": [0.46357426047325134, 0.021530115976929665, 0.9770957827568054], \"final_drift_m\": 0.0004390988888326956, \"final_peak_speed_m_s\": 0.0023662665112769146, \"mesh_quality\": {\"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.8765608072280884, -1.696320652961731, 0.6530461311340332], \"inverted_tet_substeps_by_part\": [0, 5292, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"max_contact_penetration_m\": 0.0005752728320658207, \"max_finger_squeeze_n\": 20.06524787200654, \"reason\": \"valid, supported\"}}] The ring is threaded onto the rod, and the released toy hangs clear of the table and settles. However, the hybrid model is damaged: part 1 has 5,292 inverted-tet substeps and a minimum Jacobian of -1.696. The integrity gate therefore fails.",
+        "remaining": "Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": true, \"released\": true, \"supported\": true, \"settled\": true, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"hybrid\", \"lifted_m\": 0.2453596591949463, \"minimum_final_absolute_winding\": 1.0, \"minimum_final_hole_engagement_m\": 0.02076369643211365, \"maximum_final_hole_engagement_m\": 0.05142799139022827, \"maximum_final_loop_x_offset_m\": 0.008563181801496622, \"minimum_final_jaw_width_m\": 0.07905327731370926, \"maximum_final_finger_proximity_particles\": 0, \"minimum_final_rod_loop_proximity_particles\": 9, \"final_clearance_m\": 0.12882371854782104, \"final_position_world_m\": [0.46357426047325134, 0.021530115976929665, 0.9770957827568054], \"final_drift_m\": 0.0004390988888326956, \"final_peak_speed_m_s\": 0.0023662665112769146, \"model_validity\": {\"check\": \"no inverted or nonfinite tet substeps and positive minimum Jacobian\", \"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.8765608072280884, -1.696320652961731, 0.6530461311340332], \"inverted_tet_substeps_by_part\": [0, 5292, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"mesh_quality\": {\"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.8765608072280884, -1.696320652961731, 0.6530461311340332], \"inverted_tet_substeps_by_part\": [0, 5292, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"reason\": \"valid\", \"native_hybrid_outcome\": {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": true, \"released\": true, \"supported\": false, \"settled\": true, \"lifted_m\": 0.2453596591949463, \"rod_loop_support_n\": 0.047739448085907965, \"rod_loop_support_fraction\": 0.04057553990287923, \"minimum_final_engagement_m\": 0.03489977240562439, \"minimum_final_hole_engagement_m\": 0.02076369643211365, \"minimum_final_absolute_winding\": 1.0, \"final_clearance_m\": 0.12882371854782104, \"final_position_world_m\": [0.46357426047325134, 0.021530115976929665, 0.9770957827568054], \"final_drift_m\": 0.0004390988888326956, \"final_peak_speed_m_s\": 0.0023662665112769146, \"mesh_quality\": {\"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.8765608072280884, -1.696320652961731, 0.6530461311340332], \"inverted_tet_substeps_by_part\": [0, 5292, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"max_contact_penetration_m\": 0.0005752728320658207, \"max_finger_squeeze_n\": 20.06524787200654, \"reason\": \"valid, supported\"}}; Refine the wrist turn, insertion, and load transfer to avoid inverting the toy mesh; rerun and confirm zero inverted or nonfinite elements through settling."
+      }
+    },
+    {
+      "stage": "verify_candidate",
+      "kind": "candidate",
+      "index": 3,
+      "rollout_path": "/workspace/diagen/clawhauser-task/simpact-campaign-v5-hybrid-panda/trials/hybrid/trial-4/rollouts/rollout_003.json",
+      "verdict": {
+        "success": false,
+        "confidence": 0.99,
+        "reason": "[Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": true, \"released\": true, \"supported\": true, \"settled\": false, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"hybrid\", \"lifted_m\": 0.24631351232528687, \"minimum_final_absolute_winding\": 1.0, \"minimum_final_hole_engagement_m\": 0.02141083523631096, \"maximum_final_hole_engagement_m\": 0.051147924065589906, \"maximum_final_loop_x_offset_m\": 0.003624567345918539, \"minimum_final_jaw_width_m\": 0.07905371689796448, \"maximum_final_finger_proximity_particles\": 0, \"minimum_final_rod_loop_proximity_particles\": 17, \"final_clearance_m\": 0.056619367122650144, \"final_position_world_m\": [0.4558701813220978, 0.05820348858833313, 0.9204527735710144], \"final_drift_m\": 0.038712201962215025, \"final_peak_speed_m_s\": 0.15854456776088777, \"model_validity\": {\"check\": \"no inverted or nonfinite tet substeps and positive minimum Jacobian\", \"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.8755809664726257, -1.3440775871276855, 0.5084564089775085], \"inverted_tet_substeps_by_part\": [0, 5055, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"mesh_quality\": {\"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.8755809664726257, -1.3440775871276855, 0.5084564089775085], \"inverted_tet_substeps_by_part\": [0, 5055, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"reason\": \"valid, settled\", \"native_hybrid_outcome\": {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": true, \"released\": true, \"supported\": true, \"settled\": false, \"lifted_m\": 0.24631351232528687, \"rod_loop_support_n\": 1.2565063776508454, \"rod_loop_support_fraction\": 1.0679516984119413, \"minimum_final_engagement_m\": 0.03433401256799698, \"minimum_final_hole_engagement_m\": 0.02141083523631096, \"minimum_final_absolute_winding\": 1.0, \"final_clearance_m\": 0.056619367122650144, \"final_position_world_m\": [0.4558701813220978, 0.05820348858833313, 0.9204527735710144], \"final_drift_m\": 0.038712201962215025, \"final_peak_speed_m_s\": 0.15854456776088777, \"mesh_quality\": {\"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.8755809664726257, -1.3440775871276855, 0.5084564089775085], \"inverted_tet_substeps_by_part\": [0, 5055, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"max_contact_penetration_m\": 0.0005772097501903772, \"max_finger_squeeze_n\": 18.637145743810375, \"reason\": \"valid, settled\"}}] The ring is threaded on the rod, and the released toy clears the table, but the result is neither stable nor physically clean. Final settling drift is 0.0387 m and peak speed is 0.159 m/s, above the 0.003 m and 0.01 m/s limits. The hybrid mesh also recorded 5,055 inverted tetrahedron substeps, with a minimum Jacobian of -1.344.",
+        "remaining": "Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": true, \"released\": true, \"supported\": true, \"settled\": false, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"hybrid\", \"lifted_m\": 0.24631351232528687, \"minimum_final_absolute_winding\": 1.0, \"minimum_final_hole_engagement_m\": 0.02141083523631096, \"maximum_final_hole_engagement_m\": 0.051147924065589906, \"maximum_final_loop_x_offset_m\": 0.003624567345918539, \"minimum_final_jaw_width_m\": 0.07905371689796448, \"maximum_final_finger_proximity_particles\": 0, \"minimum_final_rod_loop_proximity_particles\": 17, \"final_clearance_m\": 0.056619367122650144, \"final_position_world_m\": [0.4558701813220978, 0.05820348858833313, 0.9204527735710144], \"final_drift_m\": 0.038712201962215025, \"final_peak_speed_m_s\": 0.15854456776088777, \"model_validity\": {\"check\": \"no inverted or nonfinite tet substeps and positive minimum Jacobian\", \"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.8755809664726257, -1.3440775871276855, 0.5084564089775085], \"inverted_tet_substeps_by_part\": [0, 5055, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"mesh_quality\": {\"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.8755809664726257, -1.3440775871276855, 0.5084564089775085], \"inverted_tet_substeps_by_part\": [0, 5055, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"reason\": \"valid, settled\", \"native_hybrid_outcome\": {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": true, \"released\": true, \"supported\": true, \"settled\": false, \"lifted_m\": 0.24631351232528687, \"rod_loop_support_n\": 1.2565063776508454, \"rod_loop_support_fraction\": 1.0679516984119413, \"minimum_final_engagement_m\": 0.03433401256799698, \"minimum_final_hole_engagement_m\": 0.02141083523631096, \"minimum_final_absolute_winding\": 1.0, \"final_clearance_m\": 0.056619367122650144, \"final_position_world_m\": [0.4558701813220978, 0.05820348858833313, 0.9204527735710144], \"final_drift_m\": 0.038712201962215025, \"final_peak_speed_m_s\": 0.15854456776088777, \"mesh_quality\": {\"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.8755809664726257, -1.3440775871276855, 0.5084564089775085], \"inverted_tet_substeps_by_part\": [0, 5055, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"max_contact_penetration_m\": 0.0005772097501903772, \"max_finger_squeeze_n\": 18.637145743810375, \"reason\": \"valid, settled\"}}; Refine insertion and load transfer to avoid deforming the mesh into inversion, then release and allow the toy to settle on the rod. Verify the full final window meets the drift and speed limits with no inverted elements."
+      }
+    },
+    {
+      "stage": "verify_candidate",
+      "kind": "candidate",
+      "index": 4,
+      "rollout_path": "/workspace/diagen/clawhauser-task/simpact-campaign-v5-hybrid-panda/trials/hybrid/trial-4/rollouts/rollout_004.json",
+      "verdict": {
+        "success": false,
+        "confidence": 0.99,
+        "reason": "[Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": false, \"released\": false, \"supported\": true, \"settled\": true, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"hybrid\", \"lifted_m\": 0.2475336790084839, \"minimum_final_absolute_winding\": 0.9999999999999999, \"minimum_final_hole_engagement_m\": -0.0018095511198043812, \"maximum_final_hole_engagement_m\": 0.029688650071620942, \"maximum_final_loop_x_offset_m\": 0.000142982645689127, \"minimum_final_jaw_width_m\": 0.07909376376867294, \"maximum_final_finger_proximity_particles\": 5, \"minimum_final_rod_loop_proximity_particles\": 8, \"final_clearance_m\": 0.2472758502960205, \"final_position_world_m\": [0.475850909948349, -0.04918156936764717, 1.0510374307632446], \"final_drift_m\": 0.00017266823077006658, \"final_peak_speed_m_s\": 0.0005997443415030029, \"model_validity\": {\"check\": \"no inverted or nonfinite tet substeps and positive minimum Jacobian\", \"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.8761085271835327, -1.9334683418273926, 0.6258887648582458], \"inverted_tet_substeps_by_part\": [0, 8021, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"mesh_quality\": {\"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.8761085271835327, -1.9334683418273926, 0.6258887648582458], \"inverted_tet_substeps_by_part\": [0, 8021, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"reason\": \"valid, placed, released\", \"native_hybrid_outcome\": {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": false, \"released\": false, \"supported\": false, \"settled\": true, \"lifted_m\": 0.2475336790084839, \"rod_loop_support_n\": -6.308702622690508, \"rod_loop_support_fraction\": -5.362001976682656, \"minimum_final_engagement_m\": 0.013226961046457292, \"minimum_final_hole_engagement_m\": -0.0018095511198043812, \"minimum_final_absolute_winding\": 0.9999999999999999, \"final_clearance_m\": 0.2472758502960205, \"final_position_world_m\": [0.475850909948349, -0.04918156936764717, 1.0510374307632446], \"final_drift_m\": 0.00017266823077006658, \"final_peak_speed_m_s\": 0.0005997443415030029, \"mesh_quality\": {\"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.8761085271835327, -1.9334683418273926, 0.6258887648582458], \"inverted_tet_substeps_by_part\": [0, 8021, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"max_contact_penetration_m\": 0.0006665247492492199, \"max_finger_squeeze_n\": 18.857954470987462, \"reason\": \"valid, placed, released, supported\"}}] The toy was lifted and its ring approached the rod, but the final inner contour extends past the free tip (minimum engagement \u22120.00181 m, below 0.010 m). Five toy particles remain near the fingers after opening, and the hybrid mesh has 8,021 inverted tet substeps. The measured outcome is invalid and unreleased.",
+        "remaining": "Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": false, \"released\": false, \"supported\": true, \"settled\": true, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"hybrid\", \"lifted_m\": 0.2475336790084839, \"minimum_final_absolute_winding\": 0.9999999999999999, \"minimum_final_hole_engagement_m\": -0.0018095511198043812, \"maximum_final_hole_engagement_m\": 0.029688650071620942, \"maximum_final_loop_x_offset_m\": 0.000142982645689127, \"minimum_final_jaw_width_m\": 0.07909376376867294, \"maximum_final_finger_proximity_particles\": 5, \"minimum_final_rod_loop_proximity_particles\": 8, \"final_clearance_m\": 0.2472758502960205, \"final_position_world_m\": [0.475850909948349, -0.04918156936764717, 1.0510374307632446], \"final_drift_m\": 0.00017266823077006658, \"final_peak_speed_m_s\": 0.0005997443415030029, \"model_validity\": {\"check\": \"no inverted or nonfinite tet substeps and positive minimum Jacobian\", \"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.8761085271835327, -1.9334683418273926, 0.6258887648582458], \"inverted_tet_substeps_by_part\": [0, 8021, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"mesh_quality\": {\"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.8761085271835327, -1.9334683418273926, 0.6258887648582458], \"inverted_tet_substeps_by_part\": [0, 8021, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"reason\": \"valid, placed, released\", \"native_hybrid_outcome\": {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": false, \"released\": false, \"supported\": false, \"settled\": true, \"lifted_m\": 0.2475336790084839, \"rod_loop_support_n\": -6.308702622690508, \"rod_loop_support_fraction\": -5.362001976682656, \"minimum_final_engagement_m\": 0.013226961046457292, \"minimum_final_hole_engagement_m\": -0.0018095511198043812, \"minimum_final_absolute_winding\": 0.9999999999999999, \"final_clearance_m\": 0.2472758502960205, \"final_position_world_m\": [0.475850909948349, -0.04918156936764717, 1.0510374307632446], \"final_drift_m\": 0.00017266823077006658, \"final_peak_speed_m_s\": 0.0005997443415030029, \"mesh_quality\": {\"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.8761085271835327, -1.9334683418273926, 0.6258887648582458], \"inverted_tet_substeps_by_part\": [0, 8021, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"max_contact_penetration_m\": 0.0006665247492492199, \"max_finger_squeeze_n\": 18.857954470987462, \"reason\": \"valid, placed, released, supported\"}}; Insert the entire ring farther onto the rod, transfer the toy\u2019s weight to the rod, then release and withdraw until no toy particles are near the fingers. Prevent the deformation that inverts the mesh, and verify all gates throughout settling."
+      }
+    },
+    {
+      "stage": "verify_candidate",
+      "kind": "candidate",
+      "index": 5,
+      "rollout_path": "/workspace/diagen/clawhauser-task/simpact-campaign-v5-hybrid-panda/trials/hybrid/trial-4/rollouts/rollout_005.json",
+      "verdict": {
+        "success": false,
+        "confidence": 0.999,
+        "reason": "[Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": false, \"released\": true, \"supported\": false, \"settled\": true, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"hybrid\", \"lifted_m\": 0.2332216501235962, \"minimum_final_absolute_winding\": 5.521796321985272e-19, \"minimum_final_hole_engagement_m\": -0.0926201331615448, \"maximum_final_hole_engagement_m\": -0.051875370293855666, \"maximum_final_loop_x_offset_m\": 0.005886623219789389, \"minimum_final_jaw_width_m\": 0.07905257695913315, \"maximum_final_finger_proximity_particles\": 0, \"minimum_final_rod_loop_proximity_particles\": 0, \"final_clearance_m\": -7.919359207153587e-05, \"final_position_world_m\": [0.47293922305107117, -0.02979406528174877, 0.7995612025260925], \"final_drift_m\": 9.298361151240124e-06, \"final_peak_speed_m_s\": 0.00023262998756036328, \"model_validity\": {\"check\": \"no inverted or nonfinite tet substeps and positive minimum Jacobian\", \"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.019437458366155624, -0.30933502316474915, 0.6270982027053833], \"inverted_tet_substeps_by_part\": [0, 23527, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"mesh_quality\": {\"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.019437458366155624, -0.30933502316474915, 0.6270982027053833], \"inverted_tet_substeps_by_part\": [0, 23527, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"reason\": \"valid, placed, supported\", \"native_hybrid_outcome\": {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": false, \"released\": true, \"supported\": false, \"settled\": true, \"lifted_m\": 0.2332216501235962, \"rod_loop_support_n\": 0.0, \"rod_loop_support_fraction\": 0.0, \"minimum_final_engagement_m\": -0.07133287817239761, \"minimum_final_hole_engagement_m\": -0.0926201331615448, \"minimum_final_absolute_winding\": 5.521796321985272e-19, \"final_clearance_m\": -7.919359207153587e-05, \"final_position_world_m\": [0.47293922305107117, -0.02979406528174877, 0.7995612025260925], \"final_drift_m\": 9.298361151240124e-06, \"final_peak_speed_m_s\": 0.00023262998756036328, \"mesh_quality\": {\"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.019437458366155624, -0.30933502316474915, 0.6270982027053833], \"inverted_tet_substeps_by_part\": [0, 23527, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"max_contact_penetration_m\": 0.0006705909036099911, \"max_finger_squeeze_n\": 17.552355399624346, \"reason\": \"valid, placed, supported\"}}] The toy was lifted and released, but its ring never threaded onto the rod: final winding is approximately zero and the entire inner contour is beyond the free tip (engagement \u22120.093 to \u22120.052 m). It fell onto the table with no rod support or required clearance. The hybrid model also accumulated 23,527 inverted-tet substeps.",
+        "remaining": "Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": false, \"released\": true, \"supported\": false, \"settled\": true, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"hybrid\", \"lifted_m\": 0.2332216501235962, \"minimum_final_absolute_winding\": 5.521796321985272e-19, \"minimum_final_hole_engagement_m\": -0.0926201331615448, \"maximum_final_hole_engagement_m\": -0.051875370293855666, \"maximum_final_loop_x_offset_m\": 0.005886623219789389, \"minimum_final_jaw_width_m\": 0.07905257695913315, \"maximum_final_finger_proximity_particles\": 0, \"minimum_final_rod_loop_proximity_particles\": 0, \"final_clearance_m\": -7.919359207153587e-05, \"final_position_world_m\": [0.47293922305107117, -0.02979406528174877, 0.7995612025260925], \"final_drift_m\": 9.298361151240124e-06, \"final_peak_speed_m_s\": 0.00023262998756036328, \"model_validity\": {\"check\": \"no inverted or nonfinite tet substeps and positive minimum Jacobian\", \"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.019437458366155624, -0.30933502316474915, 0.6270982027053833], \"inverted_tet_substeps_by_part\": [0, 23527, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"mesh_quality\": {\"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.019437458366155624, -0.30933502316474915, 0.6270982027053833], \"inverted_tet_substeps_by_part\": [0, 23527, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"reason\": \"valid, placed, supported\", \"native_hybrid_outcome\": {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": false, \"released\": true, \"supported\": false, \"settled\": true, \"lifted_m\": 0.2332216501235962, \"rod_loop_support_n\": 0.0, \"rod_loop_support_fraction\": 0.0, \"minimum_final_engagement_m\": -0.07133287817239761, \"minimum_final_hole_engagement_m\": -0.0926201331615448, \"minimum_final_absolute_winding\": 5.521796321985272e-19, \"final_clearance_m\": -7.919359207153587e-05, \"final_position_world_m\": [0.47293922305107117, -0.02979406528174877, 0.7995612025260925], \"final_drift_m\": 9.298361151240124e-06, \"final_peak_speed_m_s\": 0.00023262998756036328, \"mesh_quality\": {\"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.019437458366155624, -0.30933502316474915, 0.6270982027053833], \"inverted_tet_substeps_by_part\": [0, 23527, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"max_contact_penetration_m\": 0.0006705909036099911, \"max_finger_squeeze_n\": 17.552355399624346, \"reason\": \"valid, placed, supported\"}}; Regrasp and align the ring with the rod axis, lift it to rod height, advance the entire inner contour past the free tip to at least 0.010 m engagement, then transfer the toy\u2019s weight to the rod before opening the jaws and withdrawing. Prevent mesh inversion and verify the released toy stays at least 0.020 m above the table throughout settling."
+      }
+    },
+    {
+      "stage": "verify_candidate",
+      "kind": "candidate",
+      "index": 6,
+      "rollout_path": "/workspace/diagen/clawhauser-task/simpact-campaign-v5-hybrid-panda/trials/hybrid/trial-4/rollouts/rollout_006.json",
+      "verdict": {
+        "success": false,
+        "confidence": 0.99,
+        "reason": "[Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": false, \"released\": true, \"supported\": false, \"settled\": true, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"hybrid\", \"lifted_m\": 0.23764640092849731, \"minimum_final_absolute_winding\": 2.760898160992636e-19, \"minimum_final_hole_engagement_m\": -0.09856091320514679, \"maximum_final_hole_engagement_m\": -0.05784689702093601, \"maximum_final_loop_x_offset_m\": 0.003140696839631918, \"minimum_final_jaw_width_m\": 0.07905370944738388, \"maximum_final_finger_proximity_particles\": 0, \"minimum_final_rod_loop_proximity_particles\": 0, \"final_clearance_m\": -8.34255218505886e-05, \"final_position_world_m\": [0.4723568260669708, -0.03535770997405052, 0.7998968958854675], \"final_drift_m\": 1.4187831070060531e-05, \"final_peak_speed_m_s\": 0.00018704281564680458, \"model_validity\": {\"check\": \"no inverted or nonfinite tet substeps and positive minimum Jacobian\", \"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.0295854564756155, -0.33036717772483826, 0.6367688775062561], \"inverted_tet_substeps_by_part\": [0, 22812, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"mesh_quality\": {\"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.0295854564756155, -0.33036717772483826, 0.6367688775062561], \"inverted_tet_substeps_by_part\": [0, 22812, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"reason\": \"valid, placed, supported\", \"native_hybrid_outcome\": {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": false, \"released\": true, \"supported\": false, \"settled\": true, \"lifted_m\": 0.23764640092849731, \"rod_loop_support_n\": 0.0, \"rod_loop_support_fraction\": 0.0, \"minimum_final_engagement_m\": -0.07724219441413879, \"minimum_final_hole_engagement_m\": -0.09856091320514679, \"minimum_final_absolute_winding\": 2.760898160992636e-19, \"final_clearance_m\": -8.34255218505886e-05, \"final_position_world_m\": [0.4723568260669708, -0.03535770997405052, 0.7998968958854675], \"final_drift_m\": 1.4187831070060531e-05, \"final_peak_speed_m_s\": 0.00018704281564680458, \"mesh_quality\": {\"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.0295854564756155, -0.33036717772483826, 0.6367688775062561], \"inverted_tet_substeps_by_part\": [0, 22812, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"max_contact_penetration_m\": 0.000689962413161993, \"max_finger_squeeze_n\": 17.549553264849223, \"reason\": \"valid, placed, supported\"}}] The toy was lifted and released, but its ring never threaded onto the rod. Final absolute winding is effectively zero, the entire inner contour is beyond the free tip (engagement \u22120.099 to \u22120.058 m), and the toy rests on the table with less than 0.020 m clearance. The hybrid mesh also has inverted elements.",
+        "remaining": "Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": false, \"released\": true, \"supported\": false, \"settled\": true, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"hybrid\", \"lifted_m\": 0.23764640092849731, \"minimum_final_absolute_winding\": 2.760898160992636e-19, \"minimum_final_hole_engagement_m\": -0.09856091320514679, \"maximum_final_hole_engagement_m\": -0.05784689702093601, \"maximum_final_loop_x_offset_m\": 0.003140696839631918, \"minimum_final_jaw_width_m\": 0.07905370944738388, \"maximum_final_finger_proximity_particles\": 0, \"minimum_final_rod_loop_proximity_particles\": 0, \"final_clearance_m\": -8.34255218505886e-05, \"final_position_world_m\": [0.4723568260669708, -0.03535770997405052, 0.7998968958854675], \"final_drift_m\": 1.4187831070060531e-05, \"final_peak_speed_m_s\": 0.00018704281564680458, \"model_validity\": {\"check\": \"no inverted or nonfinite tet substeps and positive minimum Jacobian\", \"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.0295854564756155, -0.33036717772483826, 0.6367688775062561], \"inverted_tet_substeps_by_part\": [0, 22812, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"mesh_quality\": {\"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.0295854564756155, -0.33036717772483826, 0.6367688775062561], \"inverted_tet_substeps_by_part\": [0, 22812, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"reason\": \"valid, placed, supported\", \"native_hybrid_outcome\": {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": false, \"released\": true, \"supported\": false, \"settled\": true, \"lifted_m\": 0.23764640092849731, \"rod_loop_support_n\": 0.0, \"rod_loop_support_fraction\": 0.0, \"minimum_final_engagement_m\": -0.07724219441413879, \"minimum_final_hole_engagement_m\": -0.09856091320514679, \"minimum_final_absolute_winding\": 2.760898160992636e-19, \"final_clearance_m\": -8.34255218505886e-05, \"final_position_world_m\": [0.4723568260669708, -0.03535770997405052, 0.7998968958854675], \"final_drift_m\": 1.4187831070060531e-05, \"final_peak_speed_m_s\": 0.00018704281564680458, \"mesh_quality\": {\"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.0295854564756155, -0.33036717772483826, 0.6367688775062561], \"inverted_tet_substeps_by_part\": [0, 22812, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"max_contact_penetration_m\": 0.000689962413161993, \"max_finger_squeeze_n\": 17.549553264849223, \"reason\": \"valid, placed, supported\"}}; Regrasp and align the ring with the rod tip, move the entire inner contour at least 0.010 m onto the rod, then transfer the toy\u2019s weight to the rod before opening the jaws. Verify table clearance and prevent mesh inversion during release and settling."
+      }
+    },
+    {
+      "stage": "verify_candidate",
+      "kind": "candidate",
+      "index": 7,
+      "rollout_path": "/workspace/diagen/clawhauser-task/simpact-campaign-v5-hybrid-panda/trials/hybrid/trial-4/rollouts/rollout_007.json",
+      "verdict": {
+        "success": false,
+        "confidence": 0.99,
+        "reason": "[Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": false, \"released\": true, \"supported\": false, \"settled\": true, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"hybrid\", \"lifted_m\": 0.23225820064544678, \"minimum_final_absolute_winding\": 2.760898160992636e-19, \"minimum_final_hole_engagement_m\": -0.04511982828378677, \"maximum_final_hole_engagement_m\": -0.010833798646926879, \"maximum_final_loop_x_offset_m\": 0.010287681178392294, \"minimum_final_jaw_width_m\": 0.07905333691835403, \"maximum_final_finger_proximity_particles\": 0, \"minimum_final_rod_loop_proximity_particles\": 0, \"final_clearance_m\": -6.36963844299343e-05, \"final_position_world_m\": [0.4850923717021942, -0.08130718022584915, 0.7809759974479675], \"final_drift_m\": 6.747877774879129e-06, \"final_peak_speed_m_s\": 0.00012718514257212922, \"model_validity\": {\"check\": \"no inverted or nonfinite tet substeps and positive minimum Jacobian\", \"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.022249624133110046, -0.3260631263256073, 0.5682251453399658], \"inverted_tet_substeps_by_part\": [0, 30, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"mesh_quality\": {\"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.022249624133110046, -0.3260631263256073, 0.5682251453399658], \"inverted_tet_substeps_by_part\": [0, 30, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"reason\": \"valid, placed, supported\", \"native_hybrid_outcome\": {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": false, \"released\": true, \"supported\": false, \"settled\": true, \"lifted_m\": 0.23225820064544678, \"rod_loop_support_n\": 0.0, \"rod_loop_support_fraction\": 0.0, \"minimum_final_engagement_m\": -0.028656668118201195, \"minimum_final_hole_engagement_m\": -0.04511982828378677, \"minimum_final_absolute_winding\": 2.760898160992636e-19, \"final_clearance_m\": -6.36963844299343e-05, \"final_position_world_m\": [0.4850923717021942, -0.08130718022584915, 0.7809759974479675], \"final_drift_m\": 6.747877774879129e-06, \"final_peak_speed_m_s\": 0.00012718514257212922, \"mesh_quality\": {\"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.022249624133110046, -0.3260631263256073, 0.5682251453399658], \"inverted_tet_substeps_by_part\": [0, 30, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"max_contact_penetration_m\": 0.0009032874368131161, \"max_finger_squeeze_n\": 17.554765836427705, \"reason\": \"valid, placed, supported\"}}] The toy was lifted and released, but its ring never threaded onto the rod. Final absolute winding is effectively zero, the entire inner contour remains beyond the rod tip (engagement \u22120.045 to \u22120.011 m), and the toy rests on the table with clearance \u22120.000064 m. The hybrid mesh also recorded 30 inverted tet substeps.",
+        "remaining": "Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": false, \"released\": true, \"supported\": false, \"settled\": true, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"hybrid\", \"lifted_m\": 0.23225820064544678, \"minimum_final_absolute_winding\": 2.760898160992636e-19, \"minimum_final_hole_engagement_m\": -0.04511982828378677, \"maximum_final_hole_engagement_m\": -0.010833798646926879, \"maximum_final_loop_x_offset_m\": 0.010287681178392294, \"minimum_final_jaw_width_m\": 0.07905333691835403, \"maximum_final_finger_proximity_particles\": 0, \"minimum_final_rod_loop_proximity_particles\": 0, \"final_clearance_m\": -6.36963844299343e-05, \"final_position_world_m\": [0.4850923717021942, -0.08130718022584915, 0.7809759974479675], \"final_drift_m\": 6.747877774879129e-06, \"final_peak_speed_m_s\": 0.00012718514257212922, \"model_validity\": {\"check\": \"no inverted or nonfinite tet substeps and positive minimum Jacobian\", \"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.022249624133110046, -0.3260631263256073, 0.5682251453399658], \"inverted_tet_substeps_by_part\": [0, 30, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"mesh_quality\": {\"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.022249624133110046, -0.3260631263256073, 0.5682251453399658], \"inverted_tet_substeps_by_part\": [0, 30, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"reason\": \"valid, placed, supported\", \"native_hybrid_outcome\": {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": false, \"released\": true, \"supported\": false, \"settled\": true, \"lifted_m\": 0.23225820064544678, \"rod_loop_support_n\": 0.0, \"rod_loop_support_fraction\": 0.0, \"minimum_final_engagement_m\": -0.028656668118201195, \"minimum_final_hole_engagement_m\": -0.04511982828378677, \"minimum_final_absolute_winding\": 2.760898160992636e-19, \"final_clearance_m\": -6.36963844299343e-05, \"final_position_world_m\": [0.4850923717021942, -0.08130718022584915, 0.7809759974479675], \"final_drift_m\": 6.747877774879129e-06, \"final_peak_speed_m_s\": 0.00012718514257212922, \"mesh_quality\": {\"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.022249624133110046, -0.3260631263256073, 0.5682251453399658], \"inverted_tet_substeps_by_part\": [0, 30, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"max_contact_penetration_m\": 0.0009032874368131161, \"max_finger_squeeze_n\": 17.554765836427705, \"reason\": \"valid, placed, supported\"}}; Regrasp and align the ring with the rod axis, lift its opening to rod height, advance until the entire inner contour is at least 0.010 m inboard of the tip, then lower to transfer the toy\u2019s weight to the rod before opening the jaws and withdrawing. Avoid deformation that inverts mesh elements."
+      }
+    },
+    {
+      "stage": "verify_candidate",
+      "kind": "candidate",
+      "index": 8,
+      "rollout_path": "/workspace/diagen/clawhauser-task/simpact-campaign-v5-hybrid-panda/trials/hybrid/trial-4/rollouts/rollout_008.json",
+      "verdict": {
+        "success": false,
+        "confidence": 0.99,
+        "reason": "[Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": false, \"released\": true, \"supported\": false, \"settled\": true, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"hybrid\", \"lifted_m\": 0.24375677108764648, \"minimum_final_absolute_winding\": 1.380449080496318e-19, \"minimum_final_hole_engagement_m\": -0.05061434835195541, \"maximum_final_hole_engagement_m\": -0.017068846821784972, \"maximum_final_loop_x_offset_m\": 0.00421408708506954, \"minimum_final_jaw_width_m\": 0.0790541490316391, \"maximum_final_finger_proximity_particles\": 0, \"minimum_final_rod_loop_proximity_particles\": 0, \"final_clearance_m\": -4.867601394653587e-05, \"final_position_world_m\": [0.47381237149238586, -0.08624118566513062, 0.7810301184654236], \"final_drift_m\": 7.533892852390296e-06, \"final_peak_speed_m_s\": 0.00016579207660794655, \"model_validity\": {\"check\": \"no inverted or nonfinite tet substeps and positive minimum Jacobian\", \"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.019074726849794388, -0.3914679288864136, 0.7236460447311401], \"inverted_tet_substeps_by_part\": [0, 44, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"mesh_quality\": {\"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.019074726849794388, -0.3914679288864136, 0.7236460447311401], \"inverted_tet_substeps_by_part\": [0, 44, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"reason\": \"valid, placed, supported\", \"native_hybrid_outcome\": {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": false, \"released\": true, \"supported\": false, \"settled\": true, \"lifted_m\": 0.24375677108764648, \"rod_loop_support_n\": 0.0, \"rod_loop_support_fraction\": 0.0, \"minimum_final_engagement_m\": -0.03468447199091315, \"minimum_final_hole_engagement_m\": -0.05061434835195541, \"minimum_final_absolute_winding\": 1.380449080496318e-19, \"final_clearance_m\": -4.867601394653587e-05, \"final_position_world_m\": [0.47381237149238586, -0.08624118566513062, 0.7810301184654236], \"final_drift_m\": 7.533892852390296e-06, \"final_peak_speed_m_s\": 0.00016579207660794655, \"mesh_quality\": {\"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.019074726849794388, -0.3914679288864136, 0.7236460447311401], \"inverted_tet_substeps_by_part\": [0, 44, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"max_contact_penetration_m\": 0.0007244138978421688, \"max_finger_squeeze_n\": 17.56578844172186, \"reason\": \"valid, placed, supported\"}}] The toy was lifted and released, but its ring never threaded onto the rod: final winding is effectively zero and the entire inner contour remains beyond the free tip (engagement \u22120.051 to \u22120.017 m). It settled on the table with no rod support and failed the 0.020 m clearance gate. The hybrid mesh also recorded 44 inverted tetrahedron substeps.",
+        "remaining": "Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": false, \"released\": true, \"supported\": false, \"settled\": true, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"hybrid\", \"lifted_m\": 0.24375677108764648, \"minimum_final_absolute_winding\": 1.380449080496318e-19, \"minimum_final_hole_engagement_m\": -0.05061434835195541, \"maximum_final_hole_engagement_m\": -0.017068846821784972, \"maximum_final_loop_x_offset_m\": 0.00421408708506954, \"minimum_final_jaw_width_m\": 0.0790541490316391, \"maximum_final_finger_proximity_particles\": 0, \"minimum_final_rod_loop_proximity_particles\": 0, \"final_clearance_m\": -4.867601394653587e-05, \"final_position_world_m\": [0.47381237149238586, -0.08624118566513062, 0.7810301184654236], \"final_drift_m\": 7.533892852390296e-06, \"final_peak_speed_m_s\": 0.00016579207660794655, \"model_validity\": {\"check\": \"no inverted or nonfinite tet substeps and positive minimum Jacobian\", \"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.019074726849794388, -0.3914679288864136, 0.7236460447311401], \"inverted_tet_substeps_by_part\": [0, 44, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"mesh_quality\": {\"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.019074726849794388, -0.3914679288864136, 0.7236460447311401], \"inverted_tet_substeps_by_part\": [0, 44, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"reason\": \"valid, placed, supported\", \"native_hybrid_outcome\": {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": false, \"released\": true, \"supported\": false, \"settled\": true, \"lifted_m\": 0.24375677108764648, \"rod_loop_support_n\": 0.0, \"rod_loop_support_fraction\": 0.0, \"minimum_final_engagement_m\": -0.03468447199091315, \"minimum_final_hole_engagement_m\": -0.05061434835195541, \"minimum_final_absolute_winding\": 1.380449080496318e-19, \"final_clearance_m\": -4.867601394653587e-05, \"final_position_world_m\": [0.47381237149238586, -0.08624118566513062, 0.7810301184654236], \"final_drift_m\": 7.533892852390296e-06, \"final_peak_speed_m_s\": 0.00016579207660794655, \"mesh_quality\": {\"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.019074726849794388, -0.3914679288864136, 0.7236460447311401], \"inverted_tet_substeps_by_part\": [0, 44, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"max_contact_penetration_m\": 0.0007244138978421688, \"max_finger_squeeze_n\": 17.56578844172186, \"reason\": \"valid, placed, supported\"}}; Regrasp and align the ring with the rod axis, lift it above the rod, slide the entire inner contour at least 0.010 m past the free tip, then lower to transfer the toy\u2019s weight to the rod before opening and withdrawing the jaws. Reduce deformation during release to avoid mesh inversion."
+      }
+    },
+    {
+      "stage": "verify_candidate",
+      "kind": "candidate",
+      "index": 9,
+      "rollout_path": "/workspace/diagen/clawhauser-task/simpact-campaign-v5-hybrid-panda/trials/hybrid/trial-4/rollouts/rollout_009.json",
+      "verdict": {
+        "success": false,
+        "confidence": 0.99,
+        "reason": "[Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": false, \"released\": true, \"supported\": false, \"settled\": true, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"hybrid\", \"lifted_m\": 0.23431599140167236, \"minimum_final_absolute_winding\": 2.760898160992636e-19, \"minimum_final_hole_engagement_m\": -0.09180190294981003, \"maximum_final_hole_engagement_m\": -0.05106199413537979, \"maximum_final_loop_x_offset_m\": 0.005514928654970053, \"minimum_final_jaw_width_m\": 0.0790536572933197, \"maximum_final_finger_proximity_particles\": 0, \"minimum_final_rod_loop_proximity_particles\": 0, \"final_clearance_m\": -7.913398742676048e-05, \"final_position_world_m\": [0.4726124107837677, -0.028953680768609047, 0.7995560765266418], \"final_drift_m\": 7.291620100903613e-06, \"final_peak_speed_m_s\": 0.0002607539530496479, \"model_validity\": {\"check\": \"no inverted or nonfinite tet substeps and positive minimum Jacobian\", \"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.020357081666588783, -0.30905359983444214, 0.6372702121734619], \"inverted_tet_substeps_by_part\": [0, 23803, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"mesh_quality\": {\"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.020357081666588783, -0.30905359983444214, 0.6372702121734619], \"inverted_tet_substeps_by_part\": [0, 23803, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"reason\": \"valid, placed, supported\", \"native_hybrid_outcome\": {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": false, \"released\": true, \"supported\": false, \"settled\": true, \"lifted_m\": 0.23431599140167236, \"rod_loop_support_n\": 0.0, \"rod_loop_support_fraction\": 0.0, \"minimum_final_engagement_m\": -0.0705091904103756, \"minimum_final_hole_engagement_m\": -0.09180190294981003, \"minimum_final_absolute_winding\": 2.760898160992636e-19, \"final_clearance_m\": -7.913398742676048e-05, \"final_position_world_m\": [0.4726124107837677, -0.028953680768609047, 0.7995560765266418], \"final_drift_m\": 7.291620100903613e-06, \"final_peak_speed_m_s\": 0.0002607539530496479, \"mesh_quality\": {\"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.020357081666588783, -0.30905359983444214, 0.6372702121734619], \"inverted_tet_substeps_by_part\": [0, 23803, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"max_contact_penetration_m\": 0.0007064728997647762, \"max_finger_squeeze_n\": 17.552354445624175, \"reason\": \"valid, placed, supported\"}}] The toy was lifted and released, but its ring never threaded onto the rod: final absolute winding is effectively zero and the entire measured inner contour remains beyond the free tip (engagement \u22120.092 to \u22120.051 m). It fell onto the table with \u22120.00008 m clearance instead of hanging. The hybrid mesh also developed 23,803 inverted tetrahedron substeps.",
+        "remaining": "Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": false, \"released\": true, \"supported\": false, \"settled\": true, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"hybrid\", \"lifted_m\": 0.23431599140167236, \"minimum_final_absolute_winding\": 2.760898160992636e-19, \"minimum_final_hole_engagement_m\": -0.09180190294981003, \"maximum_final_hole_engagement_m\": -0.05106199413537979, \"maximum_final_loop_x_offset_m\": 0.005514928654970053, \"minimum_final_jaw_width_m\": 0.0790536572933197, \"maximum_final_finger_proximity_particles\": 0, \"minimum_final_rod_loop_proximity_particles\": 0, \"final_clearance_m\": -7.913398742676048e-05, \"final_position_world_m\": [0.4726124107837677, -0.028953680768609047, 0.7995560765266418], \"final_drift_m\": 7.291620100903613e-06, \"final_peak_speed_m_s\": 0.0002607539530496479, \"model_validity\": {\"check\": \"no inverted or nonfinite tet substeps and positive minimum Jacobian\", \"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.020357081666588783, -0.30905359983444214, 0.6372702121734619], \"inverted_tet_substeps_by_part\": [0, 23803, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"mesh_quality\": {\"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.020357081666588783, -0.30905359983444214, 0.6372702121734619], \"inverted_tet_substeps_by_part\": [0, 23803, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"reason\": \"valid, placed, supported\", \"native_hybrid_outcome\": {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": false, \"released\": true, \"supported\": false, \"settled\": true, \"lifted_m\": 0.23431599140167236, \"rod_loop_support_n\": 0.0, \"rod_loop_support_fraction\": 0.0, \"minimum_final_engagement_m\": -0.0705091904103756, \"minimum_final_hole_engagement_m\": -0.09180190294981003, \"minimum_final_absolute_winding\": 2.760898160992636e-19, \"final_clearance_m\": -7.913398742676048e-05, \"final_position_world_m\": [0.4726124107837677, -0.028953680768609047, 0.7995560765266418], \"final_drift_m\": 7.291620100903613e-06, \"final_peak_speed_m_s\": 0.0002607539530496479, \"mesh_quality\": {\"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.020357081666588783, -0.30905359983444214, 0.6372702121734619], \"inverted_tet_substeps_by_part\": [0, 23803, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"max_contact_penetration_m\": 0.0007064728997647762, \"max_finger_squeeze_n\": 17.552354445624175, \"reason\": \"valid, placed, supported\"}}; Regrasp and orient the ring, align its full inner contour with the rod tip, slide it at least 0.010 m inboard, then transfer the toy\u2019s weight to the rod before opening the jaws and withdrawing. Avoid the deformation that inverted the mesh, and verify table clearance and stable ring engagement after release."
+      }
+    },
+    {
+      "stage": "verify_refined",
+      "kind": "refined",
+      "index": 10,
+      "rollout_path": "/workspace/diagen/clawhauser-task/simpact-campaign-v5-hybrid-panda/trials/hybrid/trial-4/rollouts/rollout_010.json",
+      "verdict": {
+        "success": false,
+        "confidence": 0.99,
+        "reason": "[Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": false, \"released\": true, \"supported\": true, \"settled\": true, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"hybrid\", \"lifted_m\": 0.21969199180603027, \"minimum_final_absolute_winding\": 0.9999999999999999, \"minimum_final_hole_engagement_m\": 0.005327695310115815, \"maximum_final_hole_engagement_m\": 0.038977735936641694, \"maximum_final_loop_x_offset_m\": 0.004909804506956217, \"minimum_final_jaw_width_m\": 0.07905370199680328, \"maximum_final_finger_proximity_particles\": 0, \"minimum_final_rod_loop_proximity_particles\": 14, \"final_clearance_m\": 0.12134941530227661, \"final_position_world_m\": [0.4642046391963959, 0.013485507108271122, 0.9714280366897583], \"final_drift_m\": 0.00021818355644380222, \"final_peak_speed_m_s\": 0.000680675866901663, \"model_validity\": {\"check\": \"no inverted or nonfinite tet substeps and positive minimum Jacobian\", \"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.8749625086784363, -2.6833348274230957, 0.4310832917690277], \"inverted_tet_substeps_by_part\": [0, 508, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"mesh_quality\": {\"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.8749625086784363, -2.6833348274230957, 0.4310832917690277], \"inverted_tet_substeps_by_part\": [0, 508, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"reason\": \"valid, placed\", \"native_hybrid_outcome\": {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": false, \"released\": true, \"supported\": true, \"settled\": true, \"lifted_m\": 0.21969199180603027, \"rod_loop_support_n\": 1.7288659157291535, \"rod_loop_support_fraction\": 1.4694277115261274, \"minimum_final_engagement_m\": 0.021378846168518068, \"minimum_final_hole_engagement_m\": 0.005327695310115815, \"minimum_final_absolute_winding\": 0.9999999999999999, \"final_clearance_m\": 0.12134941530227661, \"final_position_world_m\": [0.4642046391963959, 0.013485507108271122, 0.9714280366897583], \"final_drift_m\": 0.00021818355644380222, \"final_peak_speed_m_s\": 0.000680675866901663, \"mesh_quality\": {\"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.8749625086784363, -2.6833348274230957, 0.4310832917690277], \"inverted_tet_substeps_by_part\": [0, 508, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"max_contact_penetration_m\": 0.000627405010163784, \"max_finger_squeeze_n\": 23.343772942513617, \"reason\": \"valid, placed\"}}] The released toy is clear of the table and appears rod-supported, with winding \u22121. However, the final minimum inner-contour engagement is 0.0053 m, below the required 0.010 m, and the hybrid model recorded 508 inverted-tet substeps. The measured gate therefore fails.",
+        "remaining": "Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": false, \"released\": true, \"supported\": true, \"settled\": true, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"hybrid\", \"lifted_m\": 0.21969199180603027, \"minimum_final_absolute_winding\": 0.9999999999999999, \"minimum_final_hole_engagement_m\": 0.005327695310115815, \"maximum_final_hole_engagement_m\": 0.038977735936641694, \"maximum_final_loop_x_offset_m\": 0.004909804506956217, \"minimum_final_jaw_width_m\": 0.07905370199680328, \"maximum_final_finger_proximity_particles\": 0, \"minimum_final_rod_loop_proximity_particles\": 14, \"final_clearance_m\": 0.12134941530227661, \"final_position_world_m\": [0.4642046391963959, 0.013485507108271122, 0.9714280366897583], \"final_drift_m\": 0.00021818355644380222, \"final_peak_speed_m_s\": 0.000680675866901663, \"model_validity\": {\"check\": \"no inverted or nonfinite tet substeps and positive minimum Jacobian\", \"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.8749625086784363, -2.6833348274230957, 0.4310832917690277], \"inverted_tet_substeps_by_part\": [0, 508, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"mesh_quality\": {\"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.8749625086784363, -2.6833348274230957, 0.4310832917690277], \"inverted_tet_substeps_by_part\": [0, 508, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"reason\": \"valid, placed\", \"native_hybrid_outcome\": {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": false, \"released\": true, \"supported\": true, \"settled\": true, \"lifted_m\": 0.21969199180603027, \"rod_loop_support_n\": 1.7288659157291535, \"rod_loop_support_fraction\": 1.4694277115261274, \"minimum_final_engagement_m\": 0.021378846168518068, \"minimum_final_hole_engagement_m\": 0.005327695310115815, \"minimum_final_absolute_winding\": 0.9999999999999999, \"final_clearance_m\": 0.12134941530227661, \"final_position_world_m\": [0.4642046391963959, 0.013485507108271122, 0.9714280366897583], \"final_drift_m\": 0.00021818355644380222, \"final_peak_speed_m_s\": 0.000680675866901663, \"mesh_quality\": {\"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.8749625086784363, -2.6833348274230957, 0.4310832917690277], \"inverted_tet_substeps_by_part\": [0, 508, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"max_contact_penetration_m\": 0.000627405010163784, \"max_finger_squeeze_n\": 23.343772942513617, \"reason\": \"valid, placed\"}}; Insert the entire ring farther onto the rod before release so minimum contour engagement stays at least 0.010 m throughout settling. Adjust the turn and load transfer to prevent element inversion, then release and verify stability again."
+      }
+    },
+    {
+      "stage": "verify_refined",
+      "kind": "refined",
+      "index": 11,
+      "rollout_path": "/workspace/diagen/clawhauser-task/simpact-campaign-v5-hybrid-panda/trials/hybrid/trial-4/rollouts/rollout_011.json",
+      "verdict": {
+        "success": false,
+        "confidence": 0.99,
+        "reason": "[Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": true, \"released\": true, \"supported\": true, \"settled\": false, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"hybrid\", \"lifted_m\": 0.24705511331558228, \"minimum_final_absolute_winding\": 0.9999999999999999, \"minimum_final_hole_engagement_m\": 0.04073688507080078, \"maximum_final_hole_engagement_m\": 0.0564328071475029, \"maximum_final_loop_x_offset_m\": 0.0028480082314623623, \"minimum_final_jaw_width_m\": 0.07905382865667343, \"maximum_final_finger_proximity_particles\": 0, \"minimum_final_rod_loop_proximity_particles\": 10, \"final_clearance_m\": 0.05496939134597778, \"final_position_world_m\": [0.48509082198143005, 0.07612168788909912, 0.9194859266281128], \"final_drift_m\": 0.023708910973885108, \"final_peak_speed_m_s\": 0.11580201438497421, \"model_validity\": {\"check\": \"no inverted or nonfinite tet substeps and positive minimum Jacobian\", \"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [-0.18767879903316498, -0.12073533236980438, 0.7716202735900879], \"inverted_tet_substeps_by_part\": [939, 485, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"mesh_quality\": {\"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [-0.18767879903316498, -0.12073533236980438, 0.7716202735900879], \"inverted_tet_substeps_by_part\": [939, 485, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"reason\": \"valid, settled\", \"native_hybrid_outcome\": {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": true, \"released\": true, \"supported\": true, \"settled\": false, \"lifted_m\": 0.24705511331558228, \"rod_loop_support_n\": 1.357344804271575, \"rod_loop_support_fraction\": 1.153658043314172, \"minimum_final_engagement_m\": 0.047680163085460664, \"minimum_final_hole_engagement_m\": 0.04073688507080078, \"minimum_final_absolute_winding\": 0.9999999999999999, \"final_clearance_m\": 0.05496939134597778, \"final_position_world_m\": [0.48509082198143005, 0.07612168788909912, 0.9194859266281128], \"final_drift_m\": 0.023708910973885108, \"final_peak_speed_m_s\": 0.11580201438497421, \"mesh_quality\": {\"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [-0.18767879903316498, -0.12073533236980438, 0.7716202735900879], \"inverted_tet_substeps_by_part\": [939, 485, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"max_contact_penetration_m\": 0.0003222182858735323, \"max_finger_squeeze_n\": 17.565787965466182, \"reason\": \"valid, settled\"}}] The released toy is threaded by its ring and clear of the table, but the hybrid model inverted elements and the toy did not settle. Final drift was 0.0237 m and peak speed was 0.1158 m/s, exceeding the 0.003 m and 0.01 m/s limits.",
+        "remaining": "Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": true, \"released\": true, \"supported\": true, \"settled\": false, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"hybrid\", \"lifted_m\": 0.24705511331558228, \"minimum_final_absolute_winding\": 0.9999999999999999, \"minimum_final_hole_engagement_m\": 0.04073688507080078, \"maximum_final_hole_engagement_m\": 0.0564328071475029, \"maximum_final_loop_x_offset_m\": 0.0028480082314623623, \"minimum_final_jaw_width_m\": 0.07905382865667343, \"maximum_final_finger_proximity_particles\": 0, \"minimum_final_rod_loop_proximity_particles\": 10, \"final_clearance_m\": 0.05496939134597778, \"final_position_world_m\": [0.48509082198143005, 0.07612168788909912, 0.9194859266281128], \"final_drift_m\": 0.023708910973885108, \"final_peak_speed_m_s\": 0.11580201438497421, \"model_validity\": {\"check\": \"no inverted or nonfinite tet substeps and positive minimum Jacobian\", \"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [-0.18767879903316498, -0.12073533236980438, 0.7716202735900879], \"inverted_tet_substeps_by_part\": [939, 485, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"mesh_quality\": {\"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [-0.18767879903316498, -0.12073533236980438, 0.7716202735900879], \"inverted_tet_substeps_by_part\": [939, 485, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"reason\": \"valid, settled\", \"native_hybrid_outcome\": {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": true, \"released\": true, \"supported\": true, \"settled\": false, \"lifted_m\": 0.24705511331558228, \"rod_loop_support_n\": 1.357344804271575, \"rod_loop_support_fraction\": 1.153658043314172, \"minimum_final_engagement_m\": 0.047680163085460664, \"minimum_final_hole_engagement_m\": 0.04073688507080078, \"minimum_final_absolute_winding\": 0.9999999999999999, \"final_clearance_m\": 0.05496939134597778, \"final_position_world_m\": [0.48509082198143005, 0.07612168788909912, 0.9194859266281128], \"final_drift_m\": 0.023708910973885108, \"final_peak_speed_m_s\": 0.11580201438497421, \"mesh_quality\": {\"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [-0.18767879903316498, -0.12073533236980438, 0.7716202735900879], \"inverted_tet_substeps_by_part\": [939, 485, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"max_contact_penetration_m\": 0.0003222182858735323, \"max_finger_squeeze_n\": 17.565787965466182, \"reason\": \"valid, settled\"}}; Refine the grasp, insertion, and load transfer to avoid element inversion, then allow the released toy to stabilize on the rod within the drift and speed limits."
+      }
+    },
+    {
+      "stage": "verify_refined",
+      "kind": "refined",
+      "index": 12,
+      "rollout_path": "/workspace/diagen/clawhauser-task/simpact-campaign-v5-hybrid-panda/trials/hybrid/trial-4/rollouts/rollout_012.json",
+      "verdict": {
+        "success": false,
+        "confidence": 0.99,
+        "reason": "[Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": false, \"released\": true, \"supported\": false, \"settled\": true, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"hybrid\", \"lifted_m\": 0.2104758620262146, \"minimum_final_absolute_winding\": 5.521796321985272e-19, \"minimum_final_hole_engagement_m\": -0.05538628503680229, \"maximum_final_hole_engagement_m\": -0.020452095866203307, \"maximum_final_loop_x_offset_m\": 0.03602605168408024, \"minimum_final_jaw_width_m\": 0.07905313575267792, \"maximum_final_finger_proximity_particles\": 0, \"minimum_final_rod_loop_proximity_particles\": 0, \"final_clearance_m\": -8.21738243103054e-05, \"final_position_world_m\": [0.4805242717266083, 0.03317217156291008, 0.7800891399383545], \"final_drift_m\": 1.744432845973085e-05, \"final_peak_speed_m_s\": 0.0004944605921847863, \"model_validity\": {\"check\": \"no inverted or nonfinite tet substeps and positive minimum Jacobian\", \"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.04708927497267723, -0.7141843438148499, 0.555156946182251], \"inverted_tet_substeps_by_part\": [0, 41546, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"mesh_quality\": {\"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.04708927497267723, -0.7141843438148499, 0.555156946182251], \"inverted_tet_substeps_by_part\": [0, 41546, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"reason\": \"valid, placed, supported\", \"native_hybrid_outcome\": {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": false, \"released\": true, \"supported\": false, \"settled\": true, \"lifted_m\": 0.2104758620262146, \"rod_loop_support_n\": 0.0, \"rod_loop_support_fraction\": 0.0, \"minimum_final_engagement_m\": -0.03582635076716542, \"minimum_final_hole_engagement_m\": -0.05538628503680229, \"minimum_final_absolute_winding\": 5.521796321985272e-19, \"final_clearance_m\": -8.21738243103054e-05, \"final_position_world_m\": [0.4805242717266083, 0.03317217156291008, 0.7800891399383545], \"final_drift_m\": 1.744432845973085e-05, \"final_peak_speed_m_s\": 0.0004944605921847863, \"mesh_quality\": {\"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.04708927497267723, -0.7141843438148499, 0.555156946182251], \"inverted_tet_substeps_by_part\": [0, 41546, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"max_contact_penetration_m\": 0.0005776672624051571, \"max_finger_squeeze_n\": 7.095296930473752, \"reason\": \"valid, placed, supported\"}}] The toy was lifted and released, but it settled on the table rather than hanging. Final rod-axis winding is effectively zero, the entire ring contour remains beyond the rod tip (engagement \u22120.055 to \u22120.020 m), and the ring center is 0.036 m off the rod axis. Final table clearance is below zero. The hybrid mesh also has 41,546 inverted-tet substeps.",
+        "remaining": "Measured lift/rod engagement/rod support/release/settling: {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": false, \"released\": true, \"supported\": false, \"settled\": true, \"gate_definition\": \"unified_geometric_v1\", \"representation\": \"hybrid\", \"lifted_m\": 0.2104758620262146, \"minimum_final_absolute_winding\": 5.521796321985272e-19, \"minimum_final_hole_engagement_m\": -0.05538628503680229, \"maximum_final_hole_engagement_m\": -0.020452095866203307, \"maximum_final_loop_x_offset_m\": 0.03602605168408024, \"minimum_final_jaw_width_m\": 0.07905313575267792, \"maximum_final_finger_proximity_particles\": 0, \"minimum_final_rod_loop_proximity_particles\": 0, \"final_clearance_m\": -8.21738243103054e-05, \"final_position_world_m\": [0.4805242717266083, 0.03317217156291008, 0.7800891399383545], \"final_drift_m\": 1.744432845973085e-05, \"final_peak_speed_m_s\": 0.0004944605921847863, \"model_validity\": {\"check\": \"no inverted or nonfinite tet substeps and positive minimum Jacobian\", \"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.04708927497267723, -0.7141843438148499, 0.555156946182251], \"inverted_tet_substeps_by_part\": [0, 41546, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"mesh_quality\": {\"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.04708927497267723, -0.7141843438148499, 0.555156946182251], \"inverted_tet_substeps_by_part\": [0, 41546, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"reason\": \"valid, placed, supported\", \"native_hybrid_outcome\": {\"success\": false, \"valid\": false, \"lifted\": true, \"placed\": false, \"released\": true, \"supported\": false, \"settled\": true, \"lifted_m\": 0.2104758620262146, \"rod_loop_support_n\": 0.0, \"rod_loop_support_fraction\": 0.0, \"minimum_final_engagement_m\": -0.03582635076716542, \"minimum_final_hole_engagement_m\": -0.05538628503680229, \"minimum_final_absolute_winding\": 5.521796321985272e-19, \"final_clearance_m\": -8.21738243103054e-05, \"final_position_world_m\": [0.4805242717266083, 0.03317217156291008, 0.7800891399383545], \"final_drift_m\": 1.744432845973085e-05, \"final_peak_speed_m_s\": 0.0004944605921847863, \"mesh_quality\": {\"part_ids\": [0, 1, 2], \"minimum_J_by_part\": [0.04708927497267723, -0.7141843438148499, 0.555156946182251], \"inverted_tet_substeps_by_part\": [0, 41546, 0], \"nonfinite_tet_substeps_by_part\": [0, 0, 0]}, \"max_contact_penetration_m\": 0.0005776672624051571, \"max_finger_squeeze_n\": 7.095296930473752, \"reason\": \"valid, placed, supported\"}}; Regrasp and orient the ring, align its full inner contour with the rod\u2019s free tip, slide it at least 0.010 m onto the rod, then lower to transfer the toy\u2019s weight before opening and withdrawing the jaws. Resolve the mesh inversion and verify the released toy stays at least 0.020 m above the table throughout settling."
+      }
+    }
+  ],
+  "privileged_initial_state": true,
+  "task": {
+    "name": "clawhauser_hang",
+    "cube_start": [
+      -0.13,
+      0.0
+    ],
+    "target_xy": [
+      0.02,
+      0.0
+    ],
+    "target_half": [
+      0.06,
+      0.1
+    ],
+    "cube_half": 0.02,
+    "minimum_lift": 0.03,
+    "settle_seconds": 2.0,
+    "initial_settle_seconds": 1.0,
+    "settle_window_seconds": 0.5,
+    "max_settled_speed": 0.01,
+    "max_settled_drift": 0.003,
+    "surface_tolerance": 0.002,
+    "max_table_penetration": 0.005,
+    "max_ik_error": 0.002,
+    "max_ik_orientation_error": 0.08726646259971647,
+    "minimum_hang_clearance": 0.02,
+    "minimum_rod_support_fraction": 0.9,
+    "minimum_rod_engagement": 0.01,
+    "max_contact_penetration": 0.0005
+  },
+  "planner_profile": "clawhauser_hang",
+  "geometry": {
+    "gripper": "arm",
+    "hole_centre_local": [
+      0.0033,
+      0.0874,
+      0.0002
+    ],
+    "hole_inradius_m": 0.014785113255838856,
+    "hole_inradius_median_m": 0.01694903175581411,
+    "reach_m": 0.02313200461977851,
+    "grasp": "loop",
+    "pad_half_thickness_m": 0.003,
+    "grip_squeeze_m": 0.016,
+    "force_cap_n": 20.0,
+    "toy_height_m": 0.22072593300927407,
+    "hole_height_m": 0.19785359491255872,
+    "grip_z_m": 0.007,
+    "loop_z_m": 0.037929598167227865,
+    "seat_drop_m": 0.008785113255838856,
+    "rod_z_m": 0.2666387081683976,
+    "rod_free_y_m": 0.03,
+    "lift_m": 0.27585359491255873,
+    "slide_m": 0.07173801839412002,
+    "engagement_m": 0.041738018394120016,
+    "rod_radius_m": 0.006,
+    "seat_z_m": 0.2578535949125587,
+    "thread_z_m": 0.2628535949125587,
+    "thread_lift_m": 0.005,
+    "withdraw_z_m": 0.06,
+    "grip_centre_m": [
+      -0.1266613155167712,
+      0.0,
+      0.007
+    ],
+    "arm": {
+      "embodiment": "panda (RoboSimStudio, robosuite export) + franka_hand_robosuite",
+      "mount_surface_frame": [
+        -0.5,
+        -0.1,
+        0.0,
+        0.0,
+        0.0,
+        0.08715574274765817,
+        0.9961946980917455
+      ],
+      "grasp_quat_xyzw": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "pad_rise_m": -0.0033,
+      "pad_inner_offset_m": -0.0005,
+      "finger_effort_limit_n": [
+        20.0,
+        20.0
+      ],
+      "close_travel_m": 0.016,
+      "pad_faces_open_m": 0.079,
+      "pad_faces_closed_m": -0.001,
+      "contact_matching": "sticky",
+      "coupler": "SolverOneWay",
+      "arm_gains": [
+        650.0,
+        100.0
+      ],
+      "pad_tip_bodies_routed_to_finger_slides": 2
+    },
+    "rigid_body_parts": {
+      "part2": {
+        "body": 16,
+        "nodes": 601,
+        "seam_nodes": 87,
+        "body_mass_kg": 0.006961904575732428,
+        "part_mass_kg": 0.007686677438532463
+      },
+      "attach_stiffness_n_m": 10000.0
+    },
+    "friction": {
+      "soft_contact_ke": 10000.0,
+      "soft_contact_kd": 10.0,
+      "global_soft_contact_mu": 1.0,
+      "shape_mu": 1.5,
+      "pad_shape_mu": 1.4999999999999998,
+      "pad_toy_mu": 1.224744871391589
+    },
+    "global_soft_contact_mu": 1.0,
+    "physics": "clawhauser_on_rod.build_scene with the winning hybrid calibration asset (run_hybrid_hang.FittedHybrid)",
+    "material_settings": {
+      "fit_receipt": "/workspace/diagen/clawhauser-task/hybrid-v5/calibration/winner-t50k-b158k-meshfix/result.json",
+      "asset_sha256": {
+        "final_mesh.mesh": "2cffc5594672ed2845199452b3c46a403fe42472d2b8a5a8642859207bd67224",
+        "heterogeneous_params.npz": "c8642ded1ca9812f77dd3c025bcc40df2af766bedd03d791c73198996d43ef80",
+        "inferred_params.json": "b61e357341c474912cbafe3e34a5fe88d74820d0289451bd9be79d79a155b3d4"
+      },
+      "plush_young_pa": 50000.0,
+      "rigid_groups": [
+        [
+          2
+        ]
+      ],
+      "solver": {
+        "name": "SolverVBDChebyshev",
+        "control_hz": 60,
+        "physics_substeps": 20,
+        "iterations": 160,
+        "chebyshev_rho": 0.95,
+        "chebyshev_gamma": 1.0,
+        "chebyshev_start": 0,
+        "chebyshev_restart": false
+      },
+      "task_contact_radius_m": 0.003,
+      "task_jaw_force_n": 20.0,
+      "mesh_repair": {
+        "original_mesh_sha256": "df3d1505d96d36fbfa76291e7ab94269a30500ba5e4b87516d0bf8f57f0c6458",
+        "repaired_mesh_sha256": "2cffc5594672ed2845199452b3c46a403fe42472d2b8a5a8642859207bd67224",
+        "removed_tets": [
+          {
+            "index": 4856,
+            "part": 1,
+            "rest_volume_m3": 1.5631070040759973e-10,
+            "mass_kg": 4.460336967748872e-08
+          }
+        ],
+        "tets_before_after": [
+          6850,
+          6849
+        ],
+        "vertices_unchanged": true,
+        "reason": "Small surface tet at the body-loop neck that inverts (J down to -0.047) while the toy hangs by its loop; the only tet of 6,850 to invert in the SIMPACT Panda rollouts (probe_inversion.py)."
+      },
+      "young_pa_by_soft_part": {
+        "0": 50000.0,
+        "1": 158113.883
+      },
+      "verified_in_live_solver": true
+    },
+    "rod_free_end_world_m": [
+      0.4733386844832288,
+      0.03,
+      1.0166387081683976
+    ],
+    "rod_axis_world": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "rod_length_m": 0.12,
+    "rest_surface_z_world_m": 0.753,
+    "weight_n": 1.1765573101473479,
+    "finger_force_tolerance": 0.5,
+    "target_kind": "ring threaded onto rod; rod-supported after release, clear of table",
+    "pose_interpolation": "TCP endpoints in world metres; pad midpoint follows a straight line while wrist rotates",
+    "arrangement": {
+      "control_hz": 60,
+      "substeps": 20,
+      "gravity": -9.81,
+      "use_cuda_graph": false,
+      "backends": [
+        [
+          "articulated",
+          {
+            "solver": "mujoco",
+            "params": [],
+            "substeps": 1
+          }
+        ],
+        [
+          "soft",
+          {
+            "solver": "representations.hybrid_hetero.chebyshev_acceleration.SolverVBDChebyshev",
+            "params": [
+              [
+                "chebyshev_gamma",
+                1.0
+              ],
+              [
+                "chebyshev_rho",
+                0.95
+              ],
+              [
+                "iterations",
+                160
+              ],
+              [
+                "particle_edge_contact_buffer_size",
+                64
+              ],
+              [
+                "particle_enable_self_contact",
+                true
+              ],
+              [
+                "particle_enable_tile_solve",
+                true
+              ],
+              [
+                "particle_rest_shape_contact_exclusion_radius",
+                0.006
+              ],
+              [
+                "particle_self_contact_margin",
+                0.002
+              ],
+              [
+                "particle_self_contact_radius",
+                0.002
+              ],
+              [
+                "particle_topological_contact_filter_threshold",
+                2
+              ],
+              [
+                "particle_vertex_contact_buffer_size",
+                32
+              ],
+              [
+                "rigid_body_particle_contact_buffer_size",
+                256
+              ]
+            ],
+            "substeps": 1
+          }
+        ],
+        [
+          "rigid",
+          {
+            "solver": "representations.hybrid_hetero.chebyshev_acceleration.SolverVBDChebyshev",
+            "params": [
+              [
+                "chebyshev_gamma",
+                1.0
+              ],
+              [
+                "chebyshev_rho",
+                0.95
+              ],
+              [
+                "iterations",
+                160
+              ],
+              [
+                "particle_edge_contact_buffer_size",
+                64
+              ],
+              [
+                "particle_enable_self_contact",
+                true
+              ],
+              [
+                "particle_enable_tile_solve",
+                true
+              ],
+              [
+                "particle_rest_shape_contact_exclusion_radius",
+                0.006
+              ],
+              [
+                "particle_self_contact_margin",
+                0.002
+              ],
+              [
+                "particle_self_contact_radius",
+                0.002
+              ],
+              [
+                "particle_topological_contact_filter_threshold",
+                2
+              ],
+              [
+                "particle_vertex_contact_buffer_size",
+                32
+              ],
+              [
+                "rigid_body_particle_contact_buffer_size",
+                256
+              ]
+            ],
+            "substeps": 1
+          }
+        ],
+        [
+          "*",
+          {
+            "solver": "representations.hybrid_hetero.chebyshev_acceleration.SolverVBDChebyshev",
+            "params": [
+              [
+                "chebyshev_gamma",
+                1.0
+              ],
+              [
+                "chebyshev_rho",
+                0.95
+              ],
+              [
+                "iterations",
+                160
+              ],
+              [
+                "particle_edge_contact_buffer_size",
+                64
+              ],
+              [
+                "particle_enable_self_contact",
+                true
+              ],
+              [
+                "particle_enable_tile_solve",
+                true
+              ],
+              [
+                "particle_rest_shape_contact_exclusion_radius",
+                0.006
+              ],
+              [
+                "particle_self_contact_margin",
+                0.002
+              ],
+              [
+                "particle_self_contact_radius",
+                0.002
+              ],
+              [
+                "particle_topological_contact_filter_threshold",
+                2
+              ],
+              [
+                "particle_vertex_contact_buffer_size",
+                32
+              ],
+              [
+                "rigid_body_particle_contact_buffer_size",
+                256
+              ]
+            ],
+            "substeps": 1
+          }
+        ]
+      ],
+      "coupling": {
+        "method": "one_way",
+        "params": [
+          [
+            "contact_forces",
+            true
+          ],
+          [
+            "slide_feedback",
+            true
+          ],
+          [
+            "slide_feedback_clamp",
+            0.0
+          ],
+          [
+            "slide_feedback_smoothing",
+            1.0
+          ]
+        ]
+      },
+      "collision": {
+        "soft_contact_margin": 0.006,
+        "full_surface_contact": false,
+        "force_sdf": false,
+        "rigid_gap": null,
+        "contact_ke": 10000.0,
+        "contact_kd": 10.0,
+        "rigid_contact_max": 0,
+        "collide_every": 1,
+        "contact_matching": "sticky",
+        "broad_phase": "nxn"
+      },
+      "overrides": []
+    },
+    "max_aperture_m": 0.079,
+    "pad_size_tool_xyz_m": [
+      0.008,
+      0.016,
+      0.016
+    ],
+    "close_axis_tool": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "finger_effort_limit_n": 20.0,
+    "quaternion_order": "xyzw",
+    "action_frame": "world",
+    "width_convention": "total jaw opening in metres",
+    "surface_origin_world_m": [
+      0.6,
+      0.0,
+      0.75
+    ],
+    "common_initial_tcp_world_m": [
+      0.47,
+      0.0,
+      1.0
+    ],
+    "common_initial_quaternion_xyzw": [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "grip_centre_frame": "work_surface, nominal before initial settling",
+    "nominal_grip_centre_world_m": [
+      0.4733386844832288,
+      0.0,
+      0.757
+    ],
+    "tcp_for_pads_offset_world_m": [
+      0.0,
+      0.0,
+      0.0033
+    ],
+    "grasp_reference_note": "Choose a loop or tail pickup; final success still requires hanging by the loop. For a downward grasp add the selected nominal pad center, its matching settled_part_shifts_m and tcp_for_pads_offset_world_m. Moves and holds maintain the previous commanded jaw opening; only an explicit gripper_control changes it.",
+    "pad_midpoint_offset_tool_m": [
+      0.0,
+      0.0,
+      0.0033
+    ],
+    "grasp_candidates": {
+      "loop": {
+        "part_id": 2,
+        "nominal_pad_center_world_m": [
+          0.4733386844832288,
+          0.0,
+          0.757
+        ],
+        "outer_width_m": 0.04626400923955702
+      },
+      "tail": {
+        "part_id": 0,
+        "nominal_pad_center_world_m": [
+          0.47050881339749784,
+          -0.1728535949125587,
+          0.757
+        ],
+        "outer_width_m": 0.04248911476593903
+      }
+    },
+    "representation": "hybrid",
+    "toy_contact_radius_m": 0.003,
+    "success_gate": "Success is measured from particle positions with the same gates for every object representation: the toy's lowest point rose >=0.03 m; throughout the final 0.5 s the hole contour has |rod_axis_winding| >=0.5, minimum_hole_engagement_m >=0.010 and maximum_hole_engagement_m <= rod_length_m, and loop_center_world_m is within 0.010 m of the rod in x; the jaws are >=0.060 m open and finger_proximity_particles is 0; the whole toy is >=0.020 m above the table; the centroid drifts <=0.003 m at <=0.01 m/s; and the representation's own integrity check passes.",
+    "embodiment": "Franka Panda, 7-DOF arm with the Franka hand (RoboSimStudio panda, robosuite export)",
+    "arm_mount_world_m": [
+      0.09999999999999998,
+      -0.1,
+      0.75
+    ],
+    "arm_mount_quaternion_xyzw": [
+      0.0,
+      0.0,
+      0.08715574274765817,
+      0.9961946980917455
+    ],
+    "pad_extent_along_approach_from_tcp_m": [
+      -0.0044,
+      0.0116
+    ],
+    "finger_tip_below_tcp_m": 0.0093,
+    "hand_body_bottom_above_tcp_m": 0.031,
+    "hand_body_half_extent_along_jaw_and_across_m": [
+      0.102,
+      0.032
+    ]
+  },
+  "revisions": {
+    "controller": "29bc158433bce12f864e9eecdcf5661ab4712cf2",
+    "newton": "f46f596d089da8e762b847e69d3ee2f05f1b1360",
+    "simpact": "692aab2bb92e4df324d28c76630d17b08e814287"
+  },
+  "initial_state": {
+    "time_s": 1.0000000000000013,
+    "gripper": {
+      "position": [
+        0.4700016677379608,
+        2.041626885329606e-07,
+        1.0000001192092896
+      ],
+      "orientation": [
+        8.623192115919665e-07,
+        1.0000057220458984,
+        -2.1230874835964642e-07,
+        4.673498779084184e-07
+      ],
+      "width": 0.07905341142416,
+      "commanded_width": 0.079
+    },
+    "objects": {
+      "clawhauser_hang": {
+        "position": [
+          0.46934300661087036,
+          -0.09515657275915146,
+          0.780968189239502
+        ],
+        "minimum_z": 0.7529435157775879,
+        "maximum_z": 0.8244140148162842,
+        "bounds_min": [
+          0.4131607711315155,
+          -0.20145784318447113,
+          0.7529435157775879
+        ],
+        "bounds_max": [
+          0.5230933427810669,
+          0.007264136802405119,
+          0.8244140148162842
+        ],
+        "loop_center_world_m": [
+          0.4700450003147125,
+          -0.02285352349281311,
+          0.7757142186164856
+        ],
+        "hole_center_world_m": [
+          0.4717869758605957,
+          -0.01253817230463028,
+          0.7687369585037231
+        ],
+        "hole_axis_world": [
+          -0.07154452055692673,
+          0.6093189120292664,
+          0.7896909713745117
+        ],
+        "settled_loop_shift_m": [
+          -0.0008599758148193359,
+          -0.010280163958668709,
+          0.0
+        ],
+        "settled_part_shifts_m": {
+          "loop": [
+            -0.0008599758148193359,
+            -0.010280163958668709,
+            0.0
+          ],
+          "tail": [
+            -0.0037168264389038086,
+            -0.004340022802352905,
+            0.0
+          ]
+        }
+      }
+    },
+    "hanging": {
+      "rod_axis_winding": -8.834874115176436e-18,
+      "minimum_hole_engagement_m": -0.05900644391775131,
+      "maximum_hole_engagement_m": -0.024826424866914748,
+      "loop_center_world_m": [
+        0.4700450003147125,
+        -0.02285352349281311,
+        0.7757142186164856
+      ],
+      "hole_center_world_m": [
+        0.4717869758605957,
+        -0.01253817230463028,
+        0.7687369585037231
+      ],
+      "hole_axis_world": [
+        -0.07154452055692673,
+        0.6093189120292664,
+        0.7896909713745117
+      ],
+      "rod_engagement_m": -0.04253817230463028,
+      "rod_loop_contacts": 0,
+      "rod_support_n": 0.0,
+      "rod_loop_support_n": 0.0,
+      "bench_and_rod_support_n": 1.870328426361084,
+      "finger_contacts": 0,
+      "finger_squeeze_n": [
+        0.0,
+        0.0
+      ],
+      "max_contact_penetration_m": 5.6484248489141464e-05,
+      "finger_proximity_particles": 0,
+      "rod_loop_proximity_particles": 0
+    },
+    "mesh_quality": {
+      "part_ids": [
+        0,
+        1,
+        2
+      ],
+      "minimum_J_by_part": [
+        0.9645339846611023,
+        0.6022757291793823,
+        0.9773890376091003
+      ],
+      "inverted_tet_substeps_by_part": [
+        0,
+        0,
+        0
+      ],
+      "nonfinite_tet_substeps_by_part": [
+        0,
+        0,
+        0
+      ]
+    },
+    "label": "initial",
+    "waypoint_index": 0,
+    "action_index": null,
+    "screenshot": "/workspace/diagen/clawhauser-task/simpact-campaign-v5-hybrid-panda/observations/hybrid/000_initial.png"
+  },
+  "selected_plan_path": "/workspace/diagen/clawhauser-task/simpact-campaign-v5-hybrid-panda/trials/hybrid/trial-4/selected_plan.json",
+  "wall_time_s": 15583.015453709988
+}

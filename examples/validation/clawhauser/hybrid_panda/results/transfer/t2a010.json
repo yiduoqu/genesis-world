@@ -1,0 +1,158 @@
+{
+  "completed_ticks": 3264,
+  "requested_ticks": 3264,
+  "wall_s": 7214.871058393037,
+  "outcome": {
+    "success": true,
+    "valid": true,
+    "lifted": true,
+    "placed": true,
+    "released": true,
+    "supported": true,
+    "settled": true,
+    "gate_definition": "unified_geometric_v1 on Genesis FEM vertices",
+    "representation": "genesis_full_fem_ground_truth",
+    "lifted_m": 0.11688532322082623,
+    "minimum_final_absolute_winding": 1.0,
+    "minimum_final_hole_engagement_m": 0.03681003700366123,
+    "maximum_final_hole_engagement_m": 0.04696166025684448,
+    "maximum_final_loop_x_offset_m": 0.0030536554745142497,
+    "minimum_final_jaw_width_m": 0.07899999821186066,
+    "maximum_final_finger_contacts": 0,
+    "final_clearance_m": 0.05513621181036332,
+    "final_position_world_m": [
+      0.47394867736681284,
+      0.07044836011206143,
+      0.9153723448793442
+    ],
+    "final_drift_m": 1.6917219694766877e-06,
+    "final_peak_speed_m_s": 4.877430014339434e-06,
+    "model_validity": {
+      "valid": true,
+      "min_j": 0.41369773301905155,
+      "first_failure": null
+    },
+    "reason": "all measured hanging gates passed"
+  },
+  "newton_outcome": {
+    "success": true,
+    "valid": true,
+    "lifted": true,
+    "placed": true,
+    "released": true,
+    "supported": true,
+    "settled": true,
+    "gate_definition": "unified_geometric_v1",
+    "representation": "hybrid",
+    "lifted_m": 0.14173471927642822,
+    "minimum_final_absolute_winding": 1.0,
+    "minimum_final_hole_engagement_m": 0.05345045894384384,
+    "maximum_final_hole_engagement_m": 0.06279134124517441,
+    "maximum_final_loop_x_offset_m": 0.002433559342085001,
+    "minimum_final_jaw_width_m": 0.07905498349666595,
+    "maximum_final_finger_proximity_particles": 0,
+    "minimum_final_rod_loop_proximity_particles": 9,
+    "final_clearance_m": 0.05484112215042114,
+    "final_position_world_m": [
+      0.4742354452610016,
+      0.08637617528438568,
+      0.9184277653694153
+    ],
+    "final_drift_m": 0.0007461993953063384,
+    "final_peak_speed_m_s": 0.0051797614692758,
+    "model_validity": {
+      "check": "no inverted or nonfinite tet substeps and positive minimum Jacobian",
+      "part_ids": [
+        0,
+        1,
+        2
+      ],
+      "minimum_J_by_part": [
+        0.8773123025894165,
+        0.22749680280685425,
+        0.6568248867988586
+      ],
+      "inverted_tet_substeps_by_part": [
+        0,
+        0,
+        0
+      ],
+      "nonfinite_tet_substeps_by_part": [
+        0,
+        0,
+        0
+      ]
+    },
+    "mesh_quality": {
+      "part_ids": [
+        0,
+        1,
+        2
+      ],
+      "minimum_J_by_part": [
+        0.8773123025894165,
+        0.22749680280685425,
+        0.6568248867988586
+      ],
+      "inverted_tet_substeps_by_part": [
+        0,
+        0,
+        0
+      ],
+      "nonfinite_tet_substeps_by_part": [
+        0,
+        0,
+        0
+      ]
+    },
+    "reason": "all measured hanging gates passed",
+    "native_hybrid_outcome": {
+      "success": false,
+      "valid": false,
+      "lifted": true,
+      "placed": true,
+      "released": true,
+      "supported": true,
+      "settled": true,
+      "lifted_m": 0.14173471927642822,
+      "rod_loop_support_n": 1.7103919136908747,
+      "rod_loop_support_fraction": 1.4537259672260854,
+      "minimum_final_engagement_m": 0.05794674277305603,
+      "minimum_final_hole_engagement_m": 0.05345045894384384,
+      "minimum_final_absolute_winding": 1.0,
+      "final_clearance_m": 0.05484112215042114,
+      "final_position_world_m": [
+        0.4742354452610016,
+        0.08637617528438568,
+        0.9184277653694153
+      ],
+      "final_drift_m": 0.0007461993953063384,
+      "final_peak_speed_m_s": 0.0051797614692758,
+      "mesh_quality": {
+        "part_ids": [
+          0,
+          1,
+          2
+        ],
+        "minimum_J_by_part": [
+          0.8773123025894165,
+          0.22749680280685425,
+          0.6568248867988586
+        ],
+        "inverted_tet_substeps_by_part": [
+          0,
+          0,
+          0
+        ],
+        "nonfinite_tet_substeps_by_part": [
+          0,
+          0,
+          0
+        ]
+      },
+      "max_contact_penetration_m": 0.0006919249426573515,
+      "max_finger_squeeze_n": 23.686569782434443,
+      "reason": "valid"
+    }
+  }
+}

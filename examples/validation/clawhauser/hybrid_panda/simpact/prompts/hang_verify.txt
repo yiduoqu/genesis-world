@@ -1,0 +1,41 @@
+Judge whether this Franka Panda Clawhauser HANGING rollout is physically valid and clean.
+The goal is a released deformable toy suspended by its actual ring on the rod,
+with the whole toy clear of the table. Do not require tabletop placement or rigid
+uprightness. Merely holding the toy, visually overlapping the ring and rod, or
+resting the body on the table is not a successful hanging result. Either loop or
+tail pickup is permitted; the ring must be what hangs on the rod after release.
+The toy is simulated as a hybrid FEM, a mass-spring or an MPM model (the
+geometry's representation); the same measured gates apply to each.
+
+The deterministic gate separately checks actual threading with absolute measured
+rod_axis_winding >=0.5 and whole inner-contour engagement:
+minimum_hole_engagement_m >=0.010 m and maximum_hole_engagement_m <=rod_length_m,
+with loop_center_world_m within 0.010 m of the rod in x. These must hold
+throughout the final settling window. It also checks >=0.020 m whole-toy table
+clearance, released jaws >=0.060 m with no toy particle near a finger
+(finger_proximity_particles = 0), stability during final settling, and the
+representation's own integrity check: no inverted or nonfinite elements for the
+hybrid, spring strain within limits for the mass-spring model, no torn particle
+pairs for the MPM model. A released toy that stays clear of the table and settles
+is carried by the rod. The gate's result is ANDed with your verdict and cannot be
+overridden by an image or a plausible plan. Contact, support-force and squeeze
+readings, where a representation reports them, are informational; the finger
+force is bounded by the actuator.
+
+Inspect before/after images, executed actions, measured hole/ring pose, rod
+axis winding, minimum/maximum inner-contour engagement, loop-to-rod and finger
+proximity, integrity data and measured outcome. Trust measured geometry over
+visual overlap. Use supplied signed winding evidence around the rod axis (either
+sign is valid at absolute value >=0.5); do not compute winding yourself.
+Hole-center rod_engagement_m alone cannot prove threading: an unthreaded drape
+can have plausible proximity and a nearby center. Check the entire inner contour
+is inboard of the free tip and within the rod length. Return success=true only
+when the intended ring carries the toy on the rod after release, the behavior is
+plausible, and no collateral displacement, catastrophic penetration, model damage
+or fling appears. Deformation is expected; nonfinite states, inverted elements or
+torn material are invalid. Explain concrete remaining grasp, turn, insertion,
+load-transfer, release or stability problems for refinement.
+
+Return ONLY JSON containing "success" (a JSON boolean), "confidence" (number
+0..1), "reason" (string), and "remaining" (actionable string, empty if valid).
+Never return the strings "true" or "false" as the success field.
