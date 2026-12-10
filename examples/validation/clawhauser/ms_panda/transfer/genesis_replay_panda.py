@@ -18,25 +18,31 @@ rod and the gate are the original's, unchanged. What differs is the arm:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import subprocess
 import sys
 import time
 from pathlib import Path
+from xml.etree import ElementTree
 
 import numpy as np
 from scipy.spatial.transform import Rotation
+
+import panda_task_scores
 
 HERE = Path(__file__).resolve().parent
 CLAWHAUSER = HERE.parents[1]  # examples/validation/clawhauser: geometry helpers and workcell.json (the GT toy)
 TASK = CLAWHAUSER.parents[3]  # the task root this checkout sits in
 sys.path.insert(0, str(CLAWHAUSER))
 
-from geometry import part_mass, read_source  # noqa: E402
+from geometry import SHA256, part_mass, read_source  # noqa: E402
 
 ASSET = TASK / "inputs/examples/10_heterogeneous/assets/clawhauser"
 PANDA_MJCF = TASK / "simpact/part-aware-sim-control/assets/embodiments/panda/panda_standalone.xml"
+WORKCELL = CLAWHAUSER / "workcell.json"
+WORKCELL_SHA256 = "e9a2319db5f0bfe362f3fb7034615ae54d44560f715528ba044535e272b54bc9"
 HZ = 60
 INITIAL_SETTLE_FRAMES = 60
 """``Task.initial_settle_seconds`` at 60 Hz: the planner's ``initial`` snapshot is taken after these frames."""
@@ -81,19 +87,19 @@ def threading_geometry(contour, rod_origin):
     }
 
 
-def judge(scene, vertices, samples, valid_report):
+def judge(scene, vertices, samples, valid_report, initial_settle_frames=INITIAL_SETTLE_FRAMES):
     """The unified geometric gate of ``hanging_models.measure`` on the FEM vertices, one sample per control tick."""
     toy, rod = scene["toy"], scene["rod"]
     groups = [np.asarray(g) for g in toy["contour_groups"]]
     loop = np.asarray(toy["loop_ids"])
     rod_origin = np.asarray(rod["free_end_world_m"], dtype=float)
     table = float(scene["table_top_z_m"])
-    ticks = np.arange(INITIAL_SETTLE_FRAMES, len(vertices))  # the planner's samples start at its initial snapshot
+    ticks = np.arange(initial_settle_frames, len(vertices))  # the planner's samples start at its initial snapshot
     times = ticks / HZ
     window = ticks[times >= times[-1] - 0.5]
     positions = vertices[window].mean(axis=1)
     drift = float(np.linalg.norm(positions - positions[-1], axis=1).max())
-    speed = float((np.linalg.norm(np.diff(positions, axis=0), axis=1) * HZ).max())
+    speed = float((np.linalg.norm(np.diff(positions, axis=0), axis=1) * HZ).max(initial=0.0))
     readings = []
     for k in window:
         contour = np.asarray([vertices[k][g].mean(axis=0) for g in groups])
@@ -112,7 +118,7 @@ def judge(scene, vertices, samples, valid_report):
     finger_contacts = samples["finger_contacts"][window]
     released = bool(np.all(widths >= RELEASED_JAW) and np.all(finger_contacts == 0))
     min_z = vertices[:, :, 2].min(axis=1)
-    lifted = float(min_z[INITIAL_SETTLE_FRAMES:].max() - min_z[INITIAL_SETTLE_FRAMES])
+    lifted = float(min_z[initial_settle_frames:].max() - min_z[initial_settle_frames])
     clearance = float(min_z[window].min() - table)
     gates = {
         "valid": bool(valid_report["valid"]),
@@ -144,11 +150,11 @@ def judge(scene, vertices, samples, valid_report):
 
 
 # ---------------------------------------------------------------- scene ---------------------------------
-def add_arm(gs, scene, cfg, base, args):
+def add_arm(gs, scene, cfg, base, args, panda_mjcf):
     xyzw = np.asarray(base[3:], dtype=float)
     return scene.add_entity(
         morph=gs.morphs.MJCF(
-            file=str(PANDA_MJCF),
+            file=str(panda_mjcf),
             pos=tuple(base[:3]),
             quat=(xyzw[3], *xyzw[:3]),
             convexify=True,
@@ -200,17 +206,35 @@ def run(args):
 
     newton = args.newton.resolve()
     scene_ref = json.loads((newton / "transfer/scene.json").read_text())
-    with np.load(newton / "transfer/commands.npz") as archive:
+    task = scene_ref.get("task_id", "hang")
+    if task not in panda_task_scores.TASKS:
+        raise ValueError(f"unknown Clawhauser task {task!r}")
+    initial_settle = int(scene_ref.get("initial_settle_frames", INITIAL_SETTLE_FRAMES))
+    modern_handoff = "reference_workcell_sha256" in scene_ref
+    cfg_bytes = WORKCELL.read_bytes()
+    workcell_digest = hashlib.sha256(cfg_bytes).hexdigest()
+    if modern_handoff:
+        if workcell_digest != WORKCELL_SHA256 or scene_ref["reference_workcell_sha256"] != WORKCELL_SHA256:
+            raise ValueError("Panda handoff does not match the pinned Genesis workcell")
+        if scene_ref["toy"].get("source_sha256") != SHA256:
+            raise ValueError("Panda handoff does not match the pinned full-FEM source asset")
+    cfg = json.loads(cfg_bytes)
+    if args.planning_root is None:
+        asset, panda_mjcf = ASSET, PANDA_MJCF
+    else:
+        asset = args.planning_root / "representations/hybrid_hetero/assets/clawhauser"
+        panda_mjcf = args.planning_root / "assets/embodiments/panda/panda_standalone.xml"
+    commands_path = newton / "transfer/commands.npz"
+    with np.load(commands_path) as archive:
         commands = {key: archive[key] for key in archive.files}
     with np.load(newton / "transfer/source_mesh.npz") as archive:
         source = {key: archive[key] for key in archive.files}
-    cfg = json.loads((CLAWHAUSER / "workcell.json").read_text())
     out = args.out.resolve()
     ev = out / "evaluator"
     ev.mkdir(parents=True, exist_ok=False)
 
     # The ground-truth toy: the recordings' asset and material, checked against the mesh Newton placed.
-    mesh, material = read_source(ASSET, cfg["part_overrides"])
+    mesh, material = read_source(asset, cfg["part_overrides"])
     np.testing.assert_allclose(mesh.vertices, source["vertices"], atol=1e-9)
     np.testing.assert_array_equal(mesh.tetrahedra, source["tets"])
     np.savez(ev / "material.npz", **material)
@@ -221,16 +245,20 @@ def run(args):
 
     # Newton's own joint targets on the same Panda.
     q_cmd = np.asarray(commands["target_q"], dtype=np.float64)
-    if q_cmd.shape[1] != 9:
-        raise ValueError(f"expected 7 arm + 2 finger targets per frame, got {q_cmd.shape}")
+    if q_cmd.ndim != 2 or q_cmd.shape[1] != 9 or not np.isfinite(q_cmd).all():
+        raise ValueError(f"expected finite 7 arm + 2 finger targets per frame, got {q_cmd.shape}")
+    if modern_handoff and (tuple(commands["joints"]) != ARM_JOINTS + FINGER_JOINTS or int(commands["control_hz"]) != HZ):
+        raise ValueError("the handoff joint order or control rate does not match the Panda")
     base = scene_ref["arm"].get("base_body_world_xyz_xyzw")
     if base is None:
         raise ValueError("scene.json carries no Panda base pose (robot0_base)")
+    if not len(q_cmd) or not 0 <= initial_settle < len(q_cmd):
+        raise ValueError("the handoff must include commands after the initial settle")
     steps = min(args.steps or len(q_cmd), len(q_cmd))
     np.savez(ev / "commands.npz", q=q_cmd, control_hz=HZ)
     print(json.dumps({"frames": len(q_cmd), "base": base}), flush=True)
 
-    sub = args.substeps
+    sub = args.substeps if args.substeps is not None else cfg["substeps"]
     os.environ.setdefault("GENESIS_FEM_SPARSE_DIRECT_BACKEND", "cudss")
     gs.init(backend=gs.cuda, precision="64", seed=0, logging_level="info")
     scene = gs.Scene(
@@ -275,9 +303,9 @@ def run(args):
             rigid_fem_rest_pressure_gradient=cfg["pressure_gradient_pa_per_m"],
         ),
     )
-    arm = add_arm(gs, scene, cfg, base, args)
+    arm = add_arm(gs, scene, cfg, base, args, panda_mjcf)
     toy = scene.add_entity(
-        morph=gs.morphs.TetMesh(file=str(ASSET / "final_mesh.mesh"), pos=tuple(translation), scale=1.0),
+        morph=gs.morphs.TetMesh(file=str(asset / "final_mesh.mesh"), pos=tuple(translation), scale=1.0),
         material=gs.materials.FEM.Elastic(
             model="linear_corotated",
             friction_mu=cfg["fem_friction"],
@@ -319,6 +347,15 @@ def run(args):
     scene.sim.set_gravity((0.0, 0.0, -GRAVITY))
 
     eef = arm.get_link(name="gripper0_eef").idx_local
+    pad_names = FINGER_CONTACT_LINKS[-2:]
+    pad_ids = [arm.get_link(name=name).idx_local for name in pad_names]
+    xml = ElementTree.parse(panda_mjcf)
+    pad_offsets = np.array(
+        [
+            np.fromstring(xml.find(f".//body[@name='{name}']/geom[@type='box']").attrib["pos"], sep=" ")
+            for name in pad_names
+        ]
+    )
     run_info = {
         "newton_run": str(newton),
         "newton_representation": scene_ref["representation"],
@@ -334,7 +371,11 @@ def run(args):
         "arm_kp": args.arm_kp,
         "arm_kv": args.arm_kv,
         "pad_friction": args.pad_friction if args.pad_friction is not None else cfg["pad_friction"],
-        "panda_mjcf": str(PANDA_MJCF),
+        "task_id": task,
+        "initial_settle_frames": initial_settle,
+        "reference_workcell_sha256": workcell_digest,
+        "commands_sha256": hashlib.sha256(commands_path.read_bytes()).hexdigest(),
+        "panda_mjcf": str(panda_mjcf),
         "arm_base_world_xyz_xyzw": base,
         "link_names": [link.name for link in arm.links],
     }
@@ -348,10 +389,14 @@ def run(args):
         q = host(arm.get_dofs_position(dofs_idx_local=dofs))[0]
         links = np.concatenate([host(arm.get_links_pos())[0], host(arm.get_links_quat())[0]], axis=1)
         tip = links[eef, :3]
+        pad_positions = host(arm.get_links_pos(links_idx_local=pad_ids, relative=False))[0]
+        pad_quaternions = host(arm.get_links_quat(links_idx_local=pad_ids, relative=False))[0]
+        pad_centres = pad_positions + Rotation.from_quat(pad_quaternions[:, [1, 2, 3, 0]]).apply(pad_offsets)
         return {
             "q": q,
             "links": links,
             "tip": tip,
+            "pad_midpoint": pad_centres.mean(axis=0),
             "finger_contacts": finger_contacts,
             "finger_load_n": finger_load,
             "finger_penetration_m": finger_penetration,
@@ -360,7 +405,15 @@ def run(args):
         }
 
     data.append(sample())
-    valid = {"valid": True, "min_j": 1.0, "first_failure": None}
+    allow_inversions = modern_handoff and not args.strict_inversions
+    valid = {
+        "valid": True,
+        "strict_valid": True,
+        "inversion_policy": "report" if allow_inversions else "fail",
+        "min_j": 1.0,
+        "inverted_substeps": 0,
+        "first_failure": None,
+    }
     start = time.monotonic()
     completed = 0
     with (ev / "solver.jsonl").open("w", buffering=1) as health_log:
@@ -395,15 +448,19 @@ def run(args):
                     }
                     health_log.write(json.dumps(report) + "\n")
                     valid["min_j"] = min(valid["min_j"], float(report["min_j"]))
-                    if not report["finite"] or report["min_j"] <= 0 or report["overflow"]:
+                    inverted = report["min_j"] <= 0
+                    hard = not report["finite"] or report["overflow"]
+                    if inverted:
+                        valid["inverted_substeps"] += 1
+                    if hard or inverted:
+                        valid["strict_valid"] = False
                         if valid["first_failure"] is None:
-                            valid.update(valid=False, first_failure=report)
+                            valid["first_failure"] = report
                         valid["invalid_substeps"] = valid.get("invalid_substeps", 0) + 1
-                        hard = not report["finite"] or report["overflow"]
-                        if hard or not args.diagnostic_continue:
+                        if hard or not allow_inversions:
+                            valid["valid"] = False
+                        if hard or (not allow_inversions and not args.diagnostic_continue):
                             raise RuntimeError(f"invalid physical substep: {report}")
-                        if valid["invalid_substeps"] == 1:
-                            print(f"diagnostic: continuing past inverted element: {report}", flush=True)
                 vertices[k + 1] = host(toy.get_verts_pos())[0]
                 data.append(sample(contacts, finger_load, table_load, rod_load, penetration))
                 completed = k + 1
@@ -423,14 +480,39 @@ def run(args):
             samples = {key: np.stack([np.asarray(r[key]) for r in data]) for key in data[0]}
             np.savez(ev / "samples.npz", t=np.arange(len(data)) / HZ, **samples)
     used = np.asarray(vertices[: completed + 1])
-    result = {"completed_ticks": completed, "requested_ticks": steps, "wall_s": time.monotonic() - start}
-    if completed == len(q_cmd):
-        result["outcome"] = judge(scene_ref, used, samples, valid)
+    result = {
+        "task_id": task,
+        "completed_ticks": completed,
+        "requested_ticks": steps,
+        "recorded_ticks": len(q_cmd),
+        "wall_s": time.monotonic() - start,
+    }
+    if completed == len(q_cmd) and initial_settle < completed:
+        hanging_outcome = (
+            judge(scene_ref, used, samples, valid, initial_settle) if task.startswith("hang") else None
+        )
+        if task == "hang":
+            result["outcome"] = hanging_outcome
+        else:
+            part_counts = np.zeros((len(mesh.vertices), len(panda_task_scores.PARTS)), dtype=np.int64)
+            for part in range(part_counts.shape[1]):
+                np.add.at(part_counts[:, part], mesh.tetrahedra[material["tet_part_labels"] == part].ravel(), 1)
+            result["outcome"] = panda_task_scores.score(
+                task,
+                used,
+                samples,
+                part_counts.argmax(axis=1),
+                jaw_width(samples["q"]),
+                initial_settle,
+                HZ,
+                valid,
+                hanging_outcome,
+            )
     else:
         result["outcome"] = {
             "success": False,
-            "valid": valid["valid"],
-            "reason": "stopped early" if valid["valid"] or args.diagnostic_continue else "invalid physical substep",
+            "valid": False,
+            "reason": "stopped early" if valid["valid"] else "invalid physical substep",
             "model_validity": valid,
         }
     newton_rollout = newton / "rollout.json"
@@ -450,7 +532,9 @@ if __name__ == "__main__":
         action="store_true",
         help="log inverted elements (run marked invalid) but keep replaying; non-finite state still stops",
     )
-    parser.add_argument("--substeps", type=int, default=12)
+    parser.add_argument("--substeps", type=int, help="override the pinned workcell's substeps")
+    parser.add_argument("--planning-root", type=Path, help="part-aware-sim-control checkout with the Panda and toy assets")
+    parser.add_argument("--strict-inversions", action="store_true", help="fail new handoffs on any inverted tet")
     parser.add_argument("--finger-force", type=float, default=20.0, help="per-finger force limit [N], Newton's GRASP_LIMIT_N")
     parser.add_argument("--finger-kp", type=float, default=3200.0)
     parser.add_argument("--finger-kv", type=float, default=22.0)
