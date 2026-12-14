@@ -46,6 +46,9 @@ def keyframes(cfg, role, program=None):
     """
     if role == "record":
         keys = [approach(cfg, 0, 1, 2, 4), approach(cfg, 1, 4.7, 5.45, 6.0)]
+        if program.get("solo"):  # v9 GT: only the mover grips; the other arm stays parked above its station
+            other = 1 - PARTS.index(program["mover"])
+            keys[other] = [(0, stations(cfg)[other] + (0, 0, cfg["park_height_m"]), cfg["approach_gap_m"])]
         mover = PARTS.index(program["mover"])
         at, grip = stations(cfg)[mover], cfg[f"{program['mover']}_gap_m"]
         keys[mover].append((GRASPED_S, at, grip))

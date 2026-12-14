@@ -1,239 +1,689 @@
 {
-  "tail-bend": {
-    "directory": "calibration-1-tail-bend",
-    "designation": "calibration",
-    "description": "Lift the tail and carry it sideways while the loop is held",
-    "mover": "tail",
-    "main_motion_start_s": 6.35,
-    "main_motion_end_s": 8.1,
-    "peak_hold_end_s": 8.5,
-    "opening_start_s": 8.5,
-    "withdrawal_end_s": 9.25,
-    "waypoints": [
-      [7.0, 0.0, 0.0, 0.06, null],
-      [8.1, 0.023, 0.0, 0.06, null],
-      [8.5, 0.023, 0.0, 0.06, null],
-      [8.75, 0.023, 0.0, 0.06, 0.06],
-      [9.25, 0.023, 0.0, 0.13, 0.06],
-      [11.0, 0.023, 0.0, 0.13, 0.06]
-    ]
+ "tail-bend": {
+  "directory": "calibration-1-tail-bend",
+  "designation": "calibration",
+  "description": "Lift the tail and carry it sideways while the loop is held",
+  "mover": "tail",
+  "main_motion_start_s": 6.35,
+  "main_motion_end_s": 8.1,
+  "peak_hold_end_s": 8.5,
+  "opening_start_s": 8.5,
+  "withdrawal_end_s": 9.25,
+  "waypoints": [
+   [
+    7.0,
+    0.0,
+    0.0,
+    0.06,
+    null
+   ],
+   [
+    8.1,
+    0.023,
+    0.0,
+    0.06,
+    null
+   ],
+   [
+    8.5,
+    0.023,
+    0.0,
+    0.06,
+    null
+   ],
+   [
+    8.75,
+    0.023,
+    0.0,
+    0.06,
+    0.06
+   ],
+   [
+    9.25,
+    0.023,
+    0.0,
+    0.13,
+    0.06
+   ],
+   [
+    11.0,
+    0.023,
+    0.0,
+    0.13,
+    0.06
+   ]
+  ]
+ },
+ "loop-lift": {
+  "directory": "calibration-2-loop-lift",
+  "designation": "calibration",
+  "description": "Lift the loop and carry it sideways while the tail is held",
+  "mover": "ring",
+  "main_motion_start_s": 6.35,
+  "main_motion_end_s": 8.1,
+  "peak_hold_end_s": 8.5,
+  "opening_start_s": 8.5,
+  "withdrawal_end_s": 9.25,
+  "waypoints": [
+   [
+    7.0,
+    0.0,
+    0.0,
+    0.04,
+    null
+   ],
+   [
+    8.1,
+    -0.02,
+    0.0,
+    0.04,
+    null
+   ],
+   [
+    8.5,
+    -0.02,
+    0.0,
+    0.04,
+    null
+   ],
+   [
+    8.75,
+    -0.02,
+    0.0,
+    0.04,
+    0.06
+   ],
+   [
+    9.25,
+    -0.02,
+    0.0,
+    0.11,
+    0.06
+   ],
+   [
+    11.0,
+    -0.02,
+    0.0,
+    0.11,
+    0.06
+   ]
+  ]
+ },
+ "tail-squeeze": {
+  "directory": "calibration-3-tail-squeeze",
+  "designation": "calibration",
+  "description": "Squeeze the tail in two steps and unload it to the starting grip while the loop is held",
+  "mover": "tail",
+  "main_motion_start_s": 6.35,
+  "main_motion_end_s": 8.35,
+  "peak_hold_end_s": 8.85,
+  "opening_start_s": 9.6,
+  "withdrawal_end_s": 10.35,
+  "waypoints": [
+   [
+    7.35,
+    0.0,
+    0.0,
+    0.0,
+    0.024
+   ],
+   [
+    7.85,
+    0.0,
+    0.0,
+    0.0,
+    0.024
+   ],
+   [
+    8.35,
+    0.0,
+    0.0,
+    0.0,
+    0.012
+   ],
+   [
+    8.85,
+    0.0,
+    0.0,
+    0.0,
+    0.012
+   ],
+   [
+    9.35,
+    0.0,
+    0.0,
+    0.0,
+    0.03
+   ],
+   [
+    9.6,
+    0.0,
+    0.0,
+    0.0,
+    0.03
+   ],
+   [
+    9.85,
+    0.0,
+    0.0,
+    0.0,
+    0.06
+   ],
+   [
+    10.35,
+    0.0,
+    0.0,
+    0.07,
+    0.06
+   ],
+   [
+    12.0,
+    0.0,
+    0.0,
+    0.07,
+    0.06
+   ]
+  ]
+ },
+ "tail-tip-diagonal": {
+  "directory": "held-out-tail-tip-diagonal",
+  "designation": "held-out",
+  "description": "Grip the tail 15 mm nearer its tip and move it up and sideways at once while the loop is held",
+  "mover": "tail",
+  "workcell": {
+   "tail_tcp_m": [
+    -0.0034,
+    -0.0989,
+    0.005
+   ],
+   "finger_force_limits_n": [
+    3.2,
+    2.0
+   ]
   },
-  "loop-lift": {
-    "directory": "calibration-2-loop-lift",
-    "designation": "calibration",
-    "description": "Lift the loop and carry it sideways while the tail is held",
-    "mover": "ring",
-    "main_motion_start_s": 6.35,
-    "main_motion_end_s": 8.1,
-    "peak_hold_end_s": 8.5,
-    "opening_start_s": 8.5,
-    "withdrawal_end_s": 9.25,
-    "waypoints": [
-      [7.0, 0.0, 0.0, 0.04, null],
-      [8.1, -0.02, 0.0, 0.04, null],
-      [8.5, -0.02, 0.0, 0.04, null],
-      [8.75, -0.02, 0.0, 0.04, 0.06],
-      [9.25, -0.02, 0.0, 0.11, 0.06],
-      [11.0, -0.02, 0.0, 0.11, 0.06]
-    ]
+  "main_motion_start_s": 6.35,
+  "main_motion_end_s": 7.95,
+  "peak_hold_end_s": 8.5,
+  "opening_start_s": 8.5,
+  "withdrawal_end_s": 9.25,
+  "waypoints": [
+   [
+    7.95,
+    0.018,
+    0.0,
+    0.045,
+    null
+   ],
+   [
+    8.5,
+    0.018,
+    0.0,
+    0.045,
+    null
+   ],
+   [
+    8.75,
+    0.018,
+    0.0,
+    0.045,
+    0.06
+   ],
+   [
+    9.25,
+    0.018,
+    0.0,
+    0.115,
+    0.06
+   ],
+   [
+    11.0,
+    0.018,
+    0.0,
+    0.115,
+    0.06
+   ]
+  ]
+ },
+ "tail-raise": {
+  "directory": "calibration-1-tail-raise",
+  "designation": "calibration",
+  "description": "Raise the tail 100 mm while moving it 30 mm towards the held loop, so the toy leaves the table and hangs between the two grips, and hold it for a second",
+  "mover": "tail",
+  "main_motion_start_s": 6.35,
+  "main_motion_end_s": 8.35,
+  "peak_hold_end_s": 9.35,
+  "opening_start_s": 9.35,
+  "withdrawal_end_s": 10.1,
+  "waypoints": [
+   [
+    8.35,
+    0.02,
+    0.03,
+    0.1,
+    null
+   ],
+   [
+    9.35,
+    0.02,
+    0.03,
+    0.1,
+    null
+   ],
+   [
+    9.6,
+    0.02,
+    0.03,
+    0.1,
+    0.06
+   ],
+   [
+    10.1,
+    0.02,
+    0.03,
+    0.17,
+    0.06
+   ],
+   [
+    12.0,
+    0.02,
+    0.03,
+    0.17,
+    0.06
+   ]
+  ]
+ },
+ "tail-swing": {
+  "directory": "calibration-2-tail-swing",
+  "designation": "calibration",
+  "description": "Swing the tail 60 mm sideways while raising it 40 mm, so the tail and neck bend across the toy while the loop is held, and hold it for a second",
+  "mover": "tail",
+  "main_motion_start_s": 6.35,
+  "main_motion_end_s": 8.35,
+  "peak_hold_end_s": 9.35,
+  "opening_start_s": 9.35,
+  "withdrawal_end_s": 10.1,
+  "waypoints": [
+   [
+    8.35,
+    0.06,
+    0.01,
+    0.04,
+    null
+   ],
+   [
+    9.35,
+    0.06,
+    0.01,
+    0.04,
+    null
+   ],
+   [
+    9.6,
+    0.06,
+    0.01,
+    0.04,
+    0.06
+   ],
+   [
+    10.1,
+    0.06,
+    0.01,
+    0.11,
+    0.06
+   ],
+   [
+    12.0,
+    0.06,
+    0.01,
+    0.11,
+    0.06
+   ]
+  ]
+ },
+ "tail-tip-raise": {
+  "directory": "held-out-tail-tip-raise",
+  "designation": "held-out",
+  "description": "Grip the tail 15 mm nearer its tip, raise it 120 mm while moving it 30 mm sideways and 50 mm towards the held loop, and hold it",
+  "mover": "tail",
+  "workcell": {
+   "tail_tcp_m": [
+    -0.0034,
+    -0.0989,
+    0.005
+   ],
+   "finger_force_limits_n": [
+    3.2,
+    2.0
+   ]
   },
-  "tail-squeeze": {
-    "directory": "calibration-3-tail-squeeze",
-    "designation": "calibration",
-    "description": "Squeeze the tail in two steps and unload it to the starting grip while the loop is held",
-    "mover": "tail",
-    "main_motion_start_s": 6.35,
-    "main_motion_end_s": 8.35,
-    "peak_hold_end_s": 8.85,
-    "opening_start_s": 9.6,
-    "withdrawal_end_s": 10.35,
-    "waypoints": [
-      [7.35, 0.0, 0.0, 0.0, 0.024],
-      [7.85, 0.0, 0.0, 0.0, 0.024],
-      [8.35, 0.0, 0.0, 0.0, 0.012],
-      [8.85, 0.0, 0.0, 0.0, 0.012],
-      [9.35, 0.0, 0.0, 0.0, 0.03],
-      [9.6, 0.0, 0.0, 0.0, 0.03],
-      [9.85, 0.0, 0.0, 0.0, 0.06],
-      [10.35, 0.0, 0.0, 0.07, 0.06],
-      [12.0, 0.0, 0.0, 0.07, 0.06]
-    ]
+  "main_motion_start_s": 6.35,
+  "main_motion_end_s": 8.15,
+  "peak_hold_end_s": 9.0,
+  "opening_start_s": 9.0,
+  "withdrawal_end_s": 9.75,
+  "waypoints": [
+   [
+    8.15,
+    0.03,
+    0.05,
+    0.12,
+    null
+   ],
+   [
+    9.0,
+    0.03,
+    0.05,
+    0.12,
+    null
+   ],
+   [
+    9.25,
+    0.03,
+    0.05,
+    0.12,
+    0.06
+   ],
+   [
+    9.75,
+    0.03,
+    0.05,
+    0.17,
+    0.06
+   ],
+   [
+    11.5,
+    0.03,
+    0.05,
+    0.17,
+    0.06
+   ]
+  ]
+ },
+ "tail-lift": {
+  "directory": "calibration-4-tail-lift",
+  "designation": "calibration",
+  "description": "Lift the tail 70 mm straight up, so the toy leaves the table and hangs between the two grips, and hold it for a second",
+  "mover": "tail",
+  "main_motion_start_s": 6.35,
+  "main_motion_end_s": 8.35,
+  "peak_hold_end_s": 9.35,
+  "opening_start_s": 9.35,
+  "withdrawal_end_s": 10.1,
+  "waypoints": [
+   [
+    8.35,
+    0.0,
+    0.0,
+    0.07,
+    null
+   ],
+   [
+    9.35,
+    0.0,
+    0.0,
+    0.07,
+    null
+   ],
+   [
+    9.6,
+    0.0,
+    0.0,
+    0.07,
+    0.06
+   ],
+   [
+    10.1,
+    0.0,
+    0.0,
+    0.14,
+    0.06
+   ],
+   [
+    12.0,
+    0.0,
+    0.0,
+    0.14,
+    0.06
+   ]
+  ]
+ },
+ "tail-tip-swing": {
+  "directory": "held-out-tail-tip-swing",
+  "designation": "held-out",
+  "description": "Grip the tail 15 mm nearer its tip and swing it 40 mm to the other side while raising it 50 mm, so the toy hangs between the two grips, and hold it",
+  "mover": "tail",
+  "workcell": {
+   "tail_tcp_m": [
+    -0.0034,
+    -0.0989,
+    0.005
+   ],
+   "finger_force_limits_n": [
+    3.2,
+    2.0
+   ]
   },
-  "tail-tip-diagonal": {
-    "directory": "held-out-tail-tip-diagonal",
-    "designation": "held-out",
-    "description": "Grip the tail 15 mm nearer its tip and move it up and sideways at once while the loop is held",
-    "mover": "tail",
-    "workcell": {
-      "tail_tcp_m": [
-        -0.0034,
-        -0.0989,
-        0.005
-      ],
-      "finger_force_limits_n": [
-        3.2,
-        2.0
-      ]
-    },
-    "main_motion_start_s": 6.35,
-    "main_motion_end_s": 7.95,
-    "peak_hold_end_s": 8.5,
-    "opening_start_s": 8.5,
-    "withdrawal_end_s": 9.25,
-    "waypoints": [
-      [7.95, 0.018, 0.0, 0.045, null],
-      [8.5, 0.018, 0.0, 0.045, null],
-      [8.75, 0.018, 0.0, 0.045, 0.06],
-      [9.25, 0.018, 0.0, 0.115, 0.06],
-      [11.0, 0.018, 0.0, 0.115, 0.06]
-    ]
-  },
-  "tail-raise": {
-    "directory": "calibration-1-tail-raise",
-    "designation": "calibration",
-    "description": "Raise the tail 100 mm while moving it 30 mm towards the held loop, so the toy leaves the table and hangs between the two grips, and hold it for a second",
-    "mover": "tail",
-    "main_motion_start_s": 6.35,
-    "main_motion_end_s": 8.35,
-    "peak_hold_end_s": 9.35,
-    "opening_start_s": 9.35,
-    "withdrawal_end_s": 10.1,
-    "waypoints": [
-      [8.35, 0.02, 0.03, 0.1, null],
-      [9.35, 0.02, 0.03, 0.1, null],
-      [9.6, 0.02, 0.03, 0.1, 0.06],
-      [10.1, 0.02, 0.03, 0.17, 0.06],
-      [12.0, 0.02, 0.03, 0.17, 0.06]
-    ]
-  },
-  "tail-swing": {
-    "directory": "calibration-2-tail-swing",
-    "designation": "calibration",
-    "description": "Swing the tail 60 mm sideways while raising it 40 mm, so the tail and neck bend across the toy while the loop is held, and hold it for a second",
-    "mover": "tail",
-    "main_motion_start_s": 6.35,
-    "main_motion_end_s": 8.35,
-    "peak_hold_end_s": 9.35,
-    "opening_start_s": 9.35,
-    "withdrawal_end_s": 10.1,
-    "waypoints": [
-      [8.35, 0.06, 0.01, 0.04, null],
-      [9.35, 0.06, 0.01, 0.04, null],
-      [9.6, 0.06, 0.01, 0.04, 0.06],
-      [10.1, 0.06, 0.01, 0.11, 0.06],
-      [12.0, 0.06, 0.01, 0.11, 0.06]
-    ]
-  },
-  "tail-tip-raise": {
-    "directory": "held-out-tail-tip-raise",
-    "designation": "held-out",
-    "description": "Grip the tail 15 mm nearer its tip, raise it 120 mm while moving it 30 mm sideways and 50 mm towards the held loop, and hold it",
-    "mover": "tail",
-    "workcell": {
-      "tail_tcp_m": [
-        -0.0034,
-        -0.0989,
-        0.005
-      ],
-      "finger_force_limits_n": [
-        3.2,
-        2.0
-      ]
-    },
-    "main_motion_start_s": 6.35,
-    "main_motion_end_s": 8.15,
-    "peak_hold_end_s": 9.0,
-    "opening_start_s": 9.0,
-    "withdrawal_end_s": 9.75,
-    "waypoints": [
-      [8.15, 0.03, 0.05, 0.12, null],
-      [9.0, 0.03, 0.05, 0.12, null],
-      [9.25, 0.03, 0.05, 0.12, 0.06],
-      [9.75, 0.03, 0.05, 0.17, 0.06],
-      [11.5, 0.03, 0.05, 0.17, 0.06]
-    ]
-  },
-  "tail-lift": {
-    "directory": "calibration-4-tail-lift",
-    "designation": "calibration",
-    "description": "Lift the tail 70 mm straight up, so the toy leaves the table and hangs between the two grips, and hold it for a second",
-    "mover": "tail",
-    "main_motion_start_s": 6.35,
-    "main_motion_end_s": 8.35,
-    "peak_hold_end_s": 9.35,
-    "opening_start_s": 9.35,
-    "withdrawal_end_s": 10.1,
-    "waypoints": [
-      [8.35, 0.0, 0.0, 0.07, null],
-      [9.35, 0.0, 0.0, 0.07, null],
-      [9.6, 0.0, 0.0, 0.07, 0.06],
-      [10.1, 0.0, 0.0, 0.14, 0.06],
-      [12.0, 0.0, 0.0, 0.14, 0.06]
-    ]
-  },
-  "tail-tip-swing": {
-    "directory": "held-out-tail-tip-swing",
-    "designation": "held-out",
-    "description": "Grip the tail 15 mm nearer its tip and swing it 40 mm to the other side while raising it 50 mm, so the toy hangs between the two grips, and hold it",
-    "mover": "tail",
-    "workcell": {
-      "tail_tcp_m": [
-        -0.0034,
-        -0.0989,
-        0.005
-      ],
-      "finger_force_limits_n": [
-        3.2,
-        2.0
-      ]
-    },
-    "main_motion_start_s": 6.35,
-    "main_motion_end_s": 8.15,
-    "peak_hold_end_s": 9.0,
-    "opening_start_s": 9.0,
-    "withdrawal_end_s": 9.75,
-    "waypoints": [
-      [8.15, -0.04, 0.01, 0.05, null],
-      [9.0, -0.04, 0.01, 0.05, null],
-      [9.25, -0.04, 0.01, 0.05, 0.06],
-      [9.75, -0.04, 0.01, 0.12, 0.06],
-      [11.5, -0.04, 0.01, 0.12, 0.06]
-    ]
-  },
-  "tail-swing-back": {
-    "designation": "held-out",
-    "mover": "tail",
-    "main_motion_start_s": 6.35,
-    "main_motion_end_s": 8.35,
-    "peak_hold_end_s": 9.35,
-    "opening_start_s": 9.35,
-    "withdrawal_end_s": 10.1,
-    "directory": "held-out-tail-swing-back",
-    "description": "Swing the tail 60 mm to the other side while raising it 40 mm, so the toy hangs between the two grips, and hold it for a second",
-    "waypoints": [
-      [8.35, -0.06, 0.01, 0.04, null],
-      [9.35, -0.06, 0.01, 0.04, null],
-      [9.6, -0.06, 0.01, 0.04, 0.06],
-      [10.1, -0.06, 0.01, 0.11000000000000001, 0.06],
-      [12.0, -0.06, 0.01, 0.11000000000000001, 0.06]
-    ]
-  },
-  "tail-swing-high": {
-    "designation": "held-out",
-    "mover": "tail",
-    "main_motion_start_s": 6.35,
-    "main_motion_end_s": 8.35,
-    "peak_hold_end_s": 9.35,
-    "opening_start_s": 9.35,
-    "withdrawal_end_s": 10.1,
-    "directory": "held-out-tail-swing-high",
-    "description": "Swing the tail 40 mm sideways while raising it 55 mm, so the toy hangs between the two grips, and hold it for a second",
-    "waypoints": [
-      [8.35, 0.04, 0.0, 0.055, null],
-      [9.35, 0.04, 0.0, 0.055, null],
-      [9.6, 0.04, 0.0, 0.055, 0.06],
-      [10.1, 0.04, 0.0, 0.125, 0.06],
-      [12.0, 0.04, 0.0, 0.125, 0.06]
-    ]
-  }
+  "main_motion_start_s": 6.35,
+  "main_motion_end_s": 8.15,
+  "peak_hold_end_s": 9.0,
+  "opening_start_s": 9.0,
+  "withdrawal_end_s": 9.75,
+  "waypoints": [
+   [
+    8.15,
+    -0.04,
+    0.01,
+    0.05,
+    null
+   ],
+   [
+    9.0,
+    -0.04,
+    0.01,
+    0.05,
+    null
+   ],
+   [
+    9.25,
+    -0.04,
+    0.01,
+    0.05,
+    0.06
+   ],
+   [
+    9.75,
+    -0.04,
+    0.01,
+    0.12,
+    0.06
+   ],
+   [
+    11.5,
+    -0.04,
+    0.01,
+    0.12,
+    0.06
+   ]
+  ]
+ },
+ "tail-swing-back": {
+  "designation": "held-out",
+  "mover": "tail",
+  "main_motion_start_s": 6.35,
+  "main_motion_end_s": 8.35,
+  "peak_hold_end_s": 9.35,
+  "opening_start_s": 9.35,
+  "withdrawal_end_s": 10.1,
+  "directory": "held-out-tail-swing-back",
+  "description": "Swing the tail 60 mm to the other side while raising it 40 mm, so the toy hangs between the two grips, and hold it for a second",
+  "waypoints": [
+   [
+    8.35,
+    -0.06,
+    0.01,
+    0.04,
+    null
+   ],
+   [
+    9.35,
+    -0.06,
+    0.01,
+    0.04,
+    null
+   ],
+   [
+    9.6,
+    -0.06,
+    0.01,
+    0.04,
+    0.06
+   ],
+   [
+    10.1,
+    -0.06,
+    0.01,
+    0.11000000000000001,
+    0.06
+   ],
+   [
+    12.0,
+    -0.06,
+    0.01,
+    0.11000000000000001,
+    0.06
+   ]
+  ]
+ },
+ "tail-swing-high": {
+  "designation": "held-out",
+  "mover": "tail",
+  "main_motion_start_s": 6.35,
+  "main_motion_end_s": 8.35,
+  "peak_hold_end_s": 9.35,
+  "opening_start_s": 9.35,
+  "withdrawal_end_s": 10.1,
+  "directory": "held-out-tail-swing-high",
+  "description": "Swing the tail 40 mm sideways while raising it 55 mm, so the toy hangs between the two grips, and hold it for a second",
+  "waypoints": [
+   [
+    8.35,
+    0.04,
+    0.0,
+    0.055,
+    null
+   ],
+   [
+    9.35,
+    0.04,
+    0.0,
+    0.055,
+    null
+   ],
+   [
+    9.6,
+    0.04,
+    0.0,
+    0.055,
+    0.06
+   ],
+   [
+    10.1,
+    0.04,
+    0.0,
+    0.125,
+    0.06
+   ],
+   [
+    12.0,
+    0.04,
+    0.0,
+    0.125,
+    0.06
+   ]
+  ]
+ },
+ "tail-hang": {
+  "directory": "calibration-5-tail-hang",
+  "designation": "calibration",
+  "solo": true,
+  "mover": "tail",
+  "description": "With the loop free, lift the toy by the tail alone as high as the arm reaches, carry it sideways and hold it, so the body and loop hang from the tail",
+  "main_motion_start_s": 6.35,
+  "main_motion_end_s": 9.35,
+  "peak_hold_end_s": 14.0,
+  "opening_start_s": 14.0,
+  "withdrawal_end_s": 14.0,
+  "waypoints": [
+   [
+    9.35,
+    0.0,
+    0.0,
+    0.18,
+    null
+   ],
+   [
+    11.0,
+    0.0,
+    0.0,
+    0.18,
+    null
+   ],
+   [
+    12.0,
+    0.05,
+    0.0,
+    0.18,
+    null
+   ],
+   [
+    14.0,
+    0.05,
+    0.0,
+    0.18,
+    null
+   ]
+  ]
+ },
+ "loop-hang": {
+  "directory": "calibration-6-loop-hang",
+  "designation": "calibration",
+  "solo": true,
+  "mover": "ring",
+  "description": "With the tail free, lift the toy by the keyring loop alone as high as the arm reaches, carry it sideways and hold it, so the body hangs from the loop and its clasp",
+  "main_motion_start_s": 6.35,
+  "main_motion_end_s": 9.35,
+  "peak_hold_end_s": 14.0,
+  "opening_start_s": 14.0,
+  "withdrawal_end_s": 14.0,
+  "waypoints": [
+   [
+    9.35,
+    0.0,
+    -0.02,
+    0.18,
+    null
+   ],
+   [
+    11.0,
+    0.0,
+    -0.02,
+    0.18,
+    null
+   ],
+   [
+    12.0,
+    -0.05,
+    -0.02,
+    0.18,
+    null
+   ],
+   [
+    14.0,
+    -0.05,
+    -0.02,
+    0.18,
+    null
+   ]
+  ]
+ }
 }

@@ -1,5 +1,6 @@
 """One control stream for both AIRBOT arms around an exact labelled Clawhauser TetMesh on a table."""
 
+import os
 import argparse
 import json
 import subprocess
@@ -117,7 +118,7 @@ def run(args):
         fem_options=gs.options.FEMOptions(
             use_implicit_solver=True,
             linear_solver="sparse_direct",
-            n_newton_iterations=3,
+            n_newton_iterations=int(os.environ.get("CLAW_NEWTON_ITERS", "3")),
             damping_alpha=cfg["rayleigh_alpha_per_s"],
             damping_beta=cfg["rayleigh_beta_s"],
             enable_qualification_safety_extrema=True,
@@ -146,7 +147,7 @@ def run(args):
     toy = scene.add_entity(
         morph=gs.morphs.TetMesh(file=str(ASSET / "final_mesh.mesh"), pos=cfg["object_translation_m"], scale=1.0),
         material=gs.materials.FEM.Elastic(
-            model="linear_corotated",
+            model=os.environ.get("CLAW_FEM_MODEL", "stable_neohookean"),
             friction_mu=cfg["fem_friction"],
             heterogeneous=gs.materials.FEM.HeterogeneousMaterial(file=str(ev / "material.npz")),
         ),

@@ -1,122 +1,139 @@
 {
-  "object_translation_m": [
-    0.0,
-    0.0,
-    0.0377
+ "object_translation_m": [
+  0.0,
+  0.0,
+  0.0377
+ ],
+ "table_size_m": [
+  0.64,
+  0.65,
+  0.055
+ ],
+ "table_center_m": [
+  0.0,
+  0.0,
+  -0.0275
+ ],
+ "base_positions_m": [
+  [
+   -0.2362,
+   0.2749,
+   0.0
   ],
-  "table_size_m": [
-    0.64,
-    0.65,
-    0.055
-  ],
-  "table_center_m": [
-    0.0,
-    0.0,
-    -0.0275
-  ],
-  "base_positions_m": [
-    [
-      -0.2362,
-      0.2749,
-      0.0
-    ],
-    [
-      0.2422,
-      -0.295,
-      0.0
-    ]
-  ],
-  "base_yaw_deg": [
-    -90,
-    90
-  ],
-  "ring_tcp_m": [
-    -0.0001,
-    0.0816,
-    0.0261
-  ],
-  "tail_tcp_m": [
-    0.0011,
-    -0.0847,
-    0.0075
-  ],
-  "park_height_m": 0.07,
-  "approach_gap_m": 0.06,
-  "ring_gap_m": 0.03,
-  "tail_gap_m": 0.03,
-  "arm_kp": 1600,
-  "arm_kv": 65,
-  "arm_effort_limit_nm": 35,
-  "finger_kp": [
-    3200,
-    1600
-  ],
-  "finger_kv": [
-    22,
-    12
-  ],
-  "finger_force_limits_n": [
-    3.2,
-    25.0
-  ],
-  "control_hz": 60,
-  "substeps": 12,
-  "finger_sdf_cell_m": 0.00075,
-  "sap_sigma": 0.5,
-  "pressure_gradient_pa_per_m": 1500000000,
-  "part_overrides": [
-    [
-      0,
-      "youngs_modulus_pa",
-      75000.0
-    ],
-    [
-      1,
-      "youngs_modulus_pa",
-      300000.0
-    ],
-    [
-      2,
-      "density_kg_m3",
-      300.0
-    ]
-  ],
-  "fem_friction": 0.8,
-  "pad_friction": 0.85,
-  "table_friction": 0.5,
-  "tangent_relaxation_s": 0.5,
-  "rayleigh_alpha_per_s": 4.0,
-  "rayleigh_beta_s": 0.0015,
-  "cameras": {
-    "overview": {
-      "eye": [
-        -0.44,
-        -0.01,
-        0.26
-      ],
-      "look_at": [
-        0.0,
-        -0.005,
-        0.055
-      ],
-      "vertical_fov_deg": 28
-    },
-    "closeup": {
-      "eye": [
-        0.42,
-        0.01,
-        0.11
-      ],
-      "look_at": [
-        0.0,
-        -0.005,
-        0.055
-      ],
-      "vertical_fov_deg": 24
-    }
-  },
-  "image_size": [
-    1280,
-    720
+  [
+   0.2422,
+   -0.295,
+   0.0
   ]
+ ],
+ "base_yaw_deg": [
+  -90,
+  90
+ ],
+ "ring_tcp_m": [
+  0.001,
+  0.0776,
+  0.009
+ ],
+ "tail_tcp_m": [
+  0.0011,
+  -0.0847,
+  0.0075
+ ],
+ "park_height_m": 0.07,
+ "approach_gap_m": 0.06,
+ "ring_gap_m": 0.03,
+ "tail_gap_m": 0.03,
+ "arm_kp": 1600,
+ "arm_kv": 65,
+ "arm_effort_limit_nm": 35,
+ "finger_kp": [
+  3200,
+  1600
+ ],
+ "finger_kv": [
+  22,
+  12
+ ],
+ "finger_force_limits_n": [
+  3.2,
+  25.0
+ ],
+ "control_hz": 60,
+ "substeps": 12,
+ "finger_sdf_cell_m": 0.00075,
+ "sap_sigma": 0.5,
+ "pressure_gradient_pa_per_m": 1500000000,
+ "part_overrides": [
+  [
+   0,
+   "youngs_modulus_pa",
+   75000.0
+  ],
+  [
+   1,
+   "youngs_modulus_pa",
+   300000.0
+  ],
+  [
+   2,
+   "density_kg_m3",
+   1100.0
+  ],
+  [
+   2,
+   "youngs_modulus_pa",
+   150000.0,
+   {
+    "y_max_m": 0.066
+   }
+  ]
+ ],
+ "fem_friction": 1.765,
+ "pad_friction": 0.85,
+ "table_friction": 0.5,
+ "tangent_relaxation_s": 0.5,
+ "rayleigh_alpha_per_s": 4.0,
+ "rayleigh_beta_s": 0.0015,
+ "cameras": {
+  "overview": {
+   "eye": [
+    -0.44,
+    -0.01,
+    0.26
+   ],
+   "look_at": [
+    0.0,
+    -0.005,
+    0.055
+   ],
+   "vertical_fov_deg": 28
+  },
+  "closeup": {
+   "eye": [
+    0.42,
+    0.01,
+    0.11
+   ],
+   "look_at": [
+    0.0,
+    -0.005,
+    0.055
+   ],
+   "vertical_fov_deg": 24
+  }
+ },
+ "image_size": [
+  1280,
+  720
+ ],
+ "v9_gt_changes": {
+  "date": "2026-12-14",
+  "why": "Yiduo (Slack, 2026-12-13): GT object parameters may change, sim parameters stay. The GT loop did not droop at rest (7 deg vs Newton 43 deg) and the ring-body attachment was too stiff; friction should match Newton.",
+  "loop_density_kg_m3": "300 -> 1100 (the asset's own elastomer value; loop 1.9 g -> 7.1 g)",
+  "neck_youngs_modulus_pa": "loop-and-clasp tets with centroid y < 66 mm (the clasp/neck): 5e6 -> 1.5e5; the ring beyond keeps 5e6",
+  "fem_friction": "0.8 -> 1.765, so pad contact sqrt(1.765 * 0.85) = 1.225 equals Newton's pad_toy_mu 1.2247; rod and table become 0.94",
+  "ring_tcp_m": "[-0.0001, 0.0816, 0.0261] -> [0.0010, 0.0776, 0.0090]: the drooped loop, re-measured on the settled toy (sweep d1100-n1.5e5: loop 40 deg below the body, lowest point 8 mm above the table)",
+  "unchanged": "solver, substeps, contact pressure gradient, SAP sigma, Rayleigh damping, arm and finger gains, pad and table friction, tail and body moduli"
+ }
 }

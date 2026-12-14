@@ -157,11 +157,75 @@ class Elastic(Base):
 
     @qd.func
     def _compute_energy_gradient_hessian_stable_neohookean(self, mu, lam, J, F, actu, m_dir, i_e, i_b, hessian_field):
-        raise NotImplementedError("Hessian computation is not implemented for stable_neohookean model.")
+        # Energy 0.5 * (mu * (|F|^2 - 3) + (lam + mu) * (J - alpha)^2), alpha = 1 + mu / (lam + mu), as
+        # _compute_energy_stable_neohookean. Hessian: the exact one, projected to positive semi-definite through
+        # its analytic eigensystem (Smith et al. 2019) on the rotation-variant SVD F = U S V^T: twist and flip
+        # modes U M V^T with eigenvalues mu +- (lam + mu)(J - alpha) s_k, and a 3x3 block on the scaling modes.
+        # Rigid rotations keep zero stiffness, so the Rayleigh beta term does not damp them.
+        _lambda = lam + mu
+        _alpha = 1.0 + mu / _lambda
+        c = _lambda * (J - _alpha)
+        cof = qd.Matrix.cols([F[:, 1].cross(F[:, 2]), F[:, 2].cross(F[:, 0]), F[:, 0].cross(F[:, 1])])
+        energy = 0.5 * (mu * (F.norm_sqr() - 3.0) + _lambda * (J - _alpha) ** 2)
+        gradient = mu * F + c * cof
+
+        U, S, V = qd.svd(F)
+        r = 0.7071067811865476
+        Mt0 = qd.Matrix([[0.0, 0.0, 0.0], [0.0, 0.0, -r], [0.0, r, 0.0]], dt=gs.qd_float)
+        Mf0 = qd.Matrix([[0.0, 0.0, 0.0], [0.0, 0.0, r], [0.0, r, 0.0]], dt=gs.qd_float)
+        Mt1 = qd.Matrix([[0.0, 0.0, r], [0.0, 0.0, 0.0], [-r, 0.0, 0.0]], dt=gs.qd_float)
+        Mf1 = qd.Matrix([[0.0, 0.0, r], [0.0, 0.0, 0.0], [r, 0.0, 0.0]], dt=gs.qd_float)
+        Mt2 = qd.Matrix([[0.0, -r, 0.0], [r, 0.0, 0.0], [0.0, 0.0, 0.0]], dt=gs.qd_float)
+        Mf2 = qd.Matrix([[0.0, r, 0.0], [r, 0.0, 0.0], [0.0, 0.0, 0.0]], dt=gs.qd_float)
+        Vt = V.transpose()
+        Dt0, Df0 = U @ Mt0 @ Vt, U @ Mf0 @ Vt
+        Dt1, Df1 = U @ Mt1 @ Vt, U @ Mf1 @ Vt
+        Dt2, Df2 = U @ Mt2 @ Vt, U @ Mf2 @ Vt
+        lt0, lf0 = qd.max(mu + c * S[0, 0], 0.0), qd.max(mu - c * S[0, 0], 0.0)
+        lt1, lf1 = qd.max(mu + c * S[1, 1], 0.0), qd.max(mu - c * S[1, 1], 0.0)
+        lt2, lf2 = qd.max(mu + c * S[2, 2], 0.0), qd.max(mu - c * S[2, 2], 0.0)
+
+        h = qd.Vector([S[1, 1] * S[2, 2], S[0, 0] * S[2, 2], S[0, 0] * S[1, 1]], dt=gs.qd_float)
+        A = mu * qd.Matrix.identity(dt=gs.qd_float, n=3) + _lambda * h.outer_product(h)
+        A[0, 1] += c * S[2, 2]
+        A[1, 0] += c * S[2, 2]
+        A[0, 2] += c * S[1, 1]
+        A[2, 0] += c * S[1, 1]
+        A[1, 2] += c * S[0, 0]
+        A[2, 1] += c * S[0, 0]
+        w, Q = qd.sym_eig(A)
+        Ds0 = U @ qd.Matrix([[Q[0, 0], 0.0, 0.0], [0.0, Q[1, 0], 0.0], [0.0, 0.0, Q[2, 0]]], dt=gs.qd_float) @ Vt
+        Ds1 = U @ qd.Matrix([[Q[0, 1], 0.0, 0.0], [0.0, Q[1, 1], 0.0], [0.0, 0.0, Q[2, 1]]], dt=gs.qd_float) @ Vt
+        Ds2 = U @ qd.Matrix([[Q[0, 2], 0.0, 0.0], [0.0, Q[1, 2], 0.0], [0.0, 0.0, Q[2, 2]]], dt=gs.qd_float) @ Vt
+        ls0, ls1, ls2 = qd.max(w[0], 0.0), qd.max(w[1], 0.0), qd.max(w[2], 0.0)
+
+        for i in qd.static(qd.grouped(qd.ndrange(3, 3))):
+            hessian_field[i_b, i, i_e].fill(0.0)
+
+        # hessian_field[i_b, alpha, beta, i_e][i, j] = d2E / dF[i, alpha] dF[j, beta]
+        for i, alpha, j, beta in qd.ndrange(3, 3, 3, 3):
+            hessian_field[i_b, alpha, beta, i_e][i, j] += (
+                lt0 * Dt0[i, alpha] * Dt0[j, beta]
+                + lf0 * Df0[i, alpha] * Df0[j, beta]
+                + lt1 * Dt1[i, alpha] * Dt1[j, beta]
+                + lf1 * Df1[i, alpha] * Df1[j, beta]
+                + lt2 * Dt2[i, alpha] * Dt2[j, beta]
+                + lf2 * Df2[i, alpha] * Df2[j, beta]
+                + ls0 * Ds0[i, alpha] * Ds0[j, beta]
+                + ls1 * Ds1[i, alpha] * Ds1[j, beta]
+                + ls2 * Ds2[i, alpha] * Ds2[j, beta]
+            )
+
+        return energy, gradient
 
     @qd.func
     def _compute_energy_gradient_stable_neohookean(self, mu, lam, J, F, actu, m_dir, i_e, i_b):
-        gs.raise_exception("Gradient computation is not implemented for stable_neohookean model.")
+        _lambda = lam + mu
+        _alpha = 1.0 + mu / _lambda
+        cof = qd.Matrix.cols([F[:, 1].cross(F[:, 2]), F[:, 2].cross(F[:, 0]), F[:, 0].cross(F[:, 1])])
+        energy = 0.5 * (mu * (F.norm_sqr() - 3.0) + _lambda * (J - _alpha) ** 2)
+        gradient = mu * F + _lambda * (J - _alpha) * cof
+        return energy, gradient
 
     @qd.func
     def _compute_energy_stable_neohookean(self, mu, lam, J, F, actu, m_dir, i_e, i_b):
