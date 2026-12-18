@@ -1,0 +1,422 @@
+{
+    "lab": {
+        "comment": "Matched to the lab photo: camera in front looking along -x (tail on image left, loop right), arm base to the image left of the toy and slightly behind it.",
+        "arm_base_m": [
+            -0.12,
+            -0.38,
+            0.0
+        ],
+        "arm_yaw_deg": 68,
+        "park_m": [
+            0.0,
+            -0.08,
+            0.1
+        ],
+        "table_size_m": [
+            0.95,
+            0.95,
+            0.055
+        ],
+        "table_center_m": [
+            -0.05,
+            -0.12,
+            -0.0275
+        ],
+        "image_size": [
+            848,
+            480
+        ],
+        "fps": 30,
+        "depth_unit_m": 0.0001,
+        "cameras": {
+            "front": {
+                "eye": [
+                    0.66,
+                    0.0,
+                    0.46
+                ],
+                "look_at": [
+                    -0.06,
+                    -0.13,
+                    0.18
+                ],
+                "vertical_fov_deg": 42
+            },
+            "side": {
+                "eye": [
+                    -0.12,
+                    0.62,
+                    0.42
+                ],
+                "look_at": [
+                    -0.05,
+                    -0.1,
+                    0.06
+                ],
+                "vertical_fov_deg": 45
+            }
+        }
+    },
+    "episodes": {
+        "lh-loop": {
+            "designation": "calibration",
+            "toy_pose": [
+                0.02,
+                -0.03,
+                10
+            ],
+            "phases": [
+                {
+                    "do": "settle",
+                    "dur": 1.5
+                },
+                {
+                    "do": "push",
+                    "part": "body",
+                    "dir": [
+                        1,
+                        0
+                    ],
+                    "dist": 0.05,
+                    "dur": 4.0
+                },
+                {
+                    "do": "press",
+                    "part": "body",
+                    "depth": 0.008,
+                    "dur": 3.0
+                },
+                {
+                    "do": "grasp",
+                    "part": "loop"
+                },
+                {
+                    "do": "move",
+                    "to": [
+                        -0.04,
+                        -0.1,
+                        0.3
+                    ],
+                    "dur": 4.0
+                },
+                {
+                    "do": "hold",
+                    "dur": 2.0
+                },
+                {
+                    "do": "swing",
+                    "axis": [
+                        1,
+                        0,
+                        0
+                    ],
+                    "amp": 0.05,
+                    "period": 1.6,
+                    "cycles": 2
+                },
+                {
+                    "do": "hold",
+                    "dur": 3.0
+                },
+                {
+                    "do": "move",
+                    "to": [
+                        -0.04,
+                        -0.12,
+                        0.09
+                    ],
+                    "dur": 3.5
+                },
+                {
+                    "do": "move",
+                    "to": [
+                        -0.02,
+                        0.0,
+                        0.025
+                    ],
+                    "dur": 3.5
+                },
+                {
+                    "do": "release"
+                }
+            ]
+        },
+        "lh-tail": {
+            "designation": "calibration",
+            "toy_pose": [
+                0.03,
+                -0.045,
+                18
+            ],
+            "phases": [
+                {
+                    "do": "settle",
+                    "dur": 1.5
+                },
+                {
+                    "do": "squeeze",
+                    "part": "tail",
+                    "gaps": [
+                        0.03,
+                        0.018
+                    ],
+                    "dur": 2.0
+                },
+                {
+                    "do": "grasp",
+                    "part": "tail"
+                },
+                {
+                    "do": "move",
+                    "to": [
+                        0,
+                        0,
+                        0.3
+                    ],
+                    "dur": 4.0
+                },
+                {
+                    "do": "hold",
+                    "dur": 2.0
+                },
+                {
+                    "do": "swing",
+                    "axis": [
+                        0,
+                        1,
+                        0
+                    ],
+                    "amp": 0.05,
+                    "period": 1.4,
+                    "cycles": 2
+                },
+                {
+                    "do": "hold",
+                    "dur": 3.0
+                },
+                {
+                    "do": "move",
+                    "to": [
+                        0,
+                        0.1,
+                        0.18
+                    ],
+                    "dur": 3.0
+                },
+                {
+                    "do": "move",
+                    "to": [
+                        0,
+                        -0.04,
+                        0.1
+                    ],
+                    "dur": 3.5
+                },
+                {
+                    "do": "move",
+                    "to": [
+                        0,
+                        -0.08,
+                        0.025
+                    ],
+                    "dur": 3.0
+                },
+                {
+                    "do": "move",
+                    "to": [
+                        0.06,
+                        -0.08,
+                        0.025
+                    ],
+                    "dur": 3.0
+                },
+                {
+                    "do": "release"
+                },
+                {
+                    "do": "push",
+                    "part": "body",
+                    "dir": [
+                        -1,
+                        0
+                    ],
+                    "dist": 0.04,
+                    "dur": 3.0
+                }
+            ]
+        },
+        "lh-body": {
+            "designation": "calibration",
+            "toy_pose": [
+                0.01,
+                -0.02,
+                0
+            ],
+            "phases": [
+                {
+                    "do": "settle",
+                    "dur": 1.5
+                },
+                {
+                    "do": "press",
+                    "part": "body",
+                    "depth": 0.005,
+                    "dur": 2.5
+                },
+                {
+                    "do": "press",
+                    "part": "body",
+                    "depth": 0.011,
+                    "dur": 2.5
+                },
+                {
+                    "do": "push",
+                    "part": "body",
+                    "dir": [
+                        -1,
+                        0
+                    ],
+                    "dist": 0.04,
+                    "dur": 3.0
+                },
+                {
+                    "do": "grasp",
+                    "part": "loop"
+                },
+                {
+                    "do": "move",
+                    "to": [
+                        -0.04,
+                        -0.1,
+                        0.3
+                    ],
+                    "dur": 4.0
+                },
+                {
+                    "do": "swing",
+                    "axis": [
+                        0.7,
+                        0.7,
+                        0
+                    ],
+                    "amp": 0.07,
+                    "period": 1.1,
+                    "cycles": 3
+                },
+                {
+                    "do": "hold",
+                    "dur": 3.0
+                },
+                {
+                    "do": "move",
+                    "to": [
+                        -0.04,
+                        -0.12,
+                        0.09
+                    ],
+                    "dur": 3.5
+                },
+                {
+                    "do": "move",
+                    "to": [
+                        -0.02,
+                        0.0,
+                        0.025
+                    ],
+                    "dur": 3.5
+                },
+                {
+                    "do": "release"
+                }
+            ]
+        },
+        "lh-heldout": {
+            "designation": "evaluation",
+            "toy_pose": [
+                0.02,
+                -0.015,
+                25
+            ],
+            "phases": [
+                {
+                    "do": "settle",
+                    "dur": 1.5
+                },
+                {
+                    "do": "push",
+                    "part": "body",
+                    "dir": [
+                        1,
+                        0
+                    ],
+                    "dist": 0.03,
+                    "dur": 2.0
+                },
+                {
+                    "do": "grasp",
+                    "part": "tail"
+                },
+                {
+                    "do": "move",
+                    "to": [
+                        0,
+                        0,
+                        0.3
+                    ],
+                    "dur": 3.0
+                },
+                {
+                    "do": "swing",
+                    "axis": [
+                        1,
+                        0,
+                        0
+                    ],
+                    "amp": 0.06,
+                    "period": 1.2,
+                    "cycles": 3
+                },
+                {
+                    "do": "hold",
+                    "dur": 3.0
+                },
+                {
+                    "do": "move",
+                    "to": [
+                        0,
+                        0.1,
+                        0.18
+                    ],
+                    "dur": 3.0
+                },
+                {
+                    "do": "move",
+                    "to": [
+                        0,
+                        -0.04,
+                        0.1
+                    ],
+                    "dur": 3.5
+                },
+                {
+                    "do": "move",
+                    "to": [
+                        0,
+                        -0.08,
+                        0.025
+                    ],
+                    "dur": 3.0
+                },
+                {
+                    "do": "release"
+                },
+                {
+                    "do": "press",
+                    "part": "body",
+                    "depth": 0.009,
+                    "dur": 2.5
+                }
+            ]
+        }
+    }
+}
