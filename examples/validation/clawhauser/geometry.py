@@ -55,9 +55,21 @@ def read_source(root, overrides=()):
     with np.load(root / "heterogeneous_params.npz") as archive:
         material = {key: archive[key].copy() for key in archive.files}
     assert abs(part_mass(mesh, material).sum() - ASSET_MASS_KG) < 1e-12
-    for part, field, value in overrides:
+    centroid = mesh.vertices[mesh.tetrahedra].mean(axis=1)
+    for row in overrides:
+        part, field, value = row[:3]
         key, column = FIELDS[field]
         rows = material["tet_part_labels"] == part
+        if len(row) > 3:  # v9 GT: a region of the part, by tet centroid in the asset frame (metres)
+            region = row[3]
+            if "y_max_m" in region:
+                rows &= centroid[:, 1] < region["y_max_m"]
+            if "y_min_m" in region:
+                rows &= centroid[:, 1] >= region["y_min_m"]
+            if not rows.any() or not value > 0:
+                raise ValueError(f"invalid region override {row}")
+            material["tet_" + key][rows, column] = value
+            continue
         if not rows.any() or not value > 0:
             raise ValueError(f"invalid part override {part, field, value}")
         material["tet_" + key][rows, column] = value

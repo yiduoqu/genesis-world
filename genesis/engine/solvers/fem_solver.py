@@ -2840,7 +2840,7 @@ class FEMSolver(Solver):
         extrema: list[FEMSubstepSafetyExtrema] = []
         for entity_index, entity in enumerate(self._entities):
             material = entity.material
-            if getattr(material, "model", None) != "linear_corotated":
+            if getattr(material, "model", None) not in ("linear_corotated", "stable_neohookean"):
                 return None
             tetrahedra = np.asarray(entity.elems, dtype=np.int64)
             if tetrahedra.ndim != 2 or tetrahedra.shape[1] != 4:

@@ -56,6 +56,41 @@ The toy's material is the asset's `heterogeneous_params.npz` with the rows of `p
 
 The loop's density is that of `REFERENCE.part_overrides` in `examples/10_heterogeneous/clawhauser_scene.py` of `yiduoqu/part-aware-sim-control` at `e0b809192aea5a838a11253d4a2b4441fc19d764`, the settings its Clawhauser tasks start from. That table sets the tail to 0.1 MPa and keeps the body at the asset's 0.5 MPa. Both parts are softer here, because the toy looked too stiff for a stuffed plush at those values. The table's third row is a damping of the loop alone. It has no counterpart here, because the recorder's Rayleigh damping is one pair of coefficients for the whole toy. The toy weighs 119.93 g with the overrides and 125.07 g without them. The grasp stations and the numbers in this file are those of the overridden material, and a change to `part_overrides` needs the stations measured again.
 
+### v9 ground truth (2026-12-14)
+
+The table above predates later retunes. `workcell.json` now holds the v9 ground truth. Only object parameters changed, and the solver settings did not. `v9_gt_changes` in `workcell.json` records every change and the reason for it. The v9 toy weighs 125.07 g.
+
+| Part | Young's modulus | Poisson ratio | Density |
+|---|---|---|---|
+| Tail | 75 kPa | 0.45 | asset |
+| Body | 300 kPa | 0.45 | asset |
+| Loop and clasp, tets with centroid y < 66 mm (neck and clasp) | 150 kPa | 0.49 | 1100 kg/m³ |
+| Loop and clasp, the rest of the ring | 5 MPa | 0.49 | 1100 kg/m³ |
+
+- A `part_overrides` row may carry a fourth element, a region such as `{"y_max_m": 0.066}`. The row then applies only to that part's tetrahedra whose centroid falls inside the region, in the asset frame.
+- With the heavier loop and the soft neck, the settled loop hangs 40° below the body. Newton shows 43°, against 7° before this change. `ring_tcp_m` is re-measured on the drooped loop.
+- The neck modulus comes from a sweep of the `toy` role with the loop at 1100 kg/m³:
+
+  | Neck E | Loop droop relative to the body | Ring centre drop | Lowest ring point above the table |
+  |---|---|---|---|
+  | 5 MPa, loop at 300 kg/m³ (before) | 7.4° | -6.1 mm | 38 mm |
+  | 5 MPa | 26.1° | 7.7 mm | 19.7 mm |
+  | 1 MPa | 30.4° | 10.1 mm | 16.1 mm |
+  | 300 kPa | 35.7° | 12.9 mm | 11.8 mm |
+  | 150 kPa (chosen) | 40.3° | 15.2 mm | 8.1 mm |
+- `fem_friction` rises from 0.8 to 1.765. Pad contact is then sqrt(1.765 × 0.85) = 1.225, which matches Newton's pad friction of 1.2247.
+- The toy uses the `stable_neohookean` FEM model by default. This branch implements its gradient and its projected exact Hessian in `genesis/engine/materials/FEM/elastic.py`, and `fem_solver.py` admits the model in the per-substep safety check. Set `CLAW_FEM_MODEL=linear_corotated` to use the earlier model.
+- `programs.json` adds `tail-hang` and `loop-hang`. In each, one gripper lifts the toy by that part to z = 0.18 m, carries it sideways and holds it, while the other arm stays parked. These two programs are set with `"solo": true`.
+- Six recordings were made with this model:
+  - `calibration-2-tail-swing`
+  - `calibration-3-tail-squeeze`
+  - `calibration-4-tail-lift`
+  - `calibration-5-tail-hang`
+  - `calibration-6-loop-hang`
+  - `held-out-tail-swing-back`
+
+  They were recorded with the cuDSS backends and three Newton iterations. They are about 43 MB each and are not in the repository.
+
 ## Grasps
 
 Both arms hold by pad contact and friction alone, as in the USB hub recorder. The scene has no pins and no snap constraints. Each G2 finger is a wedge whose inner face is flat, 4 mm wide at the tip and wider above it. The tip is 5 mm below the TCP. The commanded jaw opening equals the distance between the two inner faces. Each TCP sits 15 mm below the middle of the part it grips, which puts the contact on a wider section of the wedge.
